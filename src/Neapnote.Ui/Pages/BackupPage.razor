@@ -1,0 +1,62 @@
+@page "/settings/backup"
+@using Neapnote.Core.Platform
+@inject IFileShareService Files
+@inject Neapnote.Core.Storage.IHealthSampleRepository HealthSamples
+@inject Neapnote.Core.Storage.IHealthDayRepository HealthDays
+@inject Microsoft.Extensions.Logging.ILogger<BackupPage> Logger
+
+<PageTitle>@L["Settings_Backup"]</PageTitle>
+
+<main class="page">
+    <a class="button button--quiet" href="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["Settings_Backup"]</h1>
+
+    @if (_exporting)
+    {
+        <BackupExport OnClosed="() => _exporting = false" />
+    }
+    else
+    {
+        <p>@L["Backup_Intro"]</p>
+        <p class="backup-responsibility">@L["Backup_Responsibility"]</p>
+        @if (_hasHealth)
+        {
+            <p class="muted backup-note backup-health-note">@L["Backup_HealthNote"]</p>
+        }
+        @if (Files.IsAvailable)
+        {
+            <button type="button" class="button button--primary backup-start" @onclick="() => _exporting = true">@L["Backup_Create"]</button>
+            <a class="button button--ghost backup-restore" href="restore?from=settings">@L["Backup_Restore"]</a>
+        }
+        else
+        {
+            <p class="muted" role="status">@L["Backup_NotAvailable"]</p>
+        }
+    }
+</main>
+
+@code {
+    private bool _exporting;
+
+    /// <summary>The device stores health values; only then the page says which of them go into a backup.</summary>
+    private bool _hasHealth;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // Plain columns and day rows only; nothing is decrypted for this beyond the day values.
+            _hasHealth = (await HealthSamples.GetCoverageAsync(DateOnly.MinValue, DateOnly.MaxValue)).Count > 0
+                || (await HealthDays.GetRangeAsync(DateOnly.MinValue, DateOnly.MaxValue)).Days.Count > 0;
+        }
+        catch (Exception ex)
+        {
+            // Without the answer the line stays away; the backup works the same.
+            Neapnote.Ui.Components.BackupLog.HealthCheckFailed(Logger, ex.GetType().Name);
+            _hasHealth = false;
+        }
+    }
+}

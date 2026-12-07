@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Neapnote.Core\Neapnote.Core.csproj" />
+  </ItemGroup>
+
+  <!-- The rules of the Release checks (third-party notices, manifest, store bundle), without their MSBuild tasks. -->
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);THIRD_PARTY_NOTICES_RULES_ONLY;RELEASE_PACKAGE_RULES_ONLY</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\Neapnote.App\Build\CheckThirdPartyNotices.cs" Link="Build\CheckThirdPartyNotices.cs" />
+    <Compile Include="..\..\src\Neapnote.App\Build\CheckReleasePackage.cs" Link="Build\CheckReleasePackage.cs" />
+    <None Include="Build\Fixtures\*.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

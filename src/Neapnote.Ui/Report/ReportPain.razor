@@ -1,0 +1,49 @@
+@using System.Globalization
+@using Neapnote.Core.Report
+@* The pain of the period on the body map: each region coloured by its mean intensity on the days
+   with pain there (the app's scale, IntensityLegend), next to a table with days and mean per region. One block. *@
+<div class="report-block report-pain">
+    <div class="report-pain__map">
+        <BodyMap View="BodyViews.Both" ReadOnly="true" Marks="Marks" Label="@L["Pain_Regions"].Value" />
+        <IntensityLegend />
+    </div>
+    <div>
+        <table class="report-table">
+            <thead>
+                <tr>
+                    <th scope="col">@L["Report_PainRegion"]</th>
+                    <th scope="col">@L["Report_PainDays"]</th>
+                    <th scope="col">@L["Report_PainMean"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var region in Regions)
+                {
+                    <tr>
+                        <th scope="row">@Name(region.RegionId)</th>
+                        <td>@region.Days</td>
+                        <td>@(region.MeanIntensity is { } mean ? ReportFormat.Mean(mean, Culture) : "–")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p class="report-muted report-pain__note">@L["Report_PainNote"]</p>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<PainRegionSummary> Regions { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+
+    private IReadOnlyDictionary<string, BodyMapMark> Marks => Regions.ToDictionary(
+        r => r.RegionId,
+        r => new BodyMapMark(
+            r.MeanIntensity is { } mean ? (int)Math.Round(mean, MidpointRounding.AwayFromZero) : null,
+            r.MeanIntensity is { } m ? ReportFormat.Mean(m, Culture) : null));
+
+    private string Name(string regionId) =>
+        BodyRegions.All.FirstOrDefault(r => r.Id == regionId) is { } region ? L[region.LabelKey].Value : L["History_UnknownTag"].Value;
+}

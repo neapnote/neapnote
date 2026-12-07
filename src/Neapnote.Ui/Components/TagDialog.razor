@@ -1,0 +1,194 @@
+@using Neapnote.Core.CheckIn
+@inject IJSRuntime Js
+@* Bottom sheet to create or edit a custom tag: name and description with counters, errors under the field.
+   Render it only while it should be open; it opens itself and reports OnClosed when it goes away. *@
+<dialog class="sheet" @ref="_dialog" aria-labelledby="@_titleId" @onclick="CloseAsync" @onclose="OnClosedByBrowser">
+    <form class="sheet__body tag-dialog" @onclick:stopPropagation @onsubmit="SubmitAsync">
+        <h2 id="@_titleId">@Title</h2>
+        @if (Context is not null)
+        {
+            <p class="muted tag-dialog__context">@Context</p>
+        }
+
+        <div class="tag-dialog__field">
+            <label class="field__label" for="@_nameId">@L["TagDialog_Name"]</label>
+            <input id="@_nameId" type="text" class="text-input" maxlength="@CustomTagRules.MaxLength"
+                   @bind="_label" @bind:event="oninput" @bind:after="ClearOffer"
+                   aria-describedby="@_nameHelpId" aria-invalid="@(_nameError is not null ? "true" : null)" />
+            <p class="tag-dialog__count muted" id="@_nameHelpId">@L["TagDialog_Count", _label.Length, CustomTagRules.MaxLength]</p>
+            @if (_nameError is not null)
+            {
+                <p class="field-error" role="alert">@_nameError</p>
+            }
+        </div>
+
+        <div class="tag-dialog__field">
+            <label class="field__label" for="@_descriptionId">@L["TagDialog_Description"]</label>
+            <textarea id="@_descriptionId" class="text-input tag-dialog__description" rows="3" maxlength="@CustomTagRules.MaxDescriptionLength"
+                      @bind="_description" @bind:event="oninput" aria-describedby="@_descriptionHelpId"
+                      aria-invalid="@(_descriptionError is not null ? "true" : null)"></textarea>
+            <p class="tag-dialog__count muted" id="@_descriptionHelpId">@L["TagDialog_Count", _description.Length, CustomTagRules.MaxDescriptionLength]</p>
+            @if (_descriptionError is not null)
+            {
+                <p class="field-error" role="alert">@_descriptionError</p>
+            }
+        </div>
+
+        @if (_restoreId is not null)
+        {
+            <div class="tag-dialog__offer">
+                <p class="field-error" role="alert">@L["TagPicker_HiddenExists", CustomTagRules.Normalize(_label)]</p>
+                <button type="button" class="button button--primary" @onclick="RestoreAsync">@L["TagPicker_Restore"]</button>
+            </div>
+        }
+
+        <div class="tag-dialog__actions">
+            <button type="button" class="button button--text" @onclick="CloseAsync">@L["Tags_Cancel"]</button>
+            <button type="submit" class="button button--primary">@SaveLabel</button>
+        </div>
+    </form>
+</dialog>
+
+@code {
+    private readonly string _titleId = "dlg-" + Guid.NewGuid().ToString("N");
+    private readonly string _nameId = "dlg-" + Guid.NewGuid().ToString("N");
+    private readonly string _nameHelpId = "dlg-" + Guid.NewGuid().ToString("N");
+    private readonly string _descriptionId = "dlg-" + Guid.NewGuid().ToString("N");
+    private readonly string _descriptionHelpId = "dlg-" + Guid.NewGuid().ToString("N");
+    private ElementReference _dialog;
+    private IJSObjectReference? _module;
+    private string _label = "";
+    private string _description = "";
+    private string? _nameError;
+    private string? _descriptionError;
+    private string? _restoreId;
+    private bool _closing;
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = "";
+
+    /// <summary>A line under the title that says what the tag is for, e.g. the field name.</summary>
+    [Parameter]
+    public string? Context { get; set; }
+
+    [Parameter, EditorRequired]
+    public string SaveLabel { get; set; } = "";
+
+    [Parameter]
+    public string InitialLabel { get; set; } = "";
+
+    [Parameter]
+    public string? InitialDescription { get; set; }
+
+    /// <summary>Stores the tag; anything but <see cref="CustomTagCheck.Valid"/> keeps the dialog open and shows the reason.</summary>
+    [Parameter, EditorRequired]
+    public Func<string, string?, Task<CustomTagVerdict>> Submit { get; set; } = default!;
+
+    /// <summary>Raised with the id of a hidden tag the name belongs to when the person chooses to show and select it.
+    /// Without a handler the name is simply reported as taken.</summary>
+    [Parameter]
+    public EventCallback<string> OnRestore { get; set; }
+
+    /// <summary>Raised once when the dialog has closed, by saving, cancelling, Escape or a tap on the backdrop.</summary>
+    [Parameter, EditorRequired]
+    public EventCallback OnClosed { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _label = InitialLabel;
+        _description = InitialDescription ?? "";
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/dialog.js");
+            await _module.InvokeVoidAsync("open", _dialog);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; nothing left to show.
+        }
+    }
+
+    private void ClearOffer() => _restoreId = null;
+
+    private async Task SubmitAsync()
+    {
+        CustomTagVerdict? saved = null;
+        if (!await TrySaveAsync(async () => saved = await Submit(_label, _description)) || saved is not { } verdict)
+        {
+            // Not saved: the dialog stays open with what was typed, and the person may try again.
+            _restoreId = null;
+            _descriptionError = null;
+            _nameError = L["Autosave_Failed"];
+            return;
+        }
+
+        _restoreId = verdict is { Check: CustomTagCheck.HiddenDuplicate, ExistingId: { } id } && OnRestore.HasDelegate ? id : null;
+        var message = _restoreId is null ? TagErrors.Message(L, verdict.Check) : null;
+        _descriptionError = verdict.Check == CustomTagCheck.DescriptionTooLong ? message : null;
+        _nameError = verdict.Check == CustomTagCheck.DescriptionTooLong ? null : message;
+        if (verdict.Check == CustomTagCheck.Valid)
+        {
+            await CloseAsync();
+        }
+    }
+
+    private async Task RestoreAsync()
+    {
+        var id = _restoreId!;
+        await OnRestore.InvokeAsync(id);
+        await CloseAsync();
+    }
+
+    private async Task CloseAsync()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("close", _dialog);
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+
+        await NotifyClosedAsync();
+    }
+
+    private Task OnClosedByBrowser() => NotifyClosedAsync();
+
+    /// <summary>Closing through <c>close()</c> also raises the browser's close event; the parent hears about it once.</summary>
+    private async Task NotifyClosedAsync()
+    {
+        if (_closing)
+        {
+            return;
+        }
+
+        _closing = true;
+        await OnClosed.InvokeAsync();
+    }
+
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+    }
+}

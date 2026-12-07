@@ -1,0 +1,4602 @@
+/* Fonts are bundled (SIL OFL, see fonts/ and THIRD_PARTY_NOTICES.md): the app makes no network requests. */
+@font-face {
+    font-family: "Nunito";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("../fonts/nunito-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Nunito";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("../fonts/nunito-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("../fonts/atkinson-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("../fonts/atkinson-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Figtree";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("../fonts/figtree-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Figtree";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("../fonts/figtree-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Tokens. Dark is the default; the root's data-theme (set by ThemeHost) switches to light or follows the system.
+ * Calm surfaces, one soft accent, generous spacing: the people using this are often exhausted.
+ */
+:root {
+    color-scheme: dark;
+
+    --color-bg: #13151a;
+    --color-surface: #1d2027;
+    --color-surface-raised: #272b34;
+    --color-border: #3a404c;
+    --color-text: #eef0f4;
+    --color-text-muted: #adb3c0;
+    --icon-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adb3c0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");
+    --icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adb3c0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E");
+    --color-accent: #7fd1c4;
+    --color-on-accent: #07231f;
+    --color-accent-soft: rgb(127 209 196 / 0.16);
+    --color-intensity: #f0a063;
+    --color-crash: #c277c9;
+    --color-heart: #ef8a9a;
+    --color-level-1: #242839; --color-level-2: #2f3b4c; --color-level-3: #3c505a; --color-level-4: #456162; --color-level-5: #54736c;
+    --color-on-level: #eef0f4;
+    --color-divider: rgb(255 255 255 / 0.08);
+    --font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+    --space-4: 24px;
+    --space-5: 32px;
+    --action-gap: 12px;
+
+    --radius: 16px;
+    --radius-lg: 22px;
+    --touch-target: 48px;
+    --nav-height: 68px;
+
+    /* Window insets: the Android host sets them in px (host.js); in the browser the env() values apply. */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --font-size-base: 1.125rem;
+
+    /* The pain scale from 0 (blue) to 10 (red), for the body map and its legend, also in the report. */
+    --intensity-hue-start: 255;
+    --intensity-hue-step: 13;
+    --intensity-mix: 88%;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --color-bg: #f3f4f7;
+    --color-surface: #ffffff;
+    --color-surface-raised: #eceef3;
+    --color-border: #d3d8e1;
+    --color-text: #171a21;
+    --color-text-muted: #4b5262;
+    --icon-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5262' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");
+    --icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5262' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E");
+    --color-accent: #0f766e;
+    --color-on-accent: #ffffff;
+    --color-accent-soft: rgb(15 118 110 / 0.12);
+    --color-intensity: #c8541d;
+    --color-crash: #8c3a94;
+    --color-heart: #c23b55;
+    --color-level-1: #dfe5fd; --color-level-2: #c6d6ea; --color-level-3: #b0c7d2; --color-level-4: #9ab8b9; --color-level-5: #86a79e;
+    --color-on-level: #171a21;
+    --color-divider: rgb(20 30 50 / 0.09);
+}
+
+/* Same values as the light block above: CSS cannot share one rule between a selector and a media query. */
+@media (prefers-color-scheme: light) {
+    :root[data-theme="system"] {
+        color-scheme: light;
+
+        --color-bg: #f3f4f7;
+        --color-surface: #ffffff;
+        --color-surface-raised: #eceef3;
+        --color-border: #d3d8e1;
+        --color-text: #171a21;
+        --color-text-muted: #4b5262;
+        --icon-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5262' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");
+        --icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5262' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E");
+        --color-accent: #0f766e;
+        --color-on-accent: #ffffff;
+        --color-accent-soft: rgb(15 118 110 / 0.12);
+        --color-intensity: #c8541d;
+    --color-crash: #8c3a94;
+    --color-heart: #c23b55;
+        --color-level-1: #dfe5fd; --color-level-2: #c6d6ea; --color-level-3: #b0c7d2; --color-level-4: #9ab8b9; --color-level-5: #86a79e;
+        --color-on-level: #171a21;
+        --color-divider: rgb(20 30 50 / 0.09);
+    }
+}
+
+:root[data-font="atkinson"] {
+    --font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-font="figtree"] {
+    --font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-large-text] {
+    --font-size-base: 1.3125rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* The size is set on html only, so rem (and with it everything below) scales exactly once. */
+html {
+    font-size: var(--font-size-base);
+    /* Android's gray tap flash on rows and buttons; the controls have their own pressed states. */
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    line-height: 1.55;
+}
+
+/*
+ * Wallpapers: two soft glows tinted from the theme's own background, so one rule serves dark, light and system.
+ * Static on purpose: nothing moves, and they are cheap to paint. Cards stay opaque, which keeps the text contrast intact.
+ */
+:root[data-wallpaper="dusk"] {
+    --wallpaper-tint: #6c7fd1;
+}
+
+:root[data-wallpaper="mist"] {
+    --wallpaper-tint: #6fae9a;
+}
+
+:root[data-wallpaper="dawn"] {
+    --wallpaper-tint: #d49a8a;
+}
+
+:root:is([data-wallpaper="dusk"], [data-wallpaper="mist"], [data-wallpaper="dawn"]) body {
+    background-image:
+        radial-gradient(120% 55% at 12% 0%, color-mix(in srgb, var(--wallpaper-tint) 22%, var(--color-bg)), transparent 72%),
+        radial-gradient(100% 45% at 100% 100%, color-mix(in srgb, var(--wallpaper-tint) 12%, var(--color-bg)), transparent 72%);
+    background-attachment: fixed;
+}
+
+/*
+ * The own picture: a fixed layer behind every page, toned down towards the theme's background by --wallpaper-dim
+ * (40–90 %), so one rule serves dark, light and system. The body turns transparent to let it through; cards stay
+ * opaque. Static: nothing moves.
+ */
+:root[data-wallpaper="custom"] body {
+    background: transparent;
+}
+
+.wallpaper-photo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--color-bg);
+    background-image: var(--wallpaper-picture);
+    background-size: cover;
+    background-position: center;
+}
+
+.wallpaper-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-bg);
+    opacity: var(--wallpaper-dim, 0.6);
+}
+
+:root:not([data-wallpaper="custom"]) .wallpaper-photo {
+    display: none;
+}
+
+h1 {
+    font-size: 1.7em;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 var(--space-4);
+}
+
+h2 {
+    font-size: 1.15em;
+    line-height: 1.3;
+    font-weight: 650;
+    margin: 0 0 var(--space-3);
+}
+
+p {
+    margin: 0 0 var(--space-3);
+}
+
+a {
+    color: var(--color-accent);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.page {
+    display: block;
+    padding: calc(var(--safe-top) + var(--space-4)) max(20px, var(--safe-right)) var(--space-5) max(20px, var(--safe-left));
+    max-width: 40rem;
+    margin: 0 auto;
+}
+
+.muted {
+    color: var(--color-text-muted);
+}
+
+.section {
+    margin-bottom: var(--space-4);
+}
+
+/* Shell: content above a floating-looking bottom navigation. */
+.shell {
+    min-height: 100dvh;
+}
+
+.shell__content {
+    padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--space-3));
+}
+
+.bottom-nav {
+    position: fixed;
+    inset: auto 0 0 0;
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-2) calc(var(--space-2) + var(--safe-bottom));
+    background: var(--color-surface);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -1px 0 var(--color-divider);
+}
+
+/* The note on a completed day floats above the navigation; it covers nothing for long and asks for no answer. */
+.day-complete {
+    position: fixed;
+    inset: auto var(--space-3) calc(var(--nav-height) + var(--safe-bottom) + var(--space-2)) var(--space-3);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-1) var(--space-2) var(--space-3);
+    background: var(--color-surface-raised);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.3);
+}
+
+.day-complete__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.day-complete__title {
+    margin: 0;
+    font-weight: 650;
+}
+
+.day-complete__note {
+    margin: var(--space-1) 0 0;
+    font-size: 0.85em;
+    color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .day-complete {
+        animation: day-complete-in 200ms ease-out;
+    }
+
+    @keyframes day-complete-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+}
+
+.bottom-nav__item {
+    flex: 1;
+    min-height: calc(var(--nav-height) - var(--space-3));
+    min-width: var(--touch-target);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    /* Fixed size: four labels share the width of a phone, and "Einstellungen" must not run over. */
+    font-size: 13px;
+    min-width: 0;
+    padding: 0 2px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    border-radius: var(--radius);
+}
+
+.bottom-nav__item.active {
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    font-weight: 650;
+}
+
+.bottom-nav svg,
+.icon-button svg,
+.button svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Surfaces. */
+.card {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) 20px;
+    margin-bottom: var(--space-3);
+}
+
+.card > :last-child {
+    margin-bottom: 0;
+}
+
+.field {
+    margin-bottom: var(--space-4);
+}
+
+.field__label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-weight: 600;
+}
+
+/*
+ * Choice groups: separate pills, the selected one filled with the accent. All options share a row while they fit;
+ * below --segment-min (set per group, in rem so it follows the text size) every option gets its own row, which
+ * is the flex-basis breakpoint trick: the basis is <= 0 when the group is wide enough and huge when it is not.
+ * The values are the measured text widths of the three option labels plus padding and gaps, with a little reserve;
+ * min-width keeps an option from ever being squeezed below its text, so a wider font wraps instead of overflowing.
+ */
+.segmented {
+    --segment-min: 16rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+}
+
+.choice,
+.button,
+.icon-button {
+    min-height: var(--touch-target);
+    min-width: var(--touch-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font: inherit;
+    color: var(--color-text);
+    border: 0;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.choice {
+    flex: 1 1 calc((var(--segment-min) - 100%) * 999);
+    min-width: max-content;
+    max-width: 100%;
+    /* Drawn slimmer than its 48 dp touch target: the transparent edges above and below still take the tap. */
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-1) var(--space-2);
+    border-block: 4px solid transparent;
+    background-clip: padding-box;
+    text-align: center;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    background-color: var(--color-surface-raised);
+    border-radius: var(--radius);
+}
+
+.choice[aria-checked="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 650;
+}
+
+.button {
+    padding: 0 var(--space-4);
+    min-height: 52px;
+    background: var(--color-surface-raised);
+    border-radius: var(--radius);
+}
+
+.button--primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 650;
+}
+
+.button--text {
+    min-height: var(--touch-target);
+    padding: 0 var(--space-3);
+    background: transparent;
+    color: var(--color-accent);
+    font-weight: 650;
+}
+
+/* A quiet helper action: reads as a hint in the background, but stays tappable (48 dp hit area, drawn smaller). */
+.button--ghost {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 var(--space-3);
+    background: color-mix(in srgb, var(--color-text) 6%, transparent);
+    color: var(--color-text-muted);
+    border: 0;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 500;
+    text-align: left;
+}
+
+.button--ghost::before {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+}
+
+.button--ghost svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.button--ghost:active {
+    background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    color: var(--color-accent);
+}
+
+.card__header:has(.button--ghost) {
+    margin-bottom: var(--space-2);
+}
+
+.button--quiet {
+    background: transparent;
+    color: var(--color-text-muted);
+}
+
+/* A real second choice next to the primary button: clearly a button (tinted, outlined), clearly quieter.
+   The outline uses the muted text color because --color-border is too faint on the dark background. */
+.button--secondary {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    border: 1px solid var(--color-text-muted);
+    font-weight: 650;
+}
+
+.button:active,
+.icon-button:active,
+.choice:active {
+    filter: brightness(1.12);
+}
+
+.page > h1:first-child {
+    margin-top: var(--space-2);
+    font-size: 1.9em;
+}
+
+/* A full date is much longer than "Today", so it is set quieter. */
+.page > h1.page-title--date:first-child {
+    font-size: 1.25em;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.icon-button {
+    padding: 0;
+    background: var(--color-surface-raised);
+    border-radius: 14px;
+}
+
+.badge {
+    padding: 1px var(--space-2);
+    font-size: 0.7em;
+    line-height: 1.4;
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+}
+
+.choice[aria-checked="true"] .badge {
+    background: rgb(0 0 0 / 0.16);
+    color: inherit;
+}
+
+/* Toggles: a real switch, label first when split, otherwise switch then label. */
+.toggle-row {
+    min-height: var(--touch-target);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex: 1;
+    cursor: pointer;
+}
+
+.toggle-row--split {
+    justify-content: space-between;
+}
+
+.toggle-row input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    accent-color: var(--color-accent);
+}
+
+input[role="switch"] {
+    appearance: none;
+    width: 52px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--color-surface-raised);
+    box-shadow: inset 0 0 0 2px var(--color-border);
+    position: relative;
+    cursor: pointer;
+}
+
+input[role="switch"]::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+    transition: transform 0.15s ease;
+}
+
+input[role="switch"]:checked {
+    background: var(--color-accent);
+    box-shadow: none;
+}
+
+input[role="switch"]:checked::before {
+    transform: translateX(20px);
+    background: var(--color-on-accent);
+}
+
+/* Grouped lists: a quiet title above one surface, rows divided by hairlines (Material-style settings). */
+.group-title {
+    margin: 0 var(--space-2) var(--space-2);
+    font-size: 0.9em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-accent);
+}
+
+.group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.group-header--end {
+    justify-content: flex-end;
+}
+
+.group-header .group-title {
+    margin-bottom: 0;
+}
+
+.group-header .button {
+    flex: none;
+    white-space: nowrap;
+}
+
+.order-reset {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    margin: 0 0 var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+}
+
+.order-reset .button {
+    gap: var(--space-2);
+}
+
+.order-reset .button svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.order-reset p {
+    margin: 0;
+    font-size: 0.92em;
+}
+
+.group-hint {
+    margin: var(--space-1) var(--space-2) var(--space-3);
+    font-size: 0.92em;
+}
+
+.list-group {
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+/* Health Connect page: the actions stand in a column like the backup actions. */
+.health-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--action-gap);
+    margin: var(--space-3) 0 var(--space-4);
+}
+
+.health-actions .button--quiet {
+    align-self: flex-start;
+    width: auto;
+}
+
+.health-actions .choice-note {
+    margin: 0;
+}
+
+.health-sync-status {
+    margin: 0;
+}
+
+/* Under "Sync now" for the whole run; the outer line stays (live region) and takes no room while empty. */
+.health-sync-status__line {
+    display: flex;
+    gap: var(--space-2);
+    margin: calc(var(--space-2) - var(--space-4)) var(--space-2) var(--space-4);
+    color: var(--color-text-muted);
+    font-size: 0.92em;
+}
+
+.health-promise {
+    margin: 0 var(--space-2) var(--space-3);
+}
+
+.health-delete {
+    display: flex;
+    flex-direction: column;
+    gap: var(--action-gap);
+}
+
+.health-delete h2,
+.health-delete p {
+    margin: 0;
+}
+
+.health-delete__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--action-gap);
+}
+
+/* BusyActions: the buttons keep their room while the action runs; the wait line stands where they were. */
+.busy-actions {
+    position: relative;
+}
+
+.busy-actions--busy .busy-actions__buttons {
+    visibility: hidden;
+}
+
+/* Like the other wait lines (spinner beside the first line); empty, it takes no room. */
+.busy-actions__wait {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.92em;
+}
+
+/* Health Connect main switch and the folded kinds without values. */
+.health-switch .choice-title {
+    font-weight: 650;
+}
+
+/* Under the switch while Android has yet to take the access back (switched off and on in one session). */
+.health-switch__note {
+    margin: 0;
+    padding: var(--space-2) 20px var(--space-3);
+    background: var(--color-surface-raised);
+    color: var(--color-text-muted);
+    font-size: 0.92em;
+}
+
+/* On, but the access is gone: the one highlighted element of the page, with "Allow access" in it. */
+.health-access {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) 20px;
+    border-radius: var(--radius-lg);
+    background: var(--color-accent-soft);
+}
+
+.health-access h2 {
+    margin: 0 0 var(--space-1);
+    font-size: 1.05rem;
+}
+
+.health-access p {
+    margin: 0 0 var(--space-3);
+}
+
+.health-access .button {
+    width: 100%;
+}
+
+.health-empty__body {
+    padding: var(--space-2) var(--space-3) 0;
+}
+
+.health-empty__body > .choice-note {
+    margin: 0 0 var(--space-2);
+}
+
+/* "How Health Connect works": the way of the values as a column of nodes joined by a line; the phone is a dashed
+   frame around the steps that happen on it. */
+.health-about h2 {
+    margin: var(--space-4) 0 var(--space-2);
+    font-size: 1.15rem;
+}
+
+.health-about ul {
+    margin: 0;
+    padding-inline-start: 1.2em;
+}
+
+.health-about li {
+    margin: 0 0 var(--space-1);
+}
+
+/* About: the version sits right under the title; contact and disclosure are rows that only show text, which can be
+   selected and copied. */
+.about__version {
+    margin-top: calc(-1 * var(--space-2));
+}
+
+/* Two classes, because .list-row is defined further down and would win otherwise. */
+.list-row.info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+}
+
+.info-row .choice-note {
+    margin: 0;
+}
+
+.info-row__value {
+    -webkit-user-select: text;
+    user-select: text;
+    overflow-wrap: anywhere;
+}
+
+/* Links to the project's own addresses: they leave the app, so they look unlike the rows with a chevron that stay in
+   it. The address in the link color, semibold and underlined, with a box-and-arrow icon; the target is at least
+   48 px high. In a sentence the address stands on a line of its own below the text. */
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ext-link__address {
+    overflow-wrap: anywhere;
+}
+
+.ext-icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.link-line .ext-link {
+    display: flex;
+    width: fit-content;
+    margin-top: -4px;
+}
+
+.link-status {
+    display: block;
+    font-size: 0.9em;
+    color: var(--color-text-muted);
+}
+
+/* A contact row that opens its address: the whole row is the target, the icon sits where other rows have the
+   chevron. Two classes, because .list-row is defined further down and would win otherwise. */
+a.list-row.ext-row {
+    flex-direction: row;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ext-row__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ext-row .info-row__value {
+    color: var(--color-accent);
+}
+
+a.list-row.ext-row .ext-icon {
+    margin-inline-start: auto;
+    color: var(--color-accent);
+}
+
+/* The support sentence in a card of its own, set apart from the contact rows and only a shade off the other cards. */
+.about__support {
+    margin: var(--space-5) 0;
+    padding: var(--space-3) 20px var(--space-1);
+    background: color-mix(in srgb, var(--color-surface) 93%, var(--color-accent));
+    border-radius: var(--radius-lg);
+}
+
+.about__support .link-line {
+    margin: 0;
+}
+
+/* The quiet line at the very end of "About": far below the rest, small and muted, with a small heart that beats
+   once when the line is tapped. */
+.about__footer {
+    margin: calc(3 * var(--space-5)) 0 var(--space-2);
+    padding: var(--space-3) 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.about__heart {
+    width: 0.95em;
+    height: 0.95em;
+    margin-inline-start: 4px;
+    vertical-align: -0.14em;
+    fill: var(--color-heart);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .about__footer:active .about__heart {
+        animation: about-heartbeat 0.9s ease-in-out;
+    }
+
+    @keyframes about-heartbeat {
+        0%, 100% { transform: scale(1); }
+        20% { transform: scale(1.25); }
+        40% { transform: scale(1); }
+        60% { transform: scale(1.15); }
+    }
+}
+
+/* Licences: the components as cards like the tables of the privacy policy, the licence texts folded, and the long
+   texts wrapped to the screen in the font of the app. */
+.licenses code {
+    font-family: inherit;
+    overflow-wrap: anywhere;
+}
+
+.license-text {
+    margin: 0 0 var(--space-2);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+}
+
+.license-text summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 48px;
+    padding: 0 var(--space-3);
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+}
+
+.license-text summary::-webkit-details-marker {
+    display: none;
+}
+
+.license-text summary svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transform: rotate(90deg);
+}
+
+.license-text[open] summary svg {
+    transform: rotate(-90deg);
+}
+
+.license-text__body,
+.licenses__notice {
+    margin: 0;
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.license-text__body {
+    padding: 0 var(--space-3) var(--space-3);
+}
+
+.licenses__source {
+    margin-top: calc(-1 * var(--space-2));
+}
+
+/* Privacy policy: long text with headings and lists. A table does not fit on a phone, so each body row becomes a
+   card; the column names stand as small labels in the cells, so the header row is hidden. */
+.legal__web {
+    margin-bottom: var(--space-4);
+}
+
+.legal__text h2 {
+    margin: var(--space-5) 0 var(--space-2);
+    font-size: 1.15rem;
+    /* Below the status bar, which the fading strip at the top covers, so a jump to a section shows its heading. */
+    scroll-margin-top: calc(var(--safe-top) + var(--space-4));
+}
+
+.legal__text ul {
+    margin: 0 0 var(--space-3);
+    padding-inline-start: 1.2em;
+}
+
+.legal__text li {
+    margin: 0 0 var(--space-2);
+}
+
+.legal__text table,
+.legal__text tbody,
+.legal__text td {
+    display: block;
+}
+
+.legal__text table {
+    margin: 0 0 var(--space-3);
+}
+
+.legal__text thead {
+    display: none;
+}
+
+.legal__text tr {
+    display: block;
+    margin: 0 0 var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+}
+
+.legal__text td {
+    padding: 2px 0;
+}
+
+.legal__text td:first-child {
+    font-weight: 700;
+}
+
+.legal__label {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: 0.85em;
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+.health-flow {
+    display: grid;
+    margin: var(--space-4) 0;
+    padding: 0;
+    list-style: none;
+}
+
+.health-flow li {
+    margin: 0;
+}
+
+.health-flow__node {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-3) 0;
+}
+
+.health-flow__node:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: calc(var(--space-3) + 44px);
+    bottom: calc(-1 * var(--space-1));
+    width: 2px;
+    background: var(--color-border);
+}
+
+.health-flow__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--color-surface-raised);
+    color: var(--color-text-muted);
+}
+
+.health-flow__icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.health-flow__title {
+    margin: 0;
+    font-weight: 650;
+}
+
+.health-flow__text {
+    margin: 2px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.health-flow__group {
+    position: relative;
+}
+
+.health-flow__group::before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: calc(-1 * var(--space-1));
+    height: calc(var(--space-2) + 1.4rem);
+    width: 2px;
+    background: var(--color-border);
+}
+
+.health-flow__phone {
+    display: block;
+    margin: 0 0 calc(-1 * var(--space-2));
+    padding: var(--space-2) 0 0 36px;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.health-flow--phone {
+    margin: var(--space-2) 0 0;
+    padding: 0 var(--space-3) var(--space-1);
+    border: 1.5px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.health-flow__node--hc .health-flow__icon {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+}
+
+.health-flow__node--hc .health-flow__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Sheet with several choices: one column, the highlighted one first. */
+.sheet__actions {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+/* Settings hub: several lists under one title sit close together; the gap between titled groups stays. */
+.settings-group {
+    margin-bottom: var(--space-4);
+}
+
+.settings-group .list-group {
+    margin-bottom: var(--space-2);
+}
+
+.list-row {
+    min-height: 60px;
+    padding: var(--space-2) 20px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.list-row + .list-row {
+    border-top: 1px solid var(--color-divider);
+}
+
+.list-row--stack {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+}
+
+.list-row--stack > .segmented {
+    margin: var(--space-1) 0 var(--space-3);
+}
+
+.list-row--stack > .field__label {
+    margin: var(--space-2) 0;
+}
+
+.list-row--module {
+    display: flex;
+}
+
+.list-row__main {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 52px;
+}
+
+.list-row__name {
+    flex: 1;
+}
+
+.list-row__actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.list-row--dim .list-row__name {
+    color: var(--color-text-muted);
+}
+
+a.list-row,
+button.list-row {
+    width: 100%;
+    justify-content: space-between;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+a.list-row:active,
+button.list-row:active {
+    background: var(--color-surface-raised);
+}
+
+.list-row svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+a.list-row svg {
+    color: var(--color-text-muted);
+}
+
+.choice-title {
+    display: block;
+    font-weight: 650;
+}
+
+/* The language choice: the machine-translated group sits close under its own quiet title. */
+.list-row--stack > .lang-choice {
+    margin: var(--space-1) 0 var(--space-3);
+}
+
+.lang-choice__more {
+    margin-top: var(--space-2);
+}
+
+.lang-choice__title {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: 0.9em;
+    color: var(--color-text-muted);
+}
+
+.lang-choice__part {
+    white-space: nowrap;
+}
+
+/* A long language name wraps inside its pill (between its parts) instead of filling it to the edge. */
+.lang-choice .choice {
+    min-width: 0;
+    padding-inline: var(--space-3);
+    text-align: center;
+}
+
+.lang-choice__name {
+    text-wrap: balance;
+}
+
+.choice-note {
+    display: block;
+    font-size: 0.9em;
+    color: var(--color-text-muted);
+}
+
+.check {
+    color: var(--color-accent);
+}
+
+.check[hidden] {
+    display: block;
+    visibility: hidden;
+}
+
+/* Onboarding: full screen, no navigation. */
+.onboarding {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.consent-gate,
+.settings-unreadable,
+.startup-notice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    justify-content: center;
+    min-height: 100dvh;
+}
+
+/* Stacked full-width actions, primary first; the wider gap keeps a confirmation away from "Cancel". */
+.startup-notice__actions,
+.settings-unreadable__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--action-gap);
+}
+
+.onboarding__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--touch-target);
+}
+
+.onboarding__header p {
+    margin: 0;
+}
+
+.progress {
+    height: 6px;
+    margin: var(--space-2) 0 var(--space-5);
+    background: var(--color-surface-raised);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    border-radius: 999px;
+}
+
+/* Onboarding step 2: a calm lead and four feature rows. */
+.onboarding__lead {
+    font-size: 1.15em;
+    line-height: 1.45;
+    padding-left: var(--space-3);
+    border-left: 3px solid var(--color-accent);
+    margin: 0 0 var(--space-3);
+    overflow-wrap: anywhere;
+}
+
+.feature-list {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.feature {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+}
+
+.feature > div {
+    min-width: 0;
+}
+
+.feature__icon {
+    flex: none;
+    box-sizing: content-box;
+    width: 24px;
+    height: 24px;
+    padding: var(--space-2);
+    border-radius: 50%;
+    background: var(--color-accent-soft);
+    stroke: var(--color-accent);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.feature__title {
+    margin: 0 0 var(--space-1);
+}
+
+.feature p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Onboarding step 4: grouped modules, badge on its own line below the name. */
+.module-group__title {
+    margin: var(--space-4) 0 var(--space-2);
+}
+
+.module-list {
+    margin: 0;
+}
+
+.module-row {
+    flex: 1;
+    min-width: 0;
+    gap: var(--space-3);
+}
+
+.module-row__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.module-row__badge {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.8em;
+}
+
+.module-note {
+    margin: var(--space-4) 0 0;
+    line-height: 1.5;
+}
+
+.onboarding__restore {
+    margin-top: var(--space-3);
+    align-self: flex-start;
+}
+
+.onboarding__footer {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    display: flex;
+    gap: var(--space-3);
+    justify-content: flex-end;
+}
+
+.onboarding__footer .button--primary {
+    flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Today screen: day bar and check-in cards. */
+.day-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.day-bar__pick {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: var(--touch-target);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.day-bar__pick:focus-within {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.day-bar__text {
+    text-align: center;
+    font-weight: 650;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+/* The native input sits invisibly on top, so a tap anywhere opens the picker and the text can wrap freely. */
+.day-bar__input {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.text-input {
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0 var(--space-3);
+    min-height: var(--touch-target);
+}
+
+.field-error {
+    margin: var(--space-2) 0 0;
+    color: var(--color-accent);
+    font-weight: 650;
+}
+
+.card {
+    container-type: inline-size;
+    margin: 10px 0;
+    padding: 12px 14px;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+}
+
+.card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+/* The title takes no tap, so the header is only as tall as the text; with a button it keeps the 48 dp target. */
+.card__header:has(.button) {
+    min-height: var(--touch-target);
+}
+
+/* The first field sits close under the title, and two yes/no questions close to each other. */
+.card > .card__header + * {
+    margin-top: var(--space-2);
+}
+
+.card > .yes-no-field + .yes-no-field {
+    margin-top: var(--space-2);
+}
+
+.card__title {
+    margin: 0;
+    font-size: 1.15em;
+}
+
+/* Values from Health Connect under a card's own input: read only and quiet, one divider above.
+   The source stays muted, the value is in the text color so that it can be read at a glance. */
+.health-readout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    margin: var(--space-3) 0 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-divider);
+    color: var(--color-text-muted);
+    font-size: 0.92em;
+}
+
+.health-readout__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-self: stretch;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+}
+
+.health-readout__value {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.health-readout__detail {
+    margin: 0;
+}
+
+.health-readout__part {
+    white-space: nowrap;
+}
+
+.health-readout__take {
+    align-self: flex-end;
+    margin-top: var(--space-2);
+}
+
+.health-readout--reading {
+    flex-direction: row;
+    gap: var(--space-2);
+}
+
+/* Beside the first line of the text, also when the hint wraps. */
+.health-readout__spinner {
+    flex: none;
+    margin-top: 0.25em;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent-soft);
+    border-top-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .health-readout__spinner {
+        animation: startup-spin 1.1s linear infinite;
+    }
+}
+
+.card__status {
+    min-height: 1.25em;
+    line-height: 1.25;
+    margin: var(--space-1) 0 0;
+    font-size: 0.85em;
+    color: var(--color-text-muted);
+}
+
+.card__status--error {
+    color: var(--color-text);
+    font-weight: 650;
+}
+
+.emoji-scale {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+.emoji-option {
+    min-width: 0;
+    min-height: var(--touch-target);
+    padding: 0;
+    font: inherit;
+    font-size: clamp(1.1rem, 6cqw, 1.35rem);
+    line-height: 1;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+    cursor: pointer;
+}
+
+/* Five touch targets of 48px and their gaps need 272px; below that the row wraps instead of shrinking them. */
+@container (max-width: 271px) {
+    .emoji-scale {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.emoji-option[aria-checked="true"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+}
+
+.scale-slider__label {
+    display: block;
+    margin-bottom: var(--space-2);
+}
+
+/*
+ * The label line: the reset floats at its right end as a small raised disc. Its 48 dp target reaches up from the bottom
+ * of the line; with the margin above the slider it ends where the target of the field above begins.
+ */
+.scale-slider__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 32px;
+}
+
+.scale-slider__head .scale-slider__label {
+    margin-bottom: 0;
+}
+
+.scale-slider__reset {
+    flex: none;
+    align-items: flex-end;
+    height: var(--touch-target);
+    margin: calc(32px - var(--touch-target)) calc(-1 * var(--step-out-end)) 0 0;
+    padding: 0 0 5px;
+    background: none;
+}
+
+.scale-slider__reset svg {
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    padding: 4px;
+    stroke-width: 2.4;
+    border-radius: 50%;
+    background: var(--color-surface-raised);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.28);
+}
+
+/*
+ * Minus and plus for the fine adjustment: bare glyphs over the ends of the slider's surface, their 48 dp targets reach
+ * into the padding of the card (--step-out-*). Without a value there is nothing to adjust, so they and the reset are away.
+ */
+.scale-slider {
+    --step-out-start: 14px;
+    --step-out-end: 14px;
+    --step-room-start: calc(var(--touch-target) - var(--step-out-start));
+    --step-room-end: calc(var(--touch-target) - var(--step-out-end));
+
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.scale-slider__row {
+    position: relative;
+}
+
+.scale-slider__step {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    background: none;
+    color: var(--color-text-muted);
+    touch-action: manipulation;
+}
+
+.scale-slider__step--down {
+    left: calc(-1 * var(--step-out-start));
+}
+
+.scale-slider__step--up {
+    right: calc(-1 * var(--step-out-end));
+}
+
+/* Quiet on purpose; with this opacity they still keep 3:1 on the card and on a selected entry, light and dark (E2E). */
+.scale-slider__step svg {
+    width: 15px;
+    height: 15px;
+    stroke-width: 1.5;
+    opacity: 0.7;
+}
+
+.scale-slider--unset .scale-slider__step,
+.scale-slider--unset .scale-slider__reset {
+    visibility: hidden;
+}
+
+.number-field__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.number-field__value--unset {
+    color: var(--color-text-muted);
+}
+
+/*
+ * A slim pill that fills up to the value; the number lives inside it. The outer box keeps the 48 dp touch target and
+ * holds the native range on top for touch and a11y; only the track inside is drawn. Its height is in em, so a larger
+ * text size makes the pill taller and never cuts the value.
+ */
+.pill-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: var(--touch-target);
+    padding: 0 var(--step-room-end) 0 var(--step-room-start);
+}
+
+/* The size of the scale is the same with and without a value: rangegesture.js measures on it. */
+.pill-slider__scale {
+    flex: 1;
+    min-width: 0;
+}
+
+.pill-slider__track {
+    --fill: max(var(--pct), 1.8em);
+
+    position: relative;
+    height: 1.8em;
+    overflow: hidden;
+    font-size: 0.9em;
+    background: var(--color-surface-raised);
+    border-radius: 999px;
+}
+
+/* Drawn to both edges while there are no glyphs beside it. */
+.pill-slider--unset .pill-slider__track {
+    margin: 0 calc(-1 * var(--step-room-end)) 0 calc(-1 * var(--step-room-start));
+}
+
+.pill-slider:focus-within .pill-slider__track {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.pill-slider__fill {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--fill);
+    background: var(--color-accent);
+    border-radius: inherit;
+    transition: width 80ms linear;
+}
+
+/*
+ * The value stays at the left edge whatever its length or the text size. It is drawn twice: in the fill (on the
+ * accent color, cut off by the fill's own edge) and over the track (in the text color, cut off at the fill's
+ * edge by clip-path), so the color changes exactly where the fill ends and neither part can lose contrast.
+ */
+.pill-slider__fill-value {
+    flex: none;
+    margin: 0 8px 0 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--color-on-accent);
+}
+
+/* The grip at the end of the fill follows the value in one line: without room beside the value it is cut off, so it never covers it. */
+.pill-slider__grip {
+    flex: none;
+    width: 3px;
+    height: 1em;
+    margin: 0 10px 0 auto;
+    border-radius: 2px;
+    background: var(--color-on-accent);
+    opacity: 0.35;
+}
+
+.pill-slider__value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--color-text);
+    pointer-events: none;
+    clip-path: inset(0 0 0 var(--fill));
+}
+
+.pill-slider--unset .pill-slider__value {
+    justify-content: center;
+    padding-left: 0;
+    color: var(--color-text-muted);
+    clip-path: none;
+}
+
+.pill-slider--unset .pill-slider__fill {
+    display: none;
+}
+
+.pill-slider input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+}
+
+/*
+ * Slider surfaces (rangegesture.js): the page keeps vertical scrolling, and the input itself takes no touch, so
+ * scrolling over a slider never sets or changes a value. The input stays focusable for the keyboard and TalkBack.
+ */
+[data-range-gesture] {
+    touch-action: pan-y;
+    cursor: pointer;
+}
+
+[data-range-gesture] input[type="range"] {
+    pointer-events: none;
+}
+
+.number-field {
+    -webkit-user-select: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.scale-slider,
+.number-field {
+    margin-top: var(--space-3);
+}
+
+.number-field__value {
+    min-width: 3ch;
+    text-align: center;
+    font-weight: 650;
+}
+
+.tag-picker__heading {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: 0.85em;
+}
+
+/* A visible label above a picker that follows another field keeps it apart from that field. */
+.tag-field__label {
+    margin: var(--space-3) 0 var(--space-2);
+}
+
+.tag-field__label + .tag-picker > .tag-picker__heading:first-child {
+    margin-top: 0;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.tag-chip {
+    min-height: var(--touch-target);
+    padding: 0 var(--space-3);
+    font: inherit;
+    color: var(--color-text);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: var(--color-surface-raised);
+    cursor: pointer;
+}
+
+.tag-chip[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    font-weight: 650;
+}
+
+
+
+/* A chosen entry with its own value: a slim block with an accent edge, so the value visibly belongs to the entry. */
+.selected-item {
+    margin-top: var(--space-2);
+    padding: var(--space-1) var(--space-2) var(--space-2) var(--space-3);
+    background: var(--color-surface-raised);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--color-accent);
+}
+
+.selected-item__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.selected-item__name {
+    margin: 0;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* The remove button keeps its 48 dp target but overlaps the block's padding instead of making the header tall. */
+.selected-item__header .icon-button {
+    margin: -6px -6px -6px 0;
+}
+
+/* The name above says what the value is for, so its own label is only for screen readers. */
+.selected-item .scale-slider__label,
+.selected-item .text-field__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.selected-item .text-field {
+    margin-top: 0;
+}
+
+/* Clear of the remove button above, whose target reaches below the header; the glyphs stay inside the block. */
+.selected-item .scale-slider {
+    --step-out-start: 16px;
+    --step-out-end: 8px;
+
+    margin-top: var(--space-2);
+}
+
+.selected-item .scale-slider__head {
+    min-height: 0;
+}
+
+.selected-item .pill-slider__track,
+.selected-item .text-field__input {
+    background: var(--color-surface);
+}
+
+/*
+ * Pain body map. The shapes only draw; the transparent .body-map__hit rectangles on top take the taps and are
+ * larger than the shapes. A marked region is tinted on a blue (0, none) to red (10) scale: the hue turns from 255
+ * through violet to 25 in oklch (--level is set per region), vivid like a material palette, with a soft sheen
+ * from the upper left over the whole body. Lines stay fine;
+ * borders appear only where the value changes. The intensity is also given as text (summary, labels).
+ */
+.body-map {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.body-map__view {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+}
+
+.body-map--both .body-map__view {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.body-map__body {
+    fill: var(--color-surface-raised);
+}
+
+.body-map__region {
+    fill: transparent;
+}
+
+.body-map__region--marked {
+    fill: color-mix(in oklab,
+        oklch(0.63 0.2 calc(var(--intensity-hue-start) + var(--level) * var(--intensity-hue-step)))
+        var(--intensity-mix), var(--color-surface-raised));
+}
+
+.body-map__region--unrated {
+    fill: color-mix(in oklab, var(--color-text) 12%, var(--color-surface-raised));
+}
+
+.body-map__sheen-light {
+    stop-color: #fff;
+    stop-opacity: 0.34;
+}
+
+.body-map__sheen-fade {
+    stop-color: #fff;
+    stop-opacity: 0.04;
+}
+
+.body-map__sheen-clear {
+    stop-color: #000;
+    stop-opacity: 0;
+}
+
+.body-map__sheen-shade {
+    stop-color: #000;
+    stop-opacity: 0.16;
+}
+
+.body-map__border {
+    stroke: var(--color-text);
+    stroke-opacity: 0.28;
+    stroke-width: 0.7;
+    stroke-linecap: round;
+}
+
+.body-map__border--guide {
+    stroke-opacity: 0.13;
+    stroke-width: 0.6;
+}
+
+.body-map__border--unrated {
+    stroke-opacity: 0.5;
+    stroke-dasharray: 1.2 2;
+}
+
+.body-map__anatomy path {
+    fill: none;
+    stroke: var(--color-text);
+    stroke-opacity: 0.3;
+    stroke-width: 0.6;
+    stroke-linecap: round;
+}
+
+.body-map__contour {
+    fill: none;
+    stroke: var(--color-text);
+    stroke-opacity: 0.55;
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+}
+
+/* Clipped to the body, so only half of the contour stroke shows; hence twice the width of the inner lines. */
+.body-map__selection line {
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    stroke-linecap: round;
+}
+
+.body-map__selection-contour {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+/* 12 map units at the normal text size, 14 with large text (2/3 of the base size); the map scales them with itself. */
+.body-map__side {
+    fill: var(--color-text-muted);
+    font-size: 0.6667em;
+    font-weight: 700;
+}
+
+.body-map__hit {
+    fill: transparent;
+    pointer-events: all;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* The rectangle of press, hold and drag; bodymap.js shows it and sets its size. */
+.body-map__lasso {
+    display: none;
+    fill: var(--color-accent-soft);
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    stroke-dasharray: 3 2;
+    pointer-events: none;
+}
+
+.body-map__hit:focus-visible {
+    fill: var(--color-accent-soft);
+    stroke: var(--color-accent);
+    stroke-width: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .body-map__region {
+        transition: fill 150ms ease-out;
+    }
+}
+
+/* The same scale as the map, in steps of two. */
+.intensity-legend {
+    max-width: 280px;
+    margin: var(--space-2) auto 0;
+    padding: 0 var(--space-4);
+}
+
+.intensity-legend__bar {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,
+        color-mix(in oklab, oklch(0.63 0.2 var(--intensity-hue-start)) var(--intensity-mix), var(--color-surface-raised)),
+        color-mix(in oklab, oklch(0.63 0.2 calc(var(--intensity-hue-start) + 2 * var(--intensity-hue-step))) var(--intensity-mix), var(--color-surface-raised)),
+        color-mix(in oklab, oklch(0.63 0.2 calc(var(--intensity-hue-start) + 4 * var(--intensity-hue-step))) var(--intensity-mix), var(--color-surface-raised)),
+        color-mix(in oklab, oklch(0.63 0.2 calc(var(--intensity-hue-start) + 6 * var(--intensity-hue-step))) var(--intensity-mix), var(--color-surface-raised)),
+        color-mix(in oklab, oklch(0.63 0.2 calc(var(--intensity-hue-start) + 8 * var(--intensity-hue-step))) var(--intensity-mix), var(--color-surface-raised)),
+        color-mix(in oklab, oklch(0.63 0.2 calc(var(--intensity-hue-start) + 10 * var(--intensity-hue-step))) var(--intensity-mix), var(--color-surface-raised)));
+}
+
+.intensity-legend__labels {
+    position: relative;
+    height: 1.4em;
+    margin-top: 4px;
+    font-size: 0.8em;
+    color: var(--color-text-muted);
+}
+
+.intensity-legend__labels span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+/* Pain card: view switch, the editor of the tapped region and the text summary below the map. */
+.pain-card__views {
+    --segment-min: 11rem;
+
+    margin-bottom: var(--space-3);
+}
+
+.pain-card__hint {
+    margin: 0 0 var(--space-2);
+    text-align: center;
+}
+
+/*
+ * Sticks above the bottom navigation while the map is in view, so the next tap is always within reach. It stays
+ * compact (one row of intensity buttons, Done in the header) and scrolls inside itself when the kinds make it tall.
+ */
+.pain-editor {
+    position: sticky;
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--space-2));
+    z-index: 1;
+    max-height: 55vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-top: var(--space-3);
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    background: var(--color-surface);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+}
+
+.pain-editor__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.pain-editor__name {
+    flex: 1 1 0;
+    min-width: 5rem;
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Mild / moderate / severe share one row down to a narrow editor. */
+.pain-editor .intensity-buttons {
+    --segment-min: 12rem;
+}
+
+.pain-editor .tag-picker {
+    margin-top: var(--space-3);
+}
+
+.pain-editor__area {
+    display: flex;
+    margin: 0 0 var(--space-1);
+    padding-inline: 0;
+    text-align: start;
+}
+
+.pain-editor__hint {
+    margin: var(--space-2) 0 0;
+    font-size: 0.85em;
+}
+
+.pain-editor__done {
+    min-height: var(--touch-target);
+    padding: 0 var(--space-3);
+}
+
+.pain-summary {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+}
+
+.pain-summary__item {
+    width: 100%;
+    min-height: var(--touch-target);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+    text-align: start;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.pain-summary__item[aria-current="true"] {
+    border-color: var(--color-accent);
+}
+
+.pain-summary__name {
+    font-weight: 650;
+}
+
+.pain-summary__details {
+    color: var(--color-text-muted);
+}
+
+.region-list__heading {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: 0.9em;
+    font-weight: 650;
+}
+
+.region-list__heading:first-child {
+    margin-top: 0;
+}
+
+.region-list__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+}
+
+/* Part name, then left and right; on narrow screens with large text the buttons move below the name. */
+.region-list__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.region-list__part {
+    flex: 1 1 6rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* Left and right always wrap together. */
+.region-list__sides {
+    flex: 1 1 10rem;
+    display: flex;
+    gap: var(--space-2);
+}
+
+.region-list__sides .region-list__button {
+    flex: 1 1 0;
+}
+
+.region-list__button--wide {
+    flex: 1 1 100%;
+    text-align: start;
+}
+
+.region-list__button[aria-current="true"] {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Wallpaper preview in the advanced settings: the same glows in a small tile. */
+.wallpaper-swatch {
+    flex: none;
+    width: 56px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background-color: var(--color-bg);
+}
+
+.wallpaper-swatch[data-swatch="dusk"] {
+    --wallpaper-tint: #6c7fd1;
+}
+
+.wallpaper-swatch[data-swatch="mist"] {
+    --wallpaper-tint: #6fae9a;
+}
+
+.wallpaper-swatch[data-swatch="dawn"] {
+    --wallpaper-tint: #d49a8a;
+}
+
+.wallpaper-swatch:not([data-swatch="none"], [data-swatch="custom"]) {
+    background-image:
+        radial-gradient(120% 90% at 12% 0%, color-mix(in srgb, var(--wallpaper-tint) 22%, var(--color-bg)), transparent 72%),
+        radial-gradient(100% 80% at 100% 100%, color-mix(in srgb, var(--wallpaper-tint) 12%, var(--color-bg)), transparent 72%);
+}
+
+.wallpaper-swatch[data-swatch="custom"] {
+    display: grid;
+    place-items: center;
+    color: var(--color-text-muted);
+}
+
+.wallpaper-swatch svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The stored own picture as a thumbnail in its tile; the icon shows only while there is none. */
+:root[data-has-picture] .wallpaper-swatch[data-swatch="custom"] {
+    background-image: var(--wallpaper-picture);
+    background-size: cover;
+    background-position: center;
+}
+
+:root[data-has-picture] .wallpaper-swatch[data-swatch="custom"] svg {
+    display: none;
+}
+
+/*
+ * The own picture's card: the tile on top, below a divider everything that belongs to it, indented to the text
+ * of the tile (row padding + swatch + gap), so it reads as part of the picture and not as a section of its own.
+ */
+.wallpaper-own__tools {
+    padding: 0 20px var(--space-2) calc(20px + 56px + var(--space-3));
+    border-top: 1px solid var(--color-divider);
+}
+
+.wallpaper-own__action {
+    width: 100%;
+    min-height: var(--touch-target);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.wallpaper-own__action svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--color-text-muted);
+}
+
+.wallpaper-own__action:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.wallpaper-own__note {
+    margin: var(--space-1) 0 var(--space-2);
+    font-size: 0.9em;
+}
+
+/* The dimming of the own picture: a plain range with a thumb large enough to hit. */
+.wallpaper-dim {
+    padding: var(--space-3) 0 var(--space-1);
+}
+
+.wallpaper-dim__head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.wallpaper-dim input[type="range"] {
+    width: 100%;
+    min-height: var(--touch-target);
+    margin: 0;
+    accent-color: var(--color-accent);
+}
+
+.list-row__lead {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: left;
+}
+
+/* Long press explains these: no text selection, no system context menu, a quiet pressed state. */
+[data-help] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Bottom sheet for explanations. */
+.sheet {
+    width: min(100%, 40rem);
+    max-width: 100%;
+    margin: auto auto 0;
+    padding: 0;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.sheet::backdrop {
+    background: rgb(0 0 0 / 0.55);
+}
+
+.sheet__body {
+    padding: var(--space-4) 20px calc(var(--space-4) + var(--safe-bottom));
+}
+
+.sheet__body h2 {
+    margin-bottom: var(--space-2);
+}
+
+.level-hint {
+    margin: var(--space-2) 0 0;
+    font-size: 0.9em;
+}
+
+.explanation {
+    margin-bottom: var(--space-4);
+}
+
+.explanation__terms {
+    margin: 0;
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+}
+
+.explanation__terms dt {
+    font-weight: 650;
+}
+
+.explanation__terms dd {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-muted);
+}
+
+.explanation__terms dd:last-child {
+    margin-bottom: 0;
+}
+
+.tip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-accent-soft);
+    border-radius: var(--radius);
+}
+
+.tip p {
+    flex: 1 1 14rem;
+    margin: 0;
+}
+
+
+
+
+/* Tag dialog: one field per block, counters and errors directly under the field. */
+.tag-dialog__context {
+    margin: 0 0 var(--space-3);
+}
+
+.tag-dialog__field {
+    margin-bottom: var(--space-3);
+}
+
+.tag-dialog__field .text-input {
+    width: 100%;
+}
+
+.tag-dialog__description {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+    resize: vertical;
+}
+
+.tag-dialog__count {
+    margin: var(--space-1) 0 0;
+    font-size: 0.85em;
+    text-align: right;
+}
+
+.tag-dialog__field .field-error {
+    margin-top: var(--space-1);
+}
+
+.tag-dialog__offer {
+    margin-bottom: var(--space-3);
+}
+
+.tag-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+
+/* Tags settings: one block per field, a row per tag with quiet icon actions on the right. */
+.tags-group {
+    margin-bottom: var(--space-5);
+}
+
+.tags-group__subheading {
+    margin: var(--space-3) var(--space-2) var(--space-2);
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
+.tags-group .list-group {
+    margin-bottom: 0;
+}
+
+.tag-row {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+}
+
+.tag-row__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.tag-row__description {
+    overflow: hidden;
+    font-size: 0.85em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tag-row .list-row__actions {
+    flex: none;
+    gap: 0;
+}
+
+.icon-button--plain {
+    background: transparent;
+    color: var(--color-text-muted);
+}
+
+.icon-button--plain:active {
+    background: var(--color-surface-raised);
+}
+
+/* Yes/No, single choice, time and text fields. Reset sits beside the choices like in the number field. */
+.yes-no-field,
+.choice-field,
+.time-field,
+.text-field {
+    margin-top: var(--space-3);
+}
+
+.yes-no-field__label,
+.choice-field__label,
+.time-field__label,
+.text-field__label {
+    display: block;
+    margin-bottom: var(--space-2);
+}
+
+.yes-no-field__controls,
+.choice-field__controls,
+.time-field__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.yes-no-field__choices,
+.choice-field__choices {
+    flex: 1;
+    min-width: 0;
+}
+
+.yes-no-field__choices {
+    --segment-min: 10rem;
+}
+
+.choice-field__choices {
+    --segment-min: 26rem;
+}
+
+.time-field__input,
+.text-field__input {
+    min-height: var(--touch-target);
+    padding: 0 var(--space-3);
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 0;
+    border-radius: var(--radius);
+}
+
+.text-field__input {
+    display: block;
+    width: 100%;
+    padding: var(--space-3);
+    resize: vertical;
+}
+
+.time-field__input:focus-visible,
+.text-field__input:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.text-field__count {
+    margin: var(--space-1) 0 0;
+    font-size: 0.85em;
+    text-align: right;
+}
+
+/* Crash flow. The running-crash banner stays at the top of every main screen: one centered line, a soft orchid tint
+   with a faint sheen from the top left and a thin line below (--color-crash). */
+.crash-banner {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 0;
+    /* The tint runs up behind the status bar, so the bar takes the banner's color and nothing overlaps. */
+    padding: calc(var(--safe-top) + var(--space-2)) max(var(--space-3), var(--safe-right)) var(--space-2) max(var(--space-3), var(--safe-left));
+    text-align: center;
+    background:
+        linear-gradient(135deg, rgb(255 255 255 / 0.1), transparent 45%),
+        color-mix(in srgb, var(--color-crash) 12%, var(--color-surface));
+    border-bottom: 2px solid var(--color-crash);
+}
+
+.crash-banner__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2) var(--space-3);
+}
+
+.crash-banner__text {
+    margin: 0;
+    font-weight: 650;
+}
+
+.crash-banner__hint {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--color-text-muted);
+}
+
+.crash-banner .button {
+    min-height: var(--touch-target);
+    padding: 0 var(--space-3);
+}
+
+.crash-banner--ended .intensity-buttons {
+    justify-content: center;
+    margin: var(--space-1) 0;
+}
+
+.crash-start,
+.crash-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Drawn slimmer than its 48 dp touch target: the transparent edges above and below still take the tap. */
+.crash-start {
+    border-block: 3px solid transparent;
+    background-clip: padding-box;
+}
+
+.crash-list {
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.crash-list li + li {
+    margin-top: var(--space-2);
+}
+
+.crash-row {
+    display: block;
+    width: 100%;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    min-height: var(--touch-target);
+    padding: var(--space-2) var(--space-3);
+    text-align: left;
+    background: var(--color-surface-raised);
+    border-radius: var(--radius);
+}
+
+.crash-row--running {
+    border-left: 3px solid var(--color-crash);
+}
+
+/* Editor: beginning and end as two blocks; header with the label and its actions, then date and time side by side. */
+.crash-editor__times {
+    margin-bottom: var(--space-3);
+    background: var(--color-surface-raised);
+    border-radius: var(--radius);
+}
+
+.crash-editor__times .datetime-field + .datetime-field {
+    border-top: 1px solid var(--color-divider);
+}
+
+.datetime-field {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.datetime-field__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: var(--touch-target);
+}
+
+.datetime-field__label {
+    font-weight: 650;
+}
+
+.datetime-field__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.datetime-field__controls,
+.datetime-field__empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.datetime-field__empty {
+    justify-content: space-between;
+}
+
+/* The date takes the free width and the time what it needs, so neither is cut; if both do not fit, the time wraps. */
+.datetime-field__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: var(--touch-target);
+    padding: 0 var(--space-2);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font: inherit;
+    cursor: pointer;
+}
+
+.datetime-field__time {
+    flex: 0 0 auto;
+    min-width: 7.5rem;
+}
+
+/* Our icons sit at the right edge. In a browser's time input the native indicator stays invisible over the whole field. */
+.datetime-field__input,
+.time-field__input {
+    position: relative;
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: left;
+    padding-right: calc(var(--space-2) + 28px);
+    background-repeat: no-repeat;
+    background-position: right var(--space-2) center;
+    background-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.datetime-field__date {
+    background-image: var(--icon-calendar);
+}
+
+.datetime-field__time,
+.time-field__input {
+    background-image: var(--icon-clock);
+}
+
+.time-input--unset {
+    color: var(--color-text-muted);
+}
+
+.datetime-field__input::-webkit-calendar-picker-indicator,
+.time-field__input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.datetime-field--error .datetime-field__input {
+    border-color: var(--color-crash);
+    box-shadow: 0 0 0 1px var(--color-crash);
+}
+
+/* A refusal sits under the field it is about: a quiet note in the crash color, set apart from the inputs. */
+.field-error--box {
+    margin: var(--space-3) 0 var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-text-muted);
+    background: color-mix(in srgb, var(--color-crash) 8%, var(--color-surface));
+    border-left: 2px solid var(--color-crash);
+    border-radius: var(--radius);
+    font-size: 0.9em;
+    font-weight: 400;
+}
+
+.crash-editor__field {
+    margin-bottom: var(--space-3);
+}
+
+.crash-editor__actions,
+.crash-editor__confirm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.crash-editor__confirm p {
+    flex: 1 1 100%;
+    margin: 0;
+    font-weight: 650;
+}
+
+/*
+ * History calendar. The grid is 8 px wider than the page padding on each side so that seven columns are 48 px wide
+ * even at 360 px; the visible tile sits inset inside the full-size link, so touch targets do not leave gaps.
+ * Shades: five calm steps from muted terracotta over ochre and slate to petrol and sage, lightness rising from 1 to 5, low
+ * chroma, no red and no violet (violet is the crash color). The tokens --color-level-N / --color-on-level-N are meant to
+ * be reused by charts and the report. Text colors per step keep at least 4.5:1. "No value" is
+ * unfilled with a dashed frame and a muted number, so it can never be mistaken for step 1.
+ */
+.cal {
+    /* The crash color, a touch softer than --color-crash: thin, but clearly the crash hue. */
+    --cal-crash-band: color-mix(in srgb, var(--color-crash) 92%, var(--color-surface));
+    margin: 0 -8px var(--space-4);
+}
+
+.cal__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.cal__title {
+    margin: 0;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.cal__grid {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.cal__grid th {
+    padding: var(--space-1) 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.cal__grid td {
+    padding: 0;
+    text-align: center;
+}
+
+/* The plain calendar of the day picker: numbers only, today and the current day are marked by an edge and a fill.
+   Like the history calendar, the grid reaches 8 px into the sheet's padding on each side, so that seven columns are
+   48 px wide even at 360 px. */
+.day-picker .cal__grid {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+}
+
+.day-picker__day {
+    display: block;
+    width: 100%;
+    min-width: 40px;
+    min-height: var(--touch-target);
+    padding: 0;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+    background: none;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.day-picker__day:disabled {
+    color: var(--color-text-muted);
+    opacity: 0.45;
+    cursor: default;
+}
+
+.day-picker__day--current {
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+    font-weight: 650;
+}
+
+.day-picker__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--touch-target);
+    padding: 0 var(--space-2);
+    font: inherit;
+    color: var(--color-text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.day-picker__title svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.day-picker__months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.cal__day {
+    position: relative;
+    display: block;
+    min-width: 48px;
+    min-height: 56px;
+    padding: 3px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cal__tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cal__day--crash .cal__number {
+    transform: translateY(-4px);
+}
+
+.cal__day--today .cal__tile {
+    outline: 1.5px solid color-mix(in srgb, var(--color-accent) 75%, transparent);
+    outline-offset: 2px;
+}
+
+.cal__tile--none {
+    border: 1.5px dashed color-mix(in srgb, var(--color-text-muted) 55%, transparent);
+    background: none;
+    color: color-mix(in srgb, var(--color-text-muted) 85%, var(--color-bg));
+}
+
+.cal__tile--v1 { background: var(--color-level-1); color: var(--color-on-level); }
+.cal__tile--v2 { background: var(--color-level-2); color: var(--color-on-level); }
+.cal__tile--v3 { background: var(--color-level-3); color: var(--color-on-level); }
+.cal__tile--v4 { background: var(--color-level-4); color: var(--color-on-level); }
+.cal__tile--v5 { background: var(--color-level-5); color: var(--color-on-level); }
+
+/*
+ * Crash band at the foot of the cell. It lies on the link, not the tile, so it reaches the cell edge and runs through
+ * neighbouring days. Where it goes on in the next or previous row (or beyond the month), the end is cut like an arrow;
+ * a crash that still runs ends in dashes.
+ */
+.cal__crash {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    bottom: 6px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--cal-crash-band);
+}
+
+.cal__crash--from {
+    left: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.cal__crash--into {
+    right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.cal__crash--open-from {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 3px 50%);
+}
+
+.cal__crash--open-into {
+    clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 50%, calc(100% - 3px) 100%, 0 100%);
+}
+
+.cal__crash--open-from.cal__crash--open-into {
+    clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 50%, calc(100% - 3px) 100%, 0 100%, 3px 50%);
+}
+
+.cal__crash--running {
+    right: 4px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    background:
+        linear-gradient(var(--cal-crash-band), var(--cal-crash-band)) left / 45% 100% no-repeat,
+        repeating-linear-gradient(to right, var(--cal-crash-band) 0 5px, transparent 5px 9px) right / 55% 100% no-repeat;
+}
+
+.cal__crash-count {
+    position: absolute;
+    top: 6px;
+    right: 7px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.cal__legend {
+    margin: var(--space-3) 8px 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.cal__legend-title {
+    display: inline-block;
+    margin-bottom: var(--space-2);
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+/*
+ * "No value" and the five boxes are all the same size, a gap between them; the end labels sit centred under box 1 and 5
+ * and may take two lines. Columns are placed explicitly: the second grid row holds the labels.
+ */
+.cal__scale {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12px repeat(5, minmax(0, 1fr));
+    column-gap: 6px;
+    row-gap: 2px;
+    align-items: start;
+}
+
+.cal__scale > .cal__swatch {
+    grid-row: 1;
+}
+
+.cal__scale > .cal__swatch:nth-child(2) { grid-column: 3; }
+.cal__scale > .cal__swatch:nth-child(3) { grid-column: 4; }
+.cal__scale > .cal__swatch:nth-child(4) { grid-column: 5; }
+.cal__scale > .cal__swatch:nth-child(5) { grid-column: 6; }
+.cal__scale > .cal__swatch:nth-child(6) { grid-column: 7; }
+
+.cal__scale-label {
+    grid-row: 2;
+    justify-self: center;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.cal__scale-label--none { grid-column: 1; }
+.cal__scale-label--low { grid-column: 3; }
+.cal__scale-label--high { grid-column: 7; }
+
+.cal__swatch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.cal__swatch.cal__tile--none {
+    border: 1.5px dashed color-mix(in srgb, var(--color-text-muted) 55%, transparent);
+}
+
+.cal__legend-crash {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.cal__swatch--crash {
+    display: inline-block;
+    width: 56px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--cal-crash-band);
+}
+
+.history-modules {
+    /* The shell already reserves the navigation; this keeps the last card clear of it on its own, safe area included. */
+    padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--space-3));
+}
+
+.history-crashes .crash-row--framed {
+    /* Each entry gets a quiet frame and tint in the crash hue, matching the calendar band. */
+    border: 1px solid color-mix(in srgb, var(--color-crash) 35%, var(--color-divider));
+    background: color-mix(in srgb, var(--color-crash) 6%, var(--color-surface-raised));
+}
+
+.history-crashes .crash-row--framed.crash-row--running {
+    border-left: 3px solid var(--color-crash);
+}
+
+.history-crashes h3 {
+    margin: var(--space-4) 0 0;
+    font-size: 1.1rem;
+}
+
+/* FocusOnNavigate moves the focus to the page heading for screen readers; a heading is not interactive, so no ring. */
+h1[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus-visible {
+    outline: none;
+}
+
+/*
+ * History charts. Colours come only from the --chart-* tokens below, and those only from
+ * the level and crash tokens, so the chart follows the theme. The ink mixes the strongest level (--color-level-5, which
+ * has the most contrast to the ground in both themes although the scale runs the other way in light) with the text
+ * colour: 4.4:1 (dark) and 3.8:1 (light) against the card, above the 3:1 that lines and bars need. Each series is a
+ * chart of its own, so colour never has to tell two lines apart.
+ */
+.chart,
+.markers {
+    --chart-gutter: 2.25rem;
+    --chart-ink: color-mix(in oklab, var(--color-level-5) 80%, var(--color-text));
+    --chart-grid: color-mix(in srgb, var(--color-text) 14%, transparent);
+    --chart-band: color-mix(in srgb, var(--color-crash) 20%, transparent);
+    --chart-band-edge: var(--color-crash);
+    --chart-hole: var(--color-surface);
+}
+
+.chart {
+    margin: 0;
+    padding: var(--space-3) 0;
+}
+
+.history-module h3 + .chart,
+.history-module .chips + .chart {
+    padding-top: 0;
+}
+
+/* Several series in one card: a hairline between them, so each one reads as its own part. */
+.chart + .chart,
+.chart__outside-hint + .chart,
+.chart + .markers,
+.markers + .history-module__table-toggle {
+    border-top: 1px solid var(--color-divider);
+}
+
+/* The title is a button that folds the figures open; its row is a full touch target. */
+.chart__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: var(--touch-target);
+    padding: 0;
+    font: inherit;
+    color: var(--color-text);
+    text-align: left;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.chart__title {
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.chart__chevron {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(90deg);
+}
+
+.chart__chevron--open {
+    transform: rotate(-90deg);
+}
+
+.chart__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+}
+
+.chart__fact {
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface-raised);
+    border-radius: 12px;
+}
+
+.chart__fact dt {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.chart__fact dd {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart__body {
+    display: grid;
+    grid-template-columns: var(--chart-gutter) minmax(0, 1fr);
+}
+
+/* The plot takes horizontal drags for the day ruler; vertical drags still scroll the page. */
+.chart__plotbox,
+.markers__stripbox {
+    position: relative;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.chart__y {
+    position: relative;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+}
+
+.chart__y span {
+    position: absolute;
+    right: 6px;
+    transform: translateY(-50%);
+}
+
+.chart__plot,
+.markers__strip {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.chart__plot {
+    height: 96px;
+}
+
+.chart__plot *,
+.markers__strip * {
+    vector-effect: non-scaling-stroke;
+}
+
+.chart__grid {
+    fill: none;
+    stroke: var(--chart-grid);
+    stroke-width: 1;
+}
+
+.chart__band {
+    fill: var(--chart-band);
+}
+
+.chart__band-edge {
+    fill: none;
+    stroke: var(--chart-band-edge);
+    stroke-width: 3;
+}
+
+.chart__line {
+    fill: none;
+    stroke: var(--chart-ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart__point {
+    fill: none;
+    stroke: var(--chart-ink);
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+/* A measured value outside a fixed axis: a ring on the edge (form, not colour), drawn above the line. */
+.chart__outside {
+    fill: none;
+    stroke: var(--chart-ink);
+    stroke-width: 9;
+    stroke-linecap: round;
+}
+
+.chart__outside--hole {
+    stroke: var(--chart-hole);
+    stroke-width: 4;
+}
+
+.chart__bar {
+    fill: var(--chart-ink);
+}
+
+.chart__bar-zero {
+    fill: none;
+    stroke: var(--chart-ink);
+    stroke-width: 2;
+}
+
+.chart__x {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0 0 var(--chart-gutter);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* The sentence stays for screen readers; the folded figures are its sighted counterpart. */
+.chart__summary {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.markers {
+    padding: var(--space-3) 0 var(--space-1);
+}
+
+.markers__row {
+    margin-top: var(--space-2);
+}
+
+.markers__label {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.markers__stripbox {
+    /* Aligned with the plots above: the same left gutter as their y labels. */
+    width: calc(100% - var(--chart-gutter));
+    margin: 2px 0 0 var(--chart-gutter);
+    border-bottom: 1px solid var(--chart-grid);
+}
+
+.markers__strip {
+    height: 28px;
+}
+
+.markers__dot {
+    fill: none;
+    stroke: var(--chart-ink);
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+/* A "no" is a ring: the filled dot with a smaller dot of the card colour on top. */
+.markers__dot--hole {
+    stroke: var(--chart-hole);
+    stroke-width: 3;
+}
+
+/* Over 30 days a slot is about 3 px wide, too small for a ring: a "yes" is a dot, a "no" a smaller dot (form, not colour). */
+.markers__strip--dense .markers__dot {
+    stroke-width: 3;
+}
+
+.markers__strip--dense .markers__dot--ring {
+    stroke-width: 1.5;
+}
+
+.markers__strip--dense .markers__dot--hole {
+    stroke-width: 0;
+}
+
+.markers__more,
+.history-module__table-toggle {
+    width: 100%;
+    margin-top: var(--space-2);
+}
+
+.history-module__table-toggle {
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.markers__hint {
+    margin: var(--space-1) 0 0;
+    font-size: 0.85rem;
+}
+
+.history-module {
+    position: relative;
+    margin-top: var(--space-3);
+}
+
+.history-module h3 {
+    margin: 0 0 var(--space-3);
+    font-size: 1.1rem;
+}
+
+/* Series from Health Connect: below a divider with a quiet line, like the readout on "Today", so measured values stay
+   apart from entered ones without a colour of their own. */
+.history-health {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-divider);
+}
+
+.history-module h3 + .history-health,
+.history-heart__subtitle + .history-health {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.history-health__title {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.history-health__title + .chart {
+    padding-top: var(--space-1);
+}
+
+.history-health + .history-module__table-toggle {
+    border-top: 1px solid var(--color-divider);
+}
+
+.history-heart__subtitle {
+    margin: calc(-1 * var(--space-2)) 0 var(--space-3);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.chart__outside-hint {
+    margin-bottom: var(--space-2);
+}
+
+.history-health-preparing {
+    margin: var(--space-3) 0 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 var(--space-3);
+}
+
+/* A chip on: filled with a level of the scale, the level's own text colour, a frame and a check mark (not colour alone). */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding: 0 var(--space-3);
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.chip--selected {
+    background: var(--color-level-4);
+    color: var(--color-on-level);
+    border-color: var(--color-on-level);
+    font-weight: 650;
+}
+
+/* The check mark is drawn with borders: a glyph would depend on the font having it. */
+.chip--selected::before {
+    content: "";
+    width: 6px;
+    height: 11px;
+    margin: -3px 10px 0 2px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.values {
+    margin-top: var(--space-2);
+    overflow-x: auto;
+}
+
+.values__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.values__caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.values__table th,
+.values__table td {
+    padding: 6px 8px;
+    text-align: right;
+    border-bottom: 1px solid var(--color-divider);
+}
+
+/* With many columns the table scrolls sideways inside its box; the day stays in view. */
+.values__table th:first-child {
+    position: sticky;
+    left: 0;
+    text-align: left;
+    font-weight: 500;
+    white-space: nowrap;
+    background: var(--color-surface);
+}
+
+.values__row--crash th:first-child {
+    border-left: 3px solid var(--color-crash);
+}
+
+.values__crash {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* The charts part of the history: set off from the calendar by a rule, its own heading and a tinted range bar. */
+.history-charts {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.history-charts__title {
+    margin: 0 0 var(--space-3);
+    font-size: 1.3rem;
+}
+
+.history-range {
+    padding: var(--space-3);
+    background: var(--color-surface-raised);
+    border-radius: var(--radius-lg);
+}
+
+.history-range h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.history-range .choice {
+    background-color: var(--color-surface);
+}
+
+.history-range .choice[aria-checked="true"] {
+    background-color: var(--color-accent);
+}
+
+/* Day ruler: a hairline at the touched day in every chart, and one popup at the finger. */
+.ruler {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 0;
+    border-left: 1.5px solid var(--color-text);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* On the dark ground the same hairline reads harder; it stays calmer there. */
+:root:not([data-theme="light"]) .ruler {
+    opacity: 0.4;
+}
+
+@media (prefers-color-scheme: light) {
+    :root[data-theme="system"] .ruler {
+        opacity: 0.55;
+    }
+}
+
+.ruler[hidden],
+.ruler-pop[hidden] {
+    display: none;
+}
+
+.ruler-pop {
+    position: absolute;
+    z-index: 5;
+    min-width: 9rem;
+    /* Long texts (sleep stages, notes) wrap instead of covering the whole card. */
+    max-width: min(18rem, calc(100% - 8px));
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.28);
+    pointer-events: none;
+}
+
+.ruler-pop__head {
+    margin-bottom: var(--space-1);
+    font-weight: 650;
+}
+
+.ruler-pop__crash {
+    margin-left: var(--space-2);
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--color-crash);
+    border-radius: 999px;
+}
+
+.ruler-pop__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.ruler-pop__row strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.ruler-pop__note,
+.ruler-pop__marked {
+    color: var(--color-text-muted);
+}
+
+/* A long word in a note preview wraps instead of widening the popup. */
+.ruler-pop__note {
+    overflow-wrap: anywhere;
+}
+
+/* Behind the status bar: content that scrolls up fades out there instead of running into the bar icons. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: var(--safe-top);
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(var(--color-bg) 80%, transparent);
+}
+
+/* Under a running-crash banner the banner already covers the status bar, so the page starts right below it. */
+.crash-banner ~ .page {
+    padding-top: var(--space-4);
+}
+
+/* Start screen: logo and a calm spinner. The spinner stands still with reduced motion. */
+.startup-loading {
+    align-items: center;
+    text-align: center;
+}
+
+.startup-logo {
+    width: 96px;
+    height: 96px;
+    color: var(--color-accent);
+}
+
+.startup-spinner {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 3px solid var(--color-accent-soft);
+    border-top-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .startup-spinner {
+        animation: startup-spin 1.1s linear infinite;
+    }
+}
+
+@keyframes startup-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/*
+ * Guided tour: the screen below stays visible but inert; a ring around the target dims everything else. The dim is one
+ * shade per theme, and the curtain over a change of screen is the same shade laid opaquely over the page color: the
+ * content goes, the brightness stays.
+ */
+:root {
+    --tour-shade: rgb(4 6 9);
+    --tour-dim: 72%;
+}
+
+:root[data-theme="light"] {
+    --tour-shade: rgb(23 26 33);
+    --tour-dim: 60%;
+}
+
+@media (prefers-color-scheme: light) {
+    :root[data-theme="system"] {
+        --tour-shade: rgb(23 26 33);
+        --tour-dim: 60%;
+    }
+}
+
+.tour {
+    --tour-scrim: color-mix(in srgb, var(--tour-shade) var(--tour-dim), transparent);
+    --tour-curtain: color-mix(in srgb, var(--tour-shade) var(--tour-dim), var(--color-bg));
+
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    background: transparent;
+    border: 0;
+    overflow: hidden;
+}
+
+.tour::backdrop {
+    background: transparent;
+}
+
+.tour[data-target="pending"],
+.tour[data-target="none"] {
+    background: var(--tour-scrim);
+}
+
+.tour__ring {
+    position: fixed;
+    border: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 100vmax var(--tour-scrim);
+    pointer-events: none;
+}
+
+.tour:not([data-target="found"]) .tour__ring {
+    display: none;
+}
+
+/*
+ * The phases tour.js sets: "opening" and "closing" close the curtain over the screen as it is at the start and the
+ * end, "lifting" opens it over Today after the end; "curtain" hides a change of screen; "gliding" stays on the screen, hides only the card and keeps the ring on the last target while the
+ * page scrolls; "arriving" moves the ring over to the next target; "entering" puts the card where it comes in from.
+ */
+.tour[data-phase] .tour__card {
+    opacity: 0;
+}
+
+.tour:is([data-phase="curtain"], [data-phase="closing"]) {
+    background: var(--tour-curtain);
+}
+
+.tour:is([data-phase="opening"], [data-phase="closing"], [data-phase="curtain"]) .tour__ring {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Going out is quick, coming back is slow: the curtain lifts first, the card follows a moment later. */
+    .tour {
+        transition: background-color 450ms ease;
+    }
+
+    .tour__ring {
+        transition: opacity 450ms ease;
+    }
+
+    .tour__card {
+        transition: opacity 320ms ease 180ms, transform 380ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms;
+    }
+
+    .tour:is([data-phase="opening"], [data-phase="closing"], [data-phase="curtain"]) {
+        transition-duration: 280ms;
+    }
+
+    .tour:is([data-phase="opening"], [data-phase="closing"], [data-phase="curtain"]) .tour__ring {
+        transition-duration: 200ms;
+    }
+
+    .tour:is([data-phase="gliding"], [data-phase="curtain"], [data-phase="arriving"], [data-phase="closing"]) .tour__card {
+        transition: opacity 180ms ease, transform 220ms ease-in;
+    }
+
+    .tour[data-phase="arriving"] .tour__ring {
+        transition:
+            left 340ms cubic-bezier(0.3, 0.7, 0.2, 1),
+            top 340ms cubic-bezier(0.3, 0.7, 0.2, 1),
+            width 340ms cubic-bezier(0.3, 0.7, 0.2, 1),
+            height 340ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
+
+    /* Forward the card leaves to the left and the next one comes from the right; back the other way round. */
+    .tour:is([data-phase="gliding"], [data-phase="curtain"], [data-phase="arriving"]) .tour__card {
+        transform: translateX(-14px);
+    }
+
+    .tour[data-direction="back"]:is([data-phase="gliding"], [data-phase="curtain"], [data-phase="arriving"]) .tour__card,
+    .tour[data-phase="entering"] .tour__card {
+        transform: translateX(14px);
+    }
+
+    .tour[data-direction="back"][data-phase="entering"] .tour__card {
+        transform: translateX(-14px);
+    }
+
+    .tour[data-phase="entering"] .tour__card {
+        transition: none;
+    }
+}
+
+/* One slow breath of light when a step has arrived; it leaves the plain ring. */
+.tour__ring::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    box-shadow: 0 0 14px 4px var(--color-accent);
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tour__ring::after {
+        animation: tour-glow 1400ms ease-in-out 1;
+    }
+
+    @keyframes tour-glow {
+        40% {
+            opacity: 1;
+        }
+    }
+}
+
+/* Pinned to the far edge when the target leaves no room next to it; tour.js sets the top otherwise. */
+.tour__card {
+    position: fixed;
+    inset: auto calc(var(--space-3) + var(--safe-right)) calc(var(--space-3) + var(--safe-bottom)) calc(var(--space-3) + var(--safe-left));
+    display: flex;
+    flex-direction: column;
+    max-width: 40rem;
+    max-height: 60dvh;
+    margin-inline: auto;
+    padding: var(--space-3);
+    background: var(--color-surface-raised);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+.tour[data-side="above"] .tour__card:not([style*="top"]) {
+    inset-block: calc(var(--space-3) + var(--safe-top)) auto;
+}
+
+.tour[data-side="below"] .tour__card[style*="top"],
+.tour[data-side="above"] .tour__card[style*="top"] {
+    bottom: auto;
+}
+
+/* Where the tour stands: one segment per step, the ones behind half filled, the current one full. */
+.tour__progress {
+    display: flex;
+    gap: var(--space-1);
+    margin: 0 0 var(--space-2);
+}
+
+.tour__progress span {
+    flex: 1;
+    height: 4px;
+    background: var(--color-surface);
+    border-radius: 999px;
+}
+
+.tour__progress .tour__segment--done {
+    background: color-mix(in srgb, var(--color-accent) 45%, var(--color-surface));
+}
+
+.tour__progress .tour__segment--current {
+    background: var(--color-accent);
+}
+
+.tour__count {
+    margin: 0 0 var(--space-1);
+}
+
+/* A text longer than the card scrolls on its own: the buttons below it always stay in view. */
+.tour__text {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* The margin of a scrolling box does not collapse: the distance to the buttons is theirs alone. */
+.tour__text > p {
+    margin-bottom: 0;
+}
+
+.tour__card h2 {
+    margin-bottom: var(--space-2);
+    font-size: 1.3rem;
+}
+
+/* The card now has the color of a plain button, so its button takes the darker one. */
+.tour__actions .button:not(.button--primary, .button--quiet) {
+    background: var(--color-surface);
+}
+
+.tour__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.tour__actions .button {
+    padding-inline: var(--space-3);
+}
+
+/* Ending stays apart from the two buttons that move on. */
+.tour__actions .button--quiet {
+    margin-inline-end: auto;
+    padding-inline-start: 0;
+}
+
+.tour-choice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: var(--space-3) 0;
+}
+
+.tour-choice__option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    height: auto;
+    padding-block: var(--space-2);
+    text-align: start;
+}
+
+.list-row--button {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+/* The clock time of the daily reminder: as tall as any other row of the list. */
+.reminder-time {
+    min-width: 5.5rem;
+    min-height: 48px;
+    text-align: end;
+    background: none;
+    border: 0;
+    color: var(--color-text);
+    font: inherit;
+}
+
+.reminder-blocked {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 var(--space-4);
+}
+
+/*
+ * Back to top: a calm round button above the navigation. It fades in once the page is scrolled far, and fades out
+ * as soon as it is tapped, so the page arrives at the top without anything standing in the way.
+ */
+.back-to-top {
+    position: fixed;
+    right: max(16px, var(--safe-right));
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--space-3));
+    z-index: 6;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.22);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+}
+
+/* The end of a page with a back-to-top button stays clear of it: the button's height plus its gap. */
+.back-to-top-spacer {
+    height: calc(var(--touch-target) + var(--space-3));
+}
+
+.back-to-top svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.back-to-top--shown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .back-to-top {
+        transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
+    }
+
+    .back-to-top--shown {
+        transition: opacity 200ms ease, transform 200ms ease, visibility 0s;
+    }
+}
+
+/* Backup (settings/backup): one column, large tap targets, nothing moves except the spinner (reduced motion aware). */
+.backup-start {
+    width: 100%;
+    margin-top: var(--space-3);
+}
+
+.backup-restore {
+    width: 100%;
+    margin-top: var(--space-3);
+}
+
+.backup-step .segmented {
+    margin-bottom: var(--space-3);
+}
+
+.backup-suggestion,
+.backup-own,
+.backup-warning,
+.backup-wallpaper,
+.backup-result {
+    margin-bottom: var(--space-3);
+}
+
+.backup-suggestion__words {
+    margin: 0 0 var(--space-2);
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+/* Stacked full-width on every width, so long labels never squeeze next to each other on a phone.
+   Only the small ghost helpers (other suggestion, copy) stay side by side. */
+.backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--action-gap);
+    margin: var(--space-3) 0 0;
+}
+
+.backup-actions .button:not(.button--ghost) {
+    flex: 1 1 100%;
+}
+
+.backup-note {
+    margin: var(--space-2) 0 var(--space-3);
+}
+
+.backup-own .field__label {
+    display: block;
+    margin-bottom: var(--space-1);
+}
+
+.passphrase-field {
+    position: relative;
+}
+
+.passphrase-field__input {
+    width: 100%;
+    box-sizing: border-box;
+    /* Room for the clear button, so text never runs under it. */
+    padding-right: var(--touch-target);
+}
+
+.passphrase-field__clear {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    background: transparent;
+    color: var(--color-text-muted);
+    border-radius: var(--radius);
+}
+
+.backup-show {
+    margin: var(--space-2) 0 0 calc(-1 * var(--space-3));
+}
+
+.backup-strength {
+    margin-top: var(--space-2);
+}
+
+.backup-strength__bar {
+    margin: 0 0 var(--space-2);
+}
+
+.backup-strength__text {
+    margin: 0;
+}
+
+.backup-strength[data-strength="tooshort"] .backup-strength__bar span,
+.backup-strength[data-strength="weak"] .backup-strength__bar span {
+    background: var(--color-crash);
+}
+
+.backup-working {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-5) 0;
+    text-align: center;
+}
+
+/* "This can take a while." belongs to the line above it (as approved in the draft). */
+.backup-working .backup-working__long {
+    margin-top: calc(-1 * var(--space-3));
+    color: var(--color-text-muted);
+}
+
+/* Restore (/restore): same column as the export; the confirmation steps look like the startup notices. */
+.restore-file {
+    margin: 0 0 var(--space-3);
+    overflow-wrap: anywhere;
+}
+
+.restore-facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.6;
+}
+
+.restore-preview,
+.restore-confirm {
+    margin-bottom: var(--space-3);
+}
+
+.restore-notice {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    background: var(--color-surface-raised);
+}
+
+/* While the day values from a restored backup are computed; one quiet line inside the notice. */
+.restore-notice__wait {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: 0.92em;
+}
+
+/* Heading with an info button right after it (InfoButton). The 48 dp hit area stays; the negative margin pulls the
+   drawn icon to about 6 px from the text (the hit area may overlap the heading, which has no tap action). */
+.group-header--inline {
+    justify-content: flex-start;
+    gap: 0;
+    margin-bottom: var(--space-2);
+}
+
+.group-header--inline .info-button {
+    margin-left: -8px;
+}
+
+.info-button {
+    background: transparent;
+    color: var(--color-text-muted);
+    border-radius: 50%;
+}
+
+.info-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Analysis: disclaimer, locked state, wait line, empty state and hint cards. */
+.analysis-disclaimer { display: grid; grid-template-columns: 22px 1fr; gap: var(--space-2); align-items: start;
+  margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-3); border: 1px solid var(--color-border);
+  border-radius: var(--radius); font-size: 0.88em; color: var(--color-text-muted); line-height: 1.45; }
+.analysis-disclaimer svg { width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.analysis-disclaimer p { margin: 0; }
+.analysis-method-link { width: 100%; min-height: var(--touch-target); justify-content: space-between; margin: calc(-1 * var(--space-2)) 0 var(--space-3);
+  padding-inline: var(--space-1); color: var(--color-text); text-decoration: none; }
+.analysis-method-link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.analysis-note { margin: 0 var(--space-1) var(--space-3); font-size: 0.92em; color: var(--color-text-muted); }
+.analysis-lock h2 { margin-bottom: var(--space-3); }
+.analysis-lock__label { display: flex; justify-content: space-between; margin: 0; font-weight: 650; }
+.analysis-lock .progress { margin: var(--space-2) 0 var(--space-2); height: 8px; }
+.analysis-lock__explain { margin: 0 0 var(--space-4); font-size: 0.92em; color: var(--color-text-muted); }
+.analysis-lock__done { display: grid; grid-template-columns: 22px 1fr; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.analysis-lock__done svg { width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--color-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.analysis-lock__crashes { margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--color-divider); }
+.analysis-wait { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-4) var(--space-1); color: var(--color-text-muted); }
+.analysis-empty p { margin: 0 0 var(--space-2); }
+.analysis-empty .analysis-empty__title { font-weight: 650; font-size: 1.05em; }
+.analysis-empty .muted { font-size: 0.95em; }
+.hint { padding: var(--space-4) 20px var(--space-3); }
+.hint__head { margin-bottom: var(--space-3); }
+.hint__head .strength { margin-top: var(--space-2); }
+.hint__title { margin: 0; font-size: 1.08em; line-height: 1.35; }
+.strength { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px;
+  background: var(--color-surface-raised); font-size: 0.8em; font-weight: 650; white-space: nowrap; }
+.strength__bars { display: inline-grid; grid-auto-flow: column; gap: 2px; align-items: end; height: 12px; }
+.strength__bars i { width: 4px; border-radius: 1px; background: var(--color-border); }
+.strength__bars i:nth-child(1) { height: 5px; } .strength__bars i:nth-child(2) { height: 8px; } .strength__bars i:nth-child(3) { height: 12px; }
+.strength__bars i.on { background: var(--color-accent); }
+.hint__dots { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 var(--space-2); padding: 0; list-style: none; }
+.hint__dots li { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--color-crash); }
+.hint__dots li.with { background: var(--color-crash); }
+.analysis-method h2 { margin: var(--space-4) 0 var(--space-2); font-size: 1.15rem; }
+.analysis-method p { line-height: 1.45; }
+.analysis-method ul { margin: 0 0 var(--space-3); padding-inline-start: 1.2em; }
+.analysis-method li { margin-bottom: var(--space-2); }
+.analysis-method .hint__dots li { margin: 0; }
+.analysis-method__compare { margin: var(--space-3) 0; padding: var(--space-3); border-radius: var(--radius); background: var(--color-surface); }
+.analysis-method__compare p { margin: 0; }
+.analysis-method__compare p + .hint__dots { margin-top: var(--space-3); }
+.analysis-method__compare .hint__dots { margin-bottom: 6px; }
+.analysis-method__other li { border-color: var(--color-text-muted); }
+.analysis-method__other li.with { background: var(--color-text-muted); }
+.analysis-method__checks { display: grid; grid-template-columns: repeat(20, 8px); gap: 6px; margin: var(--space-3) 0; }
+.analysis-method__checks i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-border); }
+.analysis-method__checks i.on { background: var(--color-accent); }
+.hint__observation { margin: 0 0 var(--space-3); line-height: 1.45; }
+.hint__basis { margin: 0 0 var(--space-1); font-size: 0.88em; color: var(--color-text-muted); }
+.hint__self { margin: 0 0 var(--space-2); font-size: 0.88em; color: var(--color-text-muted); }
+.hint__toggle { width: 100%; padding-inline: 0; justify-content: space-between; margin-top: var(--space-1); min-height: var(--touch-target); }
+.hint__toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hint__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.lag-table tbody th { font-weight: 400; color: inherit; }
+.hint__details { padding: var(--space-2) 0 var(--space-1); border-top: 1px solid var(--color-divider); font-size: 0.92em; }
+.hint__details p { margin: 0 0 var(--space-3); }
+.hint__details h3 { margin: var(--space-3) 0 var(--space-2); font-size: 0.92em; font-weight: 650; color: var(--color-text-muted); }
+.lag-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lag-table th, .lag-table td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--color-divider); }
+.lag-table th:first-child, .lag-table td:first-child { text-align: left; }
+.lag-table th { font-weight: 600; color: var(--color-text-muted); font-size: 0.9em; }
+.analysis-more { width: 100%; }
+.analysis-footnote { margin: var(--space-3) var(--space-1) 0; font-size: 0.88em; color: var(--color-text-muted); }
+
+/* Crash review: crash days as rows in the crash hue (like the history list); an open row joins its review. */
+.review-section { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
+.review-section > h2 { margin: 0 0 var(--space-1); font-size: 1.2rem; }
+.review-section__intro { margin: 0 0 var(--space-3); font-size: 0.92em; color: var(--color-text-muted); }
+.review-list { margin: 0; padding: 0; list-style: none; }
+.review-list > li + li { margin-top: var(--space-2); }
+.review-crash { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%;
+  min-height: var(--touch-target); padding: var(--space-2) var(--space-3); border-radius: var(--radius); font: inherit; color: inherit;
+  text-align: left; border: 1px solid color-mix(in srgb, var(--color-crash) 35%, var(--color-divider));
+  background: color-mix(in srgb, var(--color-crash) 6%, var(--color-surface-raised)); }
+.review-crash--running { border-left: 3px solid var(--color-crash); }
+.review-crash__labels { display: grid; gap: 2px; }
+.review-crash svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.review-crash[aria-expanded="true"] { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: transparent; }
+.review-crash[aria-expanded="true"] svg { transform: rotate(180deg); }
+.review { padding: var(--space-3) var(--space-3) var(--space-2); border: 1px solid color-mix(in srgb, var(--color-crash) 35%, var(--color-divider));
+  border-top: 0; border-radius: 0 0 var(--radius) var(--radius); background: var(--color-surface); }
+.review__head { margin: 0 0 var(--space-1); font-size: 0.92em; color: var(--color-text-muted); }
+.review__ordinary { margin: 0 0 var(--space-2); font-size: 0.88em; color: var(--color-text-muted); }
+.review__rows { margin: 0; padding: 0; list-style: none; }
+.review__row { padding: var(--space-2) 0; border-top: 1px solid var(--color-divider); }
+.review__row:first-child { border-top: 0; }
+.review__name { margin: 0; font-weight: 650; }
+.review__value { margin: 2px 0 0; font-size: 0.92em; }
+.review__empty { margin: 0 0 var(--space-2); }
+.review__more { width: 100%; margin: var(--space-1) 0 0; min-height: var(--touch-target); }
+.review__new { margin: var(--space-2) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--color-divider); font-size: 0.92em; }
+.review__basis { margin: var(--space-3) 0 var(--space-1); font-size: 0.88em; color: var(--color-text-muted); }
+.review__self { margin: 0 0 var(--space-1); font-size: 0.88em; color: var(--color-text-muted); }
+/* The strip: fixed axis, the usual range as a band, the average as a tick, the days before the crash as a dot. */
+.strip { position: relative; height: 14px; margin: 6px 6px 2px; }
+.strip::before { content: ""; position: absolute; left: -6px; right: -6px; top: 6px; height: 2px; border-radius: 1px; background: var(--color-divider); }
+.strip__band { position: absolute; top: 3px; height: 8px; border-radius: 4px; background: var(--color-border); }
+.strip__mean { position: absolute; top: 1px; width: 2px; height: 12px; margin-left: -1px; border-radius: 1px; background: var(--color-text-muted); }
+.strip__dot { position: absolute; top: 1px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--color-crash); }
+.daydots { display: inline-flex; gap: 4px; margin-right: 6px; vertical-align: -1px; }
+.daydots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--color-crash); }
+.daydots i.with { background: var(--color-crash); }
+/* A day without a value: dashed in the muted text colour (contrast to the card at least 3:1 in both themes). */
+.daydots i.none { border-style: dashed; border-color: var(--color-text-muted); }
+.review-more-crashes { width: 100%; margin-top: var(--space-3); }
+
+/* Hiding features: the eye buttons, the undo line in the place of a card, the review while adjusting and the
+   folded list of hidden features at the bottom. A hidden line keeps readable text (muted colour, at least 4.5:1); only
+   the strip and the day dots fade. */
+.hint__hide { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-divider); }
+.hint__hide p { margin: 0 0 var(--space-1); font-size: 0.92em; color: var(--color-text-muted); }
+.hide-button { display: flex; gap: var(--space-2); align-items: center; width: 100%; min-height: var(--touch-target);
+  padding-inline: 0; justify-content: flex-start; text-align: left; }
+.hide-button svg, .review__hide svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; }
+.hidden-undo { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: var(--space-2);
+  margin: 0 0 var(--space-3); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border: 1.5px dashed var(--color-border); border-radius: var(--radius); }
+.hidden-undo p { flex: 1 1 14rem; margin: 0; font-size: 0.95em; color: var(--color-text-muted); }
+.hidden-undo .button { min-height: var(--touch-target); flex: none; }
+.review__row--edit { display: grid; grid-template-columns: 1fr var(--touch-target); column-gap: var(--space-1); align-items: center; }
+.review__row--edit > :not(.review__hide) { grid-column: 1; }
+.review__row--edit > .review__hide { grid-column: 2; grid-row: 1 / span 3; }
+.review__row--off .review__name, .review__row--off .review__value { color: var(--color-text-muted); }
+.review__row--off .strip, .review__row--off .daydots { opacity: 0.5; }
+.review__hide { display: grid; place-items: center; width: var(--touch-target); height: var(--touch-target); padding: 0; border: 0;
+  border-radius: 50%; background: none; color: var(--color-text-muted); }
+.review__hide--show { color: var(--color-text); }
+.review__new-intro { margin: 0; }
+.review__new-list { margin: var(--space-1) 0 0; padding: 0; list-style: none; }
+.review__new-list li { display: grid; grid-template-columns: 1fr var(--touch-target); align-items: center; min-height: var(--touch-target); }
+.review__adjust { display: flex; justify-content: flex-end; }
+.review__adjust .button { min-height: var(--touch-target); }
+.analysis-empty .button { width: 100%; margin-top: var(--space-1); padding-inline: var(--space-2); }
+.hidden-features { margin-top: var(--space-4); }
+.hidden-features__toggle { display: flex; width: 100%; justify-content: space-between; min-height: var(--touch-target); padding-inline: var(--space-1); }
+.hidden-features__toggle svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; }
+.hidden-features__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.hidden-features__body { padding: 0 var(--space-1); }
+.hidden-features__body > p { margin: 0 0 var(--space-2); font-size: 0.92em; color: var(--color-text-muted); }
+.hidden-features ul { margin: 0; padding: 0; list-style: none; }
+.hidden-features li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-1) 0;
+  border-top: 1px solid var(--color-divider); }
+.hidden-features li .button { min-height: var(--touch-target); flex: none; }
+
+/* Text for screen readers only. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0; }
+
+/* Report page: options, the actions with the plain-text line,
+   then the report document as a scaled preview. */
+.report-page__intro { margin: 0 0 var(--space-4); }
+.report-options { display: grid; gap: var(--space-4); }
+.report-options h2 { margin: 0 0 var(--space-2); font-size: 1.05rem; }
+.report-options .list-group { margin: 0; }
+.report-areas__body { padding: 0 var(--space-3) var(--space-3); }
+.report-areas__body .chips { margin: 0; }
+.report-areas__body .group-hint { margin: var(--space-2) 0 0; }
+.report-page__locked { margin: calc(-1 * var(--space-2)) 0 0; }
+.report-actions { display: grid; gap: var(--space-2); margin: var(--space-5) 0 0; }
+.report-actions__wait { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0 0 var(--space-1); }
+.report-actions__wait:empty { display: none; }
+.report-actions__plain { margin: 0 0 var(--space-1); }
+.report-actions__status { margin: 0; }
+.report-actions__status:empty { display: none; }
+.report-actions .button[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+/* Two groups: PDF (print, share) and CSV (save, share, the CSV line). */
+.report-actions__group { display: grid; gap: var(--space-2); }
+.report-actions__group + .report-actions__group { margin-top: var(--space-3); }
+.report-actions__note { display: grid; gap: var(--space-2); }
+.report-csv-fold { margin: var(--space-3) 0 0; }
+.report-csv-fold__body { display: grid; gap: var(--space-2); padding: 0 var(--space-3) var(--space-3); }
+.report-actions__note:empty { display: none; }
+.report-actions__note p { margin: 0; }
+/* While the PDF for sharing is made, the selection is locked too. */
+.report-options--locked .segmented,
+.report-options--locked .report-areas,
+.report-options--locked .list-group { opacity: 0.4; }
+.report-preview { margin: var(--space-5) 0 0; }
+.report-preview h2 { margin: 0 0 var(--space-2); font-size: 1.05rem; }
+.report-preview__frame { position: relative; overflow: hidden; border-radius: var(--radius); background: #6b7180; }
+.report-preview__frame iframe { display: block; width: 794px; height: 1123px; border: 0; transform-origin: 0 0; }
+.report-preview__frame--stale iframe { opacity: 0.35; }
+/* The way to the report at the end of the history: a row like those of the settings. */
+.history-report {
+    margin: var(--space-3) 0 0;
+    /* Now the last element of the page: it keeps itself clear of the navigation instead of the module cards. */
+    margin-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--space-3));
+}
+.history-charts:has(+ .history-report) .history-modules { padding-bottom: 0; }
+.history-report .list-row { justify-content: flex-start; gap: var(--space-3); }
+.history-report .list-row > span { flex: 1; }
+.history-report .list-row svg.history-report__icon { width: 26px; height: 26px; color: var(--color-accent); }

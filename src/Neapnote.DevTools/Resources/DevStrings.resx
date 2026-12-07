@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Seed_Title" xml:space="preserve">
+    <value>Sample data</value>
+  </data>
+  <data name="Seed_Intro" xml:space="preserve">
+    <value>Development only. Writes plausible entries through the normal, encrypted storage: all modules and detail levels, gaps, several crashes, own and hidden tags.</value>
+  </data>
+  <data name="Seed_Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="Seed_SeedNumber" xml:space="preserve">
+    <value>Seed number (same number, same data)</value>
+  </data>
+  <data name="Seed_EnableModules" xml:space="preserve">
+    <value>Turn on all modules</value>
+  </data>
+  <data name="Seed_Empty" xml:space="preserve">
+    <value>No entries are stored.</value>
+  </data>
+  <data name="Seed_Existing" xml:space="preserve">
+    <value>{0} entries are stored.</value>
+  </data>
+  <data name="Seed_Generate" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="Seed_ConfirmText" xml:space="preserve">
+    <value>This deletes all {0} stored entries first. Settings and tags stay.</value>
+  </data>
+  <data name="Seed_ConfirmDelete" xml:space="preserve">
+    <value>Delete entries and generate</value>
+  </data>
+  <data name="Seed_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Seed_Done" xml:space="preserve">
+    <value>{0} entries written, {1} deleted.</value>
+  </data>
+  <data name="Seed_Unreadable" xml:space="preserve">
+    <value>{0} unreadable entries were left untouched.</value>
+  </data>
+  <data name="Seed_Failed" xml:space="preserve">
+    <value>Generating failed ({0}). Some entries may have been written.</value>
+  </data>
+  <data name="Seed_SeedHint" xml:space="preserve">
+    <value>The same number always gives the same data. Another number gives other values on the same days.</value>
+  </data>
+  <data name="Seed_Deleting" xml:space="preserve">
+    <value>Deleting old entries … {0} of {1}</value>
+  </data>
+  <data name="Seed_Tags" xml:space="preserve">
+    <value>Preparing own and hidden entries …</value>
+  </data>
+  <data name="Seed_Writing" xml:space="preserve">
+    <value>Writing entries … {0} of {1}</value>
+  </data>
+  <data name="Seed_Finishing" xml:space="preserve">
+    <value>Turning on modules …</value>
+  </data>
+  <data name="Seed_AnalysisEffect" xml:space="preserve">
+    <value>With analysis effect (730 days)</value>
+  </data>
+  <data name="Seed_AnalysisEffectHint" xml:space="preserve">
+    <value>Poor sleep and high strain on the same day, two days before most crashes; crashes spread over two years. Replaces the number of days.</value>
+  </data>
+  <data name="Seed_HealthDays" xml:space="preserve">
+    <value>{0} Health Connect day values written.</value>
+  </data>
+  <data name="Seed_HealthOff" xml:space="preserve">
+    <value>Health Connect is off; the values appear once it is switched on.</value>
+  </data>
+  <data name="Seed_HealthKept" xml:space="preserve">
+    <value>Health Connect day values of an earlier seed stay; a new seed only fills gaps. To remove them, use “Delete read values”.</value>
+  </data>
+  <data name="Seed_ReportFault" xml:space="preserve">
+    <value>Report: make the next export fail</value>
+  </data>
+  <data name="Fault_Title" xml:space="preserve">
+    <value>Report export faults</value>
+  </data>
+  <data name="Fault_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Fault_Intro" xml:space="preserve">
+    <value>Debug only. The next report export on this device takes the chosen way once, then everything works as usual again.</value>
+  </data>
+  <data name="Fault_Unavailable" xml:space="preserve">
+    <value>Only in the Android app (Debug build).</value>
+  </data>
+  <data name="Fault_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Fault_NoneNote" xml:space="preserve">
+    <value>Every export works as usual.</value>
+  </data>
+  <data name="Fault_Pdf" xml:space="preserve">
+    <value>PDF fails</value>
+  </data>
+  <data name="Fault_PdfNote" xml:space="preserve">
+    <value>The direct PDF fails after its file was created: fallback to the print dialog.</value>
+  </data>
+  <data name="Fault_Document" xml:space="preserve">
+    <value>Document not ready</value>
+  </data>
+  <data name="Fault_DocumentNote" xml:space="preserve">
+    <value>The report document does not get ready: message without a button.</value>
+  </data>
+  <data name="Fault_Share" xml:space="preserve">
+    <value>Share fails</value>
+  </data>
+  <data name="Fault_ShareNote" xml:space="preserve">
+    <value>Handing over to the share dialog fails.</value>
+  </data>
+  <data name="Fault_Slow" xml:space="preserve">
+    <value>Slow PDF</value>
+  </data>
+  <data name="Fault_SlowNote" xml:space="preserve">
+    <value>Share PDF waits 10 s with its file open: time to leave the app or the page.</value>
+  </data>
+</root>

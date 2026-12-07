@@ -1,0 +1,311 @@
+@page "/"
+@using System.Globalization
+@using Neapnote.Core.CheckIn
+@using Neapnote.Core.Entries
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Platform
+@inject IAppSettingsService Settings
+@inject ModuleEntryService Entries
+@inject IClock Clock
+@inject NavigationManager Navigation
+@inject Neapnote.Ui.Backup.RestoreNotice RestoreNotice
+@inject ILogger<Home> Logger
+
+<PageTitle>@L["Nav_Today"]</PageTitle>
+
+<main class="page">
+    @{
+        var today = Clock.Today();
+        var isToday = _day == today;
+        var previous = CheckInDay.Previous(_day);
+        var next = CheckInDay.Next(_day, today);
+    }
+
+    <h1 class="@(isToday ? null : "page-title--date")">@(isToday ? L["Nav_Today"].Value : _day.ToString("D", UiCulture))</h1>
+
+    <nav class="day-bar" data-tour="today-days" aria-label="@L["Today_PickDay"]">
+        <button type="button" class="icon-button" disabled="@(previous is null)" aria-label="@L["Today_PreviousDay"]"
+                @onclick="() => GoTo(previous!.Value)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <div class="day-bar__pick">
+            <span class="day-bar__text" aria-hidden="true">@ShortDate(_day, today)</span>
+            <button type="button" class="day-bar__input" aria-label="@L["Today_PickDay"]" aria-haspopup="dialog"
+                    @onclick="() => _picking = true"></button>
+        </div>
+        <button type="button" class="icon-button" disabled="@(next is null)" aria-label="@L["Today_NextDay"]"
+                @onclick="() => GoTo(next!.Value)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+    </nav>
+    @if (!isToday)
+    {
+        <button type="button" class="button button--text" @onclick="() => GoTo(today)">@L["Today_GoToToday"]</button>
+    }
+
+    @if (_picking)
+    {
+        <DayPickerSheet Day="_day" Max="today" OnPicked="GoTo" OnClosed="() => _picking = false" />
+    }
+
+    <Neapnote.Ui.Health.HealthAccessPromptHost Suppressed="_restored is not null" />
+
+    @if (_restored is { } restored)
+    {
+        <p class="restore-notice" role="status">@(restored switch
+            {
+                { Merged: true, HealthDays: > 0 } => L["Today_MergedHealth", restored.Entries, restored.Skipped, restored.HealthDays],
+                { Merged: true } => L["Today_Merged", restored.Entries, restored.Skipped],
+                { HealthDays: > 0 } => L["Today_RestoredHealth", restored.Entries, restored.HealthDays],
+                _ => L["Today_Restored", restored.Entries],
+            })
+            @if (restored.HealthDays > 0)
+            {
+                <Neapnote.Ui.Backup.RestoreHealthWait />
+            }
+        </p>
+    }
+
+    @if (_loadedDay == _day)
+    {
+        if (_skipped > 0)
+        {
+            <p class="muted" role="status">@L["Today_UnreadableEntries", _skipped]</p>
+        }
+
+        var modules = Settings.Current.EnabledModules.Where(m => CheckInModules.IsSupported(m.Module)).ToList();
+        if (modules.Count == 0)
+        {
+            <p class="muted">@L["Today_NoModules"]</p>
+            <a class="button" href="settings">@L["Nav_Settings"]</a>
+        }
+
+        if (modules.Count > 0 && !Settings.Current.Preferences.HelpTipDismissed)
+        {
+            <aside class="tip" role="note">
+                <p>@L["Today_HelpTip"]</p>
+                <button type="button" class="button button--text" @onclick="DismissTipAsync">@L["Today_HelpTipDismiss"]</button>
+            </aside>
+        }
+
+        foreach (var module in modules)
+        {
+            <div @key="@((_day, module.Module))" class="card-slot" data-tour="@TourPlan.CardMarker(module.Module)">
+                <DynamicComponent Type="CardType(module.Module)" Parameters="CardParameters(module)" />
+            </div>
+        }
+    }
+
+    @if (_showCompleted)
+    {
+        <aside class="day-complete" role="status">
+            <div class="day-complete__text">
+                <p class="day-complete__title">@L["Today_DayCompleteTitle"]</p>
+                <p class="day-complete__note">@L["Today_DayCompleteNote"]</p>
+            </div>
+            <button type="button" class="icon-button" aria-label="@L["Common_Close"]" @onclick="HideCompleted">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </aside>
+    }
+</main>
+
+@code {
+    private DateOnly _day;
+    private DateOnly? _loadedDay;
+    private int _skipped;
+    private IReadOnlyDictionary<ModuleId, Entry> _entries = new Dictionary<ModuleId, Entry>();
+
+    private int _loadVersion;
+    private bool _picking;
+
+    // The note on a completed day: what is on the screen, and whether this day can still earn it.
+    private static readonly TimeSpan CompletedNoteDuration = TimeSpan.FromSeconds(10);
+    private Dictionary<ModuleId, ModulePayload> _current = [];
+    private bool _completedNoteDue;
+    private Neapnote.Ui.Backup.RestoreOutcome? _restored;
+    private bool _showCompleted;
+    private CancellationTokenSource? _hideCompleted;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _restored = RestoreNotice.Take();
+        Navigation.LocationChanged += OnLocationChanged;
+        await Settings.EnsureLoadedAsync();
+        await LoadAsync();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Navigation.LocationChanged -= OnLocationChanged;
+            _hideCompleted?.Cancel();
+            _hideCompleted?.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        // Leaving for another page also raises this event; only the Today address concerns the screen.
+        var relative = Navigation.ToBaseRelativePath(e.Location);
+        if (relative.Length > 0 && relative[0] != '?')
+        {
+            return;
+        }
+
+        _ = InvokeAsync(async () =>
+        {
+            // The notice tells about the restore that just happened, not about every day viewed afterwards.
+            _restored = null;
+            _picking = false;
+            await LoadAsync();
+            StateHasChanged();
+        });
+    }
+
+    /// <summary>
+    /// Reads the day from the address itself: the query supplier of the router is not available in every host,
+    /// and the screen must follow every navigation.
+    /// </summary>
+    private async Task LoadAsync()
+    {
+        var version = ++_loadVersion;
+        var query = System.Web.HttpUtility.ParseQueryString(new Uri(Navigation.Uri).Query)["day"];
+        var day = CheckInDay.Resolve(query, Clock.Today());
+        if (_loadedDay == day)
+        {
+            _day = day;
+            return;
+        }
+
+        _day = day;
+        _loadedDay = null;
+        HideCompleted();
+        var (entries, skipped) = await Entries.GetDayAsync(day);
+        if (version != _loadVersion)
+        {
+            return;
+        }
+
+        _entries = entries;
+        _skipped = skipped;
+        _current = entries.ToDictionary(e => e.Key, e => e.Value.Payload);
+
+        // A day that is already complete, or was once, does not get the note (again).
+        _completedNoteDue = !DayCompletion.IsComplete(EnabledModules(), _current)
+            && Settings.Current.Preferences.CompletedDaysShown?.Contains(day) != true;
+        _loadedDay = day;
+
+        // Today already complete when the page opens: no note, but it counts as recorded, so the reminder skips it.
+        if (day == Clock.Today() && DayCompletion.IsComplete(EnabledModules(), _current))
+        {
+            _ = RememberCompletedAsync(day);
+        }
+    }
+
+    /// <summary>Day and abbreviated month, with the year only when it is not the current one.</summary>
+    private string ShortDate(DateOnly day, DateOnly today)
+    {
+        var format = UiCulture.DateTimeFormat;
+        var text = day.ToString(format.MonthDayPattern.Replace("MMMM", "MMM"), format);
+        return day.Year == today.Year ? text : $"{text} {day.Year}";
+    }
+
+    private IEnumerable<ModuleId> EnabledModules() => Settings.Current.EnabledModules.Select(m => m.Module);
+
+    private void OnPayloadChanged(ModulePayload payload)
+    {
+        _current[payload.Module] = payload;
+        if (!_completedNoteDue || !DayCompletion.IsComplete(EnabledModules(), _current))
+        {
+            return;
+        }
+
+        _completedNoteDue = false;
+        _ = InvokeAsync(() => ShowCompletedAsync(_day));
+    }
+
+    /// <summary>Stores that the day is recorded (once); the note and the reminder both look at it.</summary>
+    private async Task RememberCompletedAsync(DateOnly day)
+    {
+        try
+        {
+            await Settings.UpdatePreferencesAsync(p => p.CompletedDaysShown?.Contains(day) == true
+                ? p
+                : p with { CompletedDaysShown = DayCompletion.Remember(p.CompletedDaysShown ?? [], day) });
+        }
+        catch (Exception ex)
+        {
+            // The note stays on the screen; at worst it comes once more and the reminder is not skipped.
+            TodayLog.RememberCompletedFailed(Logger, ex.GetType().Name);
+        }
+    }
+
+    private async Task ShowCompletedAsync(DateOnly day)
+    {
+        _showCompleted = true;
+        _hideCompleted?.Cancel();
+        _hideCompleted?.Dispose();
+        var hide = _hideCompleted = new CancellationTokenSource();
+        StateHasChanged();
+
+        try
+        {
+            await RememberCompletedAsync(day);
+            await Task.Delay(CompletedNoteDuration, hide.Token);
+            HideCompleted();
+            StateHasChanged();
+        }
+        catch (OperationCanceledException)
+        {
+            // Closed by hand, another day, or the page went away.
+        }
+        catch (Exception ex)
+        {
+            // The note stays on the screen; at worst it comes once more.
+            TodayLog.RememberCompletedFailed(Logger, ex.GetType().Name);
+        }
+    }
+
+    private void HideCompleted()
+    {
+        _showCompleted = false;
+        _hideCompleted?.Cancel();
+    }
+
+    private Task DismissTipAsync() =>
+        TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { HelpTipDismissed = true }));
+
+    private static Type CardType(ModuleId module) => module switch
+    {
+        ModuleId.Energy => typeof(EnergyCard),
+        ModuleId.Sleep => typeof(SleepCard),
+        ModuleId.Pain => typeof(PainCard),
+        ModuleId.Symptoms => typeof(SymptomsCard),
+        ModuleId.Strain => typeof(StrainCard),
+        ModuleId.Movement => typeof(MovementCard),
+        ModuleId.Nutrition => typeof(NutritionCard),
+        ModuleId.Hydration => typeof(HydrationCard),
+        ModuleId.Medication => typeof(MedicationCard),
+        ModuleId.Cycle => typeof(CycleCard),
+        ModuleId.Note => typeof(NoteCard),
+        ModuleId.Crash => typeof(CrashCard),
+        _ => throw new ArgumentOutOfRangeException(nameof(module)),
+    };
+
+    private Dictionary<string, object?> CardParameters(ModuleSettings module) => module.Module == ModuleId.Crash
+        ? new() { ["Day"] = _day }
+        : new()
+        {
+            ["Day"] = _day,
+            ["Level"] = module.DetailLevel,
+            ["Initial"] = _entries.GetValueOrDefault(module.Module)?.Payload,
+            ["OnPayloadChanged"] = (Action<ModulePayload>)OnPayloadChanged,
+        };
+
+    private void GoTo(DateOnly day) =>
+        Navigation.NavigateTo(day == Clock.Today() ? "" : $"?day={CheckInDay.ToQuery(day)}");
+}

@@ -1,0 +1,18 @@
+@* The switch "read heart values": heart values have no module, the switch decides. *@
+<div class="list-group">
+    <label class="list-row toggle-row toggle-row--split">
+        <span>
+            <span class="choice-title">@L["Health_Heart"]</span>
+            <span class="choice-note">@L["Health_HeartDesc"]</span>
+        </span>
+        <input type="checkbox" role="switch" checked="@Enabled" @onchange="e => OnChanged.InvokeAsync((bool)e.Value!)" />
+    </label>
+</div>
+
+@code {
+    [Parameter]
+    public bool Enabled { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> OnChanged { get; set; }
+}

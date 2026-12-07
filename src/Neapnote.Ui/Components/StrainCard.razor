@@ -1,0 +1,22 @@
+@inherits CheckInCardBase<StrainPayload>
+@using Neapnote.Core.Entries
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    <ScaleSlider Label="@L["Strain_Overall"]" Value="Payload.Overall"
+                 ValueChanged="v => Update(Payload with { Overall = v })" />
+    @if (Level >= DetailLevel.Standard)
+    {
+        <ScaleSlider Label="@L["Strain_Physical"]" Help="@Field("physical").HelpKey" Value="Payload.Physical"
+                     ValueChanged="v => Update(Payload with { Physical = v })" />
+        <ScaleSlider Label="@L["Strain_Cognitive"]" Help="@Field("cognitive").HelpKey" Value="Payload.Cognitive"
+                     ValueChanged="v => Update(Payload with { Cognitive = v })" />
+        <ScaleSlider Label="@L["Strain_Emotional"]" Help="@Field("emotional").HelpKey" Value="Payload.Emotional"
+                     ValueChanged="v => Update(Payload with { Emotional = v })" />
+    }
+</ModuleCard>
+
+@code {
+    protected override ModuleId Module => ModuleId.Strain;
+
+    private static FieldDefinition Field(string key) => ModuleCatalog.Get(ModuleId.Strain).FindField(key)!;
+}

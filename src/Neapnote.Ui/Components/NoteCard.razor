@@ -1,0 +1,15 @@
+@inherits CheckInCardBase<NotePayload>
+@using Neapnote.Core.Entries
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    <TextField Label="@L["Note_Text"]" Placeholder="@L["Note_Placeholder"]" Multiline="true" MaxLength="TextLimits.Note"
+               Value="@Payload.Text" ValueChanged="v => Update(Payload with { Text = v })" OnBlur="FlushAsync" />
+</ModuleCard>
+
+@code {
+    protected override ModuleId Module => ModuleId.Note;
+
+    protected override TimeSpan? AutosaveDelay => TextDelay;
+
+    private static readonly TimeSpan TextDelay = TimeSpan.FromMilliseconds(1500);
+}

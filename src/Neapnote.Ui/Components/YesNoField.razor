@@ -1,0 +1,45 @@
+@* Yes / No with a third state, "not recorded", which is the start and what Reset returns to. A tap on the chosen
+   answer keeps it: only Reset clears, so a slip does not erase an answer. *@
+<div class="yes-no-field">
+    <span class="yes-no-field__label" id="@_id" data-help="@Help">@Label</span>
+    <div class="yes-no-field__controls">
+        <div class="segmented yes-no-field__choices" role="radiogroup" aria-labelledby="@_id">
+            <button type="button" class="choice" role="radio" aria-checked="@(Value == true ? "true" : "false")"
+                    @onclick="() => SetAsync(true)">@L["Common_Yes"]</button>
+            <button type="button" class="choice" role="radio" aria-checked="@(Value == false ? "true" : "false")"
+                    @onclick="() => SetAsync(false)">@L["Common_No"]</button>
+        </div>
+        <button type="button" class="icon-button" disabled="@(Value is null)" aria-label="@L["Common_Reset"]"
+                @onclick="() => SetAsync(null)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+    </div>
+</div>
+
+@code {
+    private readonly string _id = "yesno-" + Guid.NewGuid().ToString("N");
+
+    [Parameter]
+    public bool? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<bool?> ValueChanged { get; set; }
+
+    /// <summary>Help key of the field; a long press on the label explains it.</summary>
+    [Parameter]
+    public string? Help { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    private Task SetAsync(bool? value)
+    {
+        if (value == Value)
+        {
+            return Task.CompletedTask;
+        }
+
+        Value = value;
+        return ValueChanged.InvokeAsync(value);
+    }
+}

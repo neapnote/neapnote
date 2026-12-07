@@ -1,0 +1,690 @@
+@page "/report"
+@using System.Diagnostics
+@using Neapnote.Core.Analysis
+@using Neapnote.Core.Entries
+@using Neapnote.Core.History
+@using Neapnote.Core.Platform
+@using Neapnote.Core.Report
+@using Neapnote.Core.Storage
+@using Neapnote.Ui.Analysis
+@using Neapnote.Ui.Report
+@inject ReportService Reports
+@inject ReportDocument Document
+@inject IReportExport Export
+@inject AnalysisService AnalysisRuns
+@inject IEntryRepository Entries
+@inject Neapnote.Core.Health.HealthDayStore HealthDays
+@inject IClock Clock
+@inject IAppSettingsService Settings
+@inject IJSRuntime Js
+@inject Microsoft.Extensions.Logging.ILogger<ReportPage> Logger
+@* The report page: period, areas (folded), the switch for
+   hints and crash reviews, the notes option, the plain-text line, the actions, then the preview: the report document
+   itself in a frame (one source for preview, printing and the PDF for sharing). A change rebuilds the report after a
+   short pause; several changes give one build, and a build that is overtaken is dropped. While it builds the actions
+   are locked and the wait line says why: nothing stale is ever printed or saved. While the PDF for sharing is made,
+   the whole selection is locked as well, so the shared PDF is the one shown. *@
+<PageTitle>@L["ReportPage_Title"]</PageTitle>
+
+<main class="page report-page">
+    <a class="button button--quiet" href="@(FromHistory ? "history" : "settings")">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1 id="report-title">@L["ReportPage_Title"]</h1>
+    <p class="report-page__intro">@L["ReportPage_Intro"]</p>
+
+    @if (_ready)
+    {
+        <div class="report-options @(Exporting ? "report-options--locked" : null)">
+            <section aria-labelledby="report-range">
+                <h2 id="report-range">@L["ReportPage_Range"]</h2>
+                <div class="segmented" role="radiogroup" aria-labelledby="report-range">
+                    @foreach (var days in ReportRequest.DayChoices)
+                    {
+                        var choice = days;
+                        <button type="button" class="choice" role="radio" aria-checked="@((choice == _days).ToString().ToLowerInvariant())"
+                                disabled="@Exporting" @onclick="() => Change(() => _days = choice)">@L["History_RangeDays", choice]</button>
+                    }
+                </div>
+            </section>
+
+            <section class="list-group report-areas">
+                <button type="button" class="list-row list-row--button" aria-expanded="@(_areasOpen ? "true" : "false")"
+                        aria-controls="report-areas-body" disabled="@Exporting" @onclick="() => _areasOpen = !_areasOpen">
+                    <span>
+                        <span class="choice-title" id="report-areas">@L["ReportPage_Areas"]</span>
+                        <span class="choice-note">@AreasNote</span>
+                    </span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="@(_areasOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6")" /></svg>
+                </button>
+                @if (_areasOpen)
+                {
+                    <div class="report-areas__body" id="report-areas-body">
+                        <div class="chips" role="group" aria-labelledby="report-areas">
+                            @foreach (var module in Available)
+                            {
+                                var id = module;
+                                var on = !_off.Contains(id);
+                                <button type="button" class="chip @(on ? "chip--selected" : null)" aria-pressed="@(on ? "true" : "false")"
+                                        disabled="@Exporting" @onclick="() => Change(() => Toggle(id))">@L[ModuleCatalog.Get(id).LabelKey]</button>
+                            }
+                        </div>
+                        <p class="muted group-hint">@L["ReportPage_CrashesAlways"]</p>
+                    </div>
+                }
+            </section>
+
+            <div class="list-group">
+                @if (_unlocked || CrashesInPeriod)
+                {
+                    <label class="list-row toggle-row toggle-row--split">
+                        <span>
+                            <span class="choice-title">@L[_unlocked ? "ReportPage_Hints" : "ReportPage_Reviews"]</span>
+                            @if (_unlocked)
+                            {
+                                <span class="choice-note">@L["ReportPage_HintsNote"]</span>
+                            }
+                        </span>
+                        <input type="checkbox" role="switch" checked="@_hints" disabled="@Exporting" @onchange="e => Change(() => _hints = e.Value is true)" />
+                    </label>
+                }
+                <label class="list-row toggle-row toggle-row--split">
+                    <span>
+                        <span class="choice-title">@L["ReportPage_Notes"]</span>
+                        <span class="choice-note">@L[_notes ? "ReportPage_NotesOn" : "ReportPage_NotesOff"]</span>
+                    </span>
+                    <input type="checkbox" role="switch" checked="@_notes" disabled="@Exporting" @onchange="e => Change(() => _notes = e.Value is true)" />
+                </label>
+            </div>
+            @if (!_unlocked && CrashesInPeriod)
+            {
+                <p class="muted group-hint report-page__locked">@L["ReportPage_ReviewsLocked"]</p>
+            }
+        </div>
+
+        @if (HasActions)
+        {
+            <div class="report-actions">
+                @* At once, not after 0.5 s: the actions are locked from the first moment and the line says why. A lock lasts
+                   at least the pause of 600 ms, so nothing flickers. The same for the PDF for sharing. *@
+                <WaitLine Active="Busy" Text="@L[_sharing ? "ReportPage_MakingPdf" : _printing ? "ReportPage_PreparingPrint" : "ReportPage_Building"].Value"
+                          Class="report-actions__wait" />
+                <p class="muted report-actions__plain">@L[Export.CanSharePdf || Export.CanShareCsv ? "ReportPage_PlainShare" : "ReportPage_Plain"]</p>
+                @if (Export.CanPrint || Export.CanSharePdf)
+                {
+                    <div class="report-actions__group">
+                        @if (Export.CanPrint)
+                        {
+                            <button type="button" class="button button--primary report-print" aria-disabled="@Locked" @onclick="PrintAsync">@L["ReportPage_Print"]</button>
+                        }
+                        @if (Export.CanSharePdf)
+                        {
+                            <button type="button" class="button report-share-pdf" aria-disabled="@Locked" @onclick="SharePdfAsync">@L["ReportPage_SharePdf"]</button>
+                        }
+                        <div class="report-actions__note report-actions__note--pdf" role="status">
+                            @if (_pdfNote == PdfNote.Fallback)
+                            {
+                                <p>@L["ReportPage_ShareFallback"]</p>
+                                <button type="button" class="button button--secondary report-fallback-print" aria-disabled="@Locked"
+                                        @ref="_fallbackButton" @onclick="PrintFromFallbackAsync">@L["ReportPage_OpenPrintDialog"]</button>
+                            }
+                            else if (_pdfNote == PdfNote.Failed)
+                            {
+                                <p>@L["ReportPage_ExportFailed"]</p>
+                            }
+                        </div>
+                    </div>
+                }
+                @if (Export.CanSaveCsv || Export.CanShareCsv)
+                {
+                    @* CSV is needed far less than the PDF: folded, like "Areas". *@
+                    <section class="list-group report-csv-fold">
+                        <button type="button" class="list-row list-row--button" aria-expanded="@(_csvOpen ? "true" : "false")"
+                                aria-controls="report-csv-body" @onclick="() => _csvOpen = !_csvOpen">
+                            <span>
+                                <span class="choice-title">@L["ReportPage_Csv"]</span>
+                                <span class="choice-note report-actions__csv">@L["ReportPage_CsvNote"]</span>
+                            </span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="@(_csvOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6")" /></svg>
+                        </button>
+                        @if (_csvOpen)
+                        {
+                            <div class="report-csv-fold__body" id="report-csv-body">
+                                @if (Export.CanSaveCsv)
+                                {
+                                    <button type="button" class="button report-csv" aria-disabled="@Locked" @onclick="SaveCsvAsync">@L["ReportPage_SaveCsv"]</button>
+                                }
+                                @if (Export.CanShareCsv)
+                                {
+                                    <button type="button" class="button report-share-csv" aria-disabled="@Locked" @onclick="ShareCsvAsync">@L["ReportPage_ShareCsv"]</button>
+                                    <div class="report-actions__note report-actions__note--csv" role="status">
+                                        @if (_csvShareFailed)
+                                        {
+                                            <p>@L["ReportPage_ExportFailed"]</p>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </section>
+                }
+                <p class="report-actions__status" role="status">@_status</p>
+            </div>
+        }
+
+        <section class="report-preview" aria-labelledby="report-preview-title">
+            <h2 id="report-preview-title">@PreviewTitle</h2>
+            @if (_failed)
+            {
+                <p role="alert">@L["ReportPage_Failed"]</p>
+                <button type="button" class="button button--secondary" @onclick="() => Change(() => { })">@L["ReportPage_Retry"]</button>
+            }
+            else if (!HasActions)
+            {
+                <WaitLine Active="_building" Text="@L["ReportPage_Building"].Value" ShowAfter="WaitAfter" Class="report-actions__wait" />
+            }
+            @if (_html is not null)
+            {
+                <div class="report-preview__frame @(_building ? "report-preview__frame--stale" : null)">
+                    <iframe @ref="_frame" srcdoc="@_html" title="@L["ReportPage_PreviewTitle"]" tabindex="-1"></iframe>
+                </div>
+            }
+        </section>
+    }
+    else
+    {
+        <WaitLine Active="true" Text="@L["ReportPage_Building"].Value" ShowAfter="WaitAfter" Class="report-actions__wait" />
+    }
+    <BackToTop HeadingId="report-title" />
+</main>
+
+@code {
+    /// <summary>The wait line stays empty this long, so a quick build never flickers.</summary>
+    public static readonly TimeSpan WaitAfter = TimeSpan.FromMilliseconds(500);
+
+    /// <summary>The period from the history (?range=30|90): taken when the report offers it, else 90 days.</summary>
+    [SupplyParameterFromQuery(Name = "range")]
+    public int? Range { get; set; }
+
+    /// <summary>The pause after the last change before the report is built again (600 ms); tests shorten it.</summary>
+    [Parameter]
+    public TimeSpan Debounce { get; set; } = TimeSpan.FromMilliseconds(600);
+
+    private bool _ready;
+    private int _days = ReportRequest.DefaultDays;
+    /// <summary>The switched-on modules in the person's order (crash and note have their own place).</summary>
+    private IReadOnlyList<ModuleId> _enabled = [];
+
+    /// <summary>Areas the person took out; they stay out when the period changes.</summary>
+    private readonly HashSet<ModuleId> _off = [];
+
+    /// <summary>Per period choice, the switched-on modules with values; worked out once when the page opens.</summary>
+    private readonly Dictionary<int, IReadOnlyList<ModuleId>> _availableByDays = [];
+    private bool _hints = true;
+    private bool _notes;
+    private bool _areasOpen;
+    private bool _unlocked;
+    private IReadOnlyList<CrashSpan> _crashes = [];
+
+    private string? _html;
+    private ReportData? _data;
+    private int? _pages;
+    private bool _building;
+    private bool _failed;
+    private string? _status;
+    private PdfNote _pdfNote;
+    private bool _csvShareFailed;
+    private bool _csvOpen;
+    private bool _sharing;
+
+    /// <summary>
+    /// The system dialog for the CSV is open. No wait line (the dialog is there at once), but no second dialog either:
+    /// every action checks it.
+    /// </summary>
+    private bool _csvDialog;
+    private bool _printing;
+    private bool _focusFallback;
+    private ElementReference _fallbackButton;
+
+    /// <summary>Cancelled when the page goes away: an export that is still running stops and cleans up.</summary>
+    private readonly CancellationTokenSource _leave = new();
+    private int _version;
+    private CancellationTokenSource? _build;
+    private bool _disposed;
+
+    private ElementReference _frame;
+    private IJSObjectReference? _module;
+    private DotNetObjectReference<ReportPage>? _self;
+    private bool _attached;
+
+    private bool FromHistory => Range is not null;
+
+    private string Locked => Busy || _html is null ? "true" : "false";
+
+    /// <summary>Building, or making the PDF for sharing: no action, nothing stale.</summary>
+    private bool Busy => _building || Exporting;
+
+    /// <summary>
+    /// Making the PDF for sharing or preparing the print dialog: the whole selection is locked as well, so what goes
+    /// out is what the preview shows.
+    /// </summary>
+    private bool Exporting => _sharing || _printing;
+
+    private bool HasActions => Export.CanPrint || Export.CanSaveCsv || Export.CanSharePdf || Export.CanShareCsv;
+
+    private bool CrashesInPeriod
+    {
+        get
+        {
+            var to = Clock.Today();
+            var from = to.AddDays(1 - _days);
+            return _crashes.Any(c => c.FirstDay <= to && c.LastDay >= from);
+        }
+    }
+
+    /// <summary>
+    /// The areas offered: switched-on modules with values in the chosen period, own or from Health Connect.
+    /// </summary>
+    private IReadOnlyList<ModuleId> Available => _availableByDays.GetValueOrDefault(_days) ?? _enabled;
+
+    private HashSet<ModuleId> Chosen => [.. Available.Where(m => !_off.Contains(m))];
+
+    private string AreasNote
+    {
+        get
+        {
+            var (chosen, all) = (Chosen.Count, Available.Count);
+            return chosen == all ? L["ReportPage_AreasAll", all].Value : L["ReportPage_AreasSome", chosen, all].Value;
+        }
+    }
+
+    private string PreviewTitle => _pages is { } pages && !_building
+        ? pages == 1 ? L["ReportPage_PreviewOnePage"].Value : L["ReportPage_PreviewPages", pages].Value
+        : L["ReportPage_Preview"].Value;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _days = Range is { } range && ReportRequest.DayChoices.Contains(range) && range != 180 ? range : ReportRequest.DefaultDays;
+        var loading = Stopwatch.StartNew();
+        try
+        {
+            await Settings.EnsureLoadedAsync();
+            _enabled = [.. Settings.Current.Modules
+                .Where(m => m.Enabled && m.Module is not ModuleId.Crash and not ModuleId.Note)
+                .OrderBy(m => m.Order)
+                .Select(m => m.Module)];
+
+            // Whether hints are unlocked (the cached run of the analysis page), which areas have values and when crashes
+            // were: they decide the options. The entries of 180 days are read once for that and let go right away; only
+            // the module lists per period and the crash spans stay. The first build reads the same cached analysis.
+            var to = Clock.Today();
+            var from = to.AddDays(1 - ReportRequest.DayChoices.Max());
+            var run = AnalysisRuns.RunAsync();
+            var entries = Entries.GetRangeOfModulesAsync(from, to, _enabled, ModuleId.Crash);
+            var health = HealthDays.GetRangeAsync(from, to);
+            _unlocked = (await run).Result.Progress.Unlocked;
+            var loaded = await entries;
+            var recent = new HistoryWindow(from, to, [.. loaded.Entries.Where(e => e.Day >= from && e.Day <= to)],
+                [.. loaded.Entries.Where(e => e.Module == ModuleId.Crash)], loaded.SkippedCount);
+            var days = (await health).Days.ToDictionary(d => d.Day);
+            foreach (var choice in ReportRequest.DayChoices)
+            {
+                var with = HistorySeries.Build(recent.Slice(to.AddDays(1 - choice), to), days).Select(m => m.Module).ToHashSet();
+                _availableByDays[choice] = [.. _enabled.Where(with.Contains)];
+            }
+
+            var (now, zone) = (Clock.UtcNow, Clock.LocalTimeZone);
+            _crashes = [.. recent.Spans(now, zone).Select(c => c.Span)];
+        }
+        catch (Exception ex)
+        {
+            // Without the answer the switch shows as for unlocked hints; the build reports its own failure.
+            ReportLog.Failed(Logger, ReportStep.Build, ex.GetType().Name);
+            _unlocked = true;
+        }
+
+        ReportLog.PageLoaded(Logger, loading.ElapsedMilliseconds);
+        _ready = true;
+        Schedule(TimeSpan.Zero);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusFallback && !_disposed)
+        {
+            // The fallback came in place of the share dialog: the way on is the button right under it.
+            _focusFallback = false;
+            await FocusSafely.FocusAsync(_fallbackButton);
+        }
+
+        // The frame stays when a new document comes; the sizing is attached once and follows every load.
+        if (_html is null || _attached || _disposed)
+        {
+            return;
+        }
+
+        _attached = true;
+        try
+        {
+            _module ??= await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/reportpreview.js");
+            _self ??= DotNetObjectReference.Create(this);
+            await _module.InvokeVoidAsync("attach", _frame, _self);
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        catch (JSException)
+        {
+            // Without the script the preview keeps its own height; printing and saving are not affected.
+        }
+    }
+
+    /// <summary>The report document filled its sheets; the number goes next to "Preview".</summary>
+    [JSInvokable]
+    public Task OnPaged(int pages)
+    {
+        _pages = pages;
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private void Toggle(ModuleId module)
+    {
+        if (!_off.Remove(module))
+        {
+            _off.Add(module);
+        }
+    }
+
+    /// <summary>Applies a change and builds again after the pause; the actions are locked at once.</summary>
+    private void Change(Action apply)
+    {
+        if (Exporting)
+        {
+            // The selection is locked while the PDF for sharing is made or the print dialog is prepared.
+            return;
+        }
+
+        apply();
+        ClearNotes();
+        Schedule(Debounce);
+    }
+
+    /// <summary>A message about the last action goes with the next tap on an action or a change of the selection.</summary>
+    private void ClearNotes()
+    {
+        _status = null;
+        _pdfNote = PdfNote.None;
+        _csvShareFailed = false;
+    }
+
+    private void Schedule(TimeSpan delay)
+    {
+        _build?.Cancel();
+        _build?.Dispose();
+        _build = new CancellationTokenSource();
+        var version = ++_version;
+        _building = true;
+        _failed = false;
+        _ = BuildAsync(version, delay, _build.Token);
+    }
+
+    private async Task BuildAsync(int version, TimeSpan delay, CancellationToken cancellationToken)
+    {
+        try
+        {
+            if (delay > TimeSpan.Zero)
+            {
+                await Task.Delay(delay, cancellationToken);
+            }
+
+            var watch = Stopwatch.StartNew();
+            var request = new ReportRequest(_days, Chosen, _hints && (_unlocked || CrashesInPeriod), _notes);
+            var data = await Reports.LoadAsync(request, cancellationToken);
+            var html = await Document.RenderAsync(data, cancellationToken);
+            if (version != _version || _disposed)
+            {
+                // Overtaken by a newer change: this result is never shown, printed or saved.
+                return;
+            }
+
+            ReportLog.Built(Logger, _days, data.Window.Entries.Count, watch.ElapsedMilliseconds);
+            await InvokeAsync(() =>
+            {
+                _data = data;
+                _html = html;
+                _pages = null;
+                _building = false;
+                StateHasChanged();
+            });
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            ReportLog.Failed(Logger, ReportStep.Build, ex.GetType().Name);
+            if (version == _version && !_disposed)
+            {
+                await InvokeAsync(() =>
+                {
+                    _building = false;
+                    _failed = true;
+                    _html = null;
+                    // The frame goes away; a later one is attached anew.
+                    _attached = false;
+                    _data = null;
+                    StateHasChanged();
+                });
+            }
+        }
+    }
+
+    /// <summary>The way on after the direct PDF failed: the same print dialog.</summary>
+    private Task PrintFromFallbackAsync() => PrintAsync();
+
+    private async Task PrintAsync()
+    {
+        if (Busy || _csvDialog || _html is not { } html || _data is null)
+        {
+            return;
+        }
+
+        ClearNotes();
+        _printing = true;
+        try
+        {
+            ReportLog.PrintStarted(Logger);
+            var job = await Export.PrintAsync(Path.GetFileNameWithoutExtension(ReportFiles.PdfName(Clock.Today())), html, _leave.Token);
+            // The page is free as soon as the dialog is open; how the job ends goes to the log only.
+            _ = LogFinishedAsync(job);
+        }
+        catch (OperationCanceledException) when (_leave.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            ReportLog.Failed(Logger, ReportStep.Print, ErrorType(ex));
+            // Right under the PDF group, where the person looks, not at the bottom.
+            _pdfNote = PdfNote.Failed;
+        }
+        finally
+        {
+            _printing = false;
+        }
+    }
+
+    private async Task LogFinishedAsync(ReportPrintJob job)
+    {
+        try
+        {
+            ReportLog.PrintFinished(Logger, await job.Finished);
+        }
+        catch (Exception ex)
+        {
+            ReportLog.Failed(Logger, ReportStep.Print, ErrorType(ex));
+        }
+    }
+
+    private async Task SharePdfAsync()
+    {
+        if (Busy || _csvDialog || _html is not { } html || _data is not { } data)
+        {
+            return;
+        }
+
+        ClearNotes();
+        _sharing = true;
+        var watch = Stopwatch.StartNew();
+        try
+        {
+            await Export.SharePdfAsync(ReportFiles.PdfName(data.To), html, _leave.Token);
+            ReportLog.Shared(Logger, ReportShareKind.Pdf, watch.ElapsedMilliseconds);
+        }
+        catch (OperationCanceledException) when (_leave.IsCancellationRequested)
+        {
+        }
+        catch (ReportExportException stopped) when (stopped.Failure == ReportExportFailure.Background)
+        {
+            // The person left the app; on return the page is free again, without a message.
+            ReportLog.ShareStopped(Logger, ReportShareKind.Pdf);
+        }
+        catch (Exception ex)
+        {
+            ReportLog.Failed(Logger, ReportStep.SharePdf, ErrorType(ex));
+            // A document that never got ready would fail in the print dialog the same way: no button into nothing.
+            var document = ex is ReportExportException { Failure: ReportExportFailure.Document };
+            _pdfNote = document || !Export.CanPrint ? PdfNote.Failed : PdfNote.Fallback;
+            _focusFallback = _pdfNote == PdfNote.Fallback;
+        }
+        finally
+        {
+            _sharing = false;
+        }
+    }
+
+    private async Task SaveCsvAsync()
+    {
+        if (Busy || _csvDialog || _data is not { } data)
+        {
+            return;
+        }
+
+        ClearNotes();
+        _csvDialog = true;
+        try
+        {
+            var watch = Stopwatch.StartNew();
+            var bytes = CsvBytes(data);
+            try
+            {
+                if (await Export.SaveCsvAsync(ReportFiles.CsvName(data.To), bytes, _leave.Token))
+                {
+                    ReportLog.CsvSaved(Logger, bytes.Length, watch.ElapsedMilliseconds);
+                    _status = L["ReportPage_CsvSaved"].Value;
+                }
+                else
+                {
+                    ReportLog.CsvCancelled(Logger);
+                }
+            }
+            finally
+            {
+                Array.Clear(bytes);
+            }
+        }
+        catch (OperationCanceledException) when (_leave.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            ReportLog.Failed(Logger, ReportStep.Csv, ErrorType(ex));
+            _status = L["ReportPage_ExportFailed"].Value;
+        }
+        finally
+        {
+            _csvDialog = false;
+        }
+    }
+
+    private async Task ShareCsvAsync()
+    {
+        if (Busy || _csvDialog || _data is not { } data)
+        {
+            return;
+        }
+
+        ClearNotes();
+        _csvDialog = true;
+        try
+        {
+            var watch = Stopwatch.StartNew();
+            var bytes = CsvBytes(data);
+            try
+            {
+                await Export.ShareCsvAsync(ReportFiles.CsvName(data.To), bytes, _leave.Token);
+                ReportLog.Shared(Logger, ReportShareKind.Csv, watch.ElapsedMilliseconds);
+            }
+            finally
+            {
+                Array.Clear(bytes);
+            }
+        }
+        catch (OperationCanceledException) when (_leave.IsCancellationRequested)
+        {
+        }
+        catch (ReportExportException stopped) when (stopped.Failure == ReportExportFailure.Background)
+        {
+            ReportLog.ShareStopped(Logger, ReportShareKind.Csv);
+        }
+        catch (Exception ex)
+        {
+            ReportLog.Failed(Logger, ReportStep.ShareCsv, ErrorType(ex));
+            _csvShareFailed = true;
+        }
+        finally
+        {
+            _csvDialog = false;
+        }
+    }
+
+    private byte[] CsvBytes(ReportData data)
+    {
+        var text = new AnalysisText(L, UiCulture, Settings.Current);
+        var features = DailyCsv.Features(data.Window, data.Health, data.Request.Modules, data.HeartEnabled);
+        var headers = new CsvHeaders(L["ReportCsv_Date"].Value, L["ReportCsv_CrashDay"].Value, L["ReportCsv_CrashStart"].Value);
+        return DailyCsv.Write(data.Window, features, headers, text.CsvHeader, data.Now, data.Zone, UiCulture);
+    }
+
+    /// <summary>Only the type of a failure, for the log; a platform failure names the type it caught.</summary>
+    private static string ErrorType(Exception ex) => ex is ReportExportException export ? export.ErrorType : ex.GetType().Name;
+
+    private enum PdfNote
+    {
+        None,
+        Fallback,
+        Failed,
+    }
+
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        _disposed = true;
+        await _leave.CancelAsync();
+        _leave.Dispose();
+        _build?.Cancel();
+        _build?.Dispose();
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("detach", _frame);
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+
+        _self?.Dispose();
+    }
+}

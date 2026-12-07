@@ -1,0 +1,3867 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>neapnote</value>
+  </data>
+  <data name="DetailLevel_Minimal" xml:space="preserve">
+    <value>Minimalno</value>
+  </data>
+  <data name="DetailLevel_Standard" xml:space="preserve">
+    <value>Standardno</value>
+  </data>
+  <data name="DetailLevel_Detailed" xml:space="preserve">
+    <value>Detaljno</value>
+  </data>
+  <data name="Intensity_None" xml:space="preserve">
+    <value>Nimalo</value>
+  </data>
+  <data name="Intensity_Mild" xml:space="preserve">
+    <value>Blago</value>
+  </data>
+  <data name="Intensity_Moderate" xml:space="preserve">
+    <value>Srednje</value>
+  </data>
+  <data name="Intensity_Severe" xml:space="preserve">
+    <value>Jako</value>
+  </data>
+  <data name="Module_Energy" xml:space="preserve">
+    <value>Stanje</value>
+  </data>
+  <data name="Module_Sleep" xml:space="preserve">
+    <value>San</value>
+  </data>
+  <data name="Module_Pain" xml:space="preserve">
+    <value>Bol</value>
+  </data>
+  <data name="Module_Symptoms" xml:space="preserve">
+    <value>Simptomi</value>
+  </data>
+  <data name="Module_Strain" xml:space="preserve">
+    <value>Opterećenje</value>
+  </data>
+  <data name="Module_Movement" xml:space="preserve">
+    <value>Kretanje</value>
+  </data>
+  <data name="Module_Nutrition" xml:space="preserve">
+    <value>Prehrana</value>
+  </data>
+  <data name="Module_Hydration" xml:space="preserve">
+    <value>Tekućina i so</value>
+  </data>
+  <data name="Module_Medication" xml:space="preserve">
+    <value>Lijekovi i suplementi</value>
+  </data>
+  <data name="Module_Cycle" xml:space="preserve">
+    <value>Ciklus</value>
+  </data>
+  <data name="Module_Crash" xml:space="preserve">
+    <value>Crash</value>
+  </data>
+  <data name="Module_Note" xml:space="preserve">
+    <value>Bilješka</value>
+  </data>
+  <data name="Energy_Overall" xml:space="preserve">
+    <value>Ukupno</value>
+  </data>
+  <data name="Energy_Energy" xml:space="preserve">
+    <value>Energija</value>
+  </data>
+  <data name="Energy_Mood" xml:space="preserve">
+    <value>Raspoloženje</value>
+  </data>
+  <data name="Sleep_Quality" xml:space="preserve">
+    <value>Kvalitet sna</value>
+  </data>
+  <data name="Sleep_DurationMinutes" xml:space="preserve">
+    <value>Trajanje sna</value>
+  </data>
+  <data name="Sleep_Awakenings" xml:space="preserve">
+    <value>Buđenje noću</value>
+  </data>
+  <data name="Pain_Regions" xml:space="preserve">
+    <value>Mjesta bola</value>
+  </data>
+  <data name="Pain_Intensity" xml:space="preserve">
+    <value>Jačina</value>
+  </data>
+  <data name="Pain_Kinds" xml:space="preserve">
+    <value>Vrsta bola</value>
+  </data>
+  <data name="Symptoms_Items" xml:space="preserve">
+    <value>Simptomi</value>
+  </data>
+  <data name="Symptoms_Intensity" xml:space="preserve">
+    <value>Jačina</value>
+  </data>
+  <data name="Strain_Overall" xml:space="preserve">
+    <value>Opterećenje ukupno</value>
+  </data>
+  <data name="Strain_Physical" xml:space="preserve">
+    <value>Tjelesno</value>
+  </data>
+  <data name="Strain_Cognitive" xml:space="preserve">
+    <value>Kognitivno</value>
+  </data>
+  <data name="Strain_Emotional" xml:space="preserve">
+    <value>Emocionalno</value>
+  </data>
+  <data name="Movement_Rating" xml:space="preserve">
+    <value>Kako ti je bilo nakon kretanja?</value>
+  </data>
+  <data name="Movement_Activities" xml:space="preserve">
+    <value>Aktivnost i trajanje</value>
+  </data>
+  <data name="Movement_DurationMinutes" xml:space="preserve">
+    <value>Trajanje</value>
+  </data>
+  <data name="Nutrition_Tags" xml:space="preserve">
+    <value>Hrana i piće</value>
+  </data>
+  <data name="Nutrition_MealCount" xml:space="preserve">
+    <value>Obroci</value>
+  </data>
+  <data name="Nutrition_LastMealUtc" xml:space="preserve">
+    <value>Posljednji obrok</value>
+  </data>
+  <data name="Hydration_FluidSufficient" xml:space="preserve">
+    <value>Dovoljno tekućine</value>
+  </data>
+  <data name="Hydration_SaltSufficient" xml:space="preserve">
+    <value>Dovoljno soli</value>
+  </data>
+  <data name="Hydration_FluidMilliliters" xml:space="preserve">
+    <value>Popijeno (ml)</value>
+  </data>
+  <data name="Medication_Items" xml:space="preserve">
+    <value>Lijekovi i suplementi</value>
+  </data>
+  <data name="Medication_DoseNote" xml:space="preserve">
+    <value>Bilješka o dozi</value>
+  </data>
+  <data name="Cycle_Menstruating" xml:space="preserve">
+    <value>Menstruacija</value>
+  </data>
+  <data name="Cycle_Phase" xml:space="preserve">
+    <value>Faza ciklusa</value>
+  </data>
+  <data name="Crash_StartUtc" xml:space="preserve">
+    <value>Početak</value>
+  </data>
+  <data name="Crash_EndUtc" xml:space="preserve">
+    <value>Kraj</value>
+  </data>
+  <data name="Crash_Severity" xml:space="preserve">
+    <value>Jačina</value>
+  </data>
+  <data name="Crash_SuspectedTrigger" xml:space="preserve">
+    <value>Šta je bilo prije? (neobavezno)</value>
+  </data>
+  <data name="Note_Text" xml:space="preserve">
+    <value>Bilješka</value>
+  </data>
+  <data name="SymptomsTag_Fatigue" xml:space="preserve">
+    <value>Iscrpljenost</value>
+  </data>
+  <data name="SymptomsTag_BrainFog" xml:space="preserve">
+    <value>Moždana magla</value>
+  </data>
+  <data name="SymptomsTag_Palpitations" xml:space="preserve">
+    <value>Lupanje srca</value>
+  </data>
+  <data name="SymptomsTag_Breathlessness" xml:space="preserve">
+    <value>Nedostatak zraka</value>
+  </data>
+  <data name="SymptomsTag_Dizziness" xml:space="preserve">
+    <value>Vrtoglavica</value>
+  </data>
+  <data name="SymptomsTag_SensorySensitivity" xml:space="preserve">
+    <value>Osjetljivost na podražaje</value>
+  </data>
+  <data name="SymptomsTag_FluLike" xml:space="preserve">
+    <value>Osjećaj kao kod gripe</value>
+  </data>
+  <data name="SymptomsTag_SoreThroat" xml:space="preserve">
+    <value>Grlobolja</value>
+  </data>
+  <data name="SymptomsTag_Nausea" xml:space="preserve">
+    <value>Mučnina</value>
+  </data>
+  <data name="PainKind_Burning" xml:space="preserve">
+    <value>Žareći</value>
+  </data>
+  <data name="PainKind_Stabbing" xml:space="preserve">
+    <value>Probadajući</value>
+  </data>
+  <data name="PainKind_Dull" xml:space="preserve">
+    <value>Tupi</value>
+  </data>
+  <data name="PainKind_Muscle" xml:space="preserve">
+    <value>Mišićni</value>
+  </data>
+  <data name="PainKind_Joint" xml:space="preserve">
+    <value>Zglobni</value>
+  </data>
+  <data name="PainKind_Headache" xml:space="preserve">
+    <value>Glavobolja</value>
+  </data>
+  <data name="PainKind_Tingling" xml:space="preserve">
+    <value>Trnci</value>
+  </data>
+  <data name="MovementTag_Walking" xml:space="preserve">
+    <value>Šetnja</value>
+  </data>
+  <data name="MovementTag_Cycling" xml:space="preserve">
+    <value>Vožnja bicikla</value>
+  </data>
+  <data name="MovementTag_Stretching" xml:space="preserve">
+    <value>Istezanje</value>
+  </data>
+  <data name="MovementTag_Physiotherapy" xml:space="preserve">
+    <value>Fizioterapija</value>
+  </data>
+  <data name="MovementTag_Household" xml:space="preserve">
+    <value>Kućni poslovi</value>
+  </data>
+  <data name="NutritionTag_Coffee" xml:space="preserve">
+    <value>Kafa</value>
+  </data>
+  <data name="NutritionTag_Alcohol" xml:space="preserve">
+    <value>Alkohol</value>
+  </data>
+  <data name="NutritionTag_HistamineRich" xml:space="preserve">
+    <value>Bogato histaminom</value>
+  </data>
+  <data name="NutritionTag_Sugar" xml:space="preserve">
+    <value>Šećer</value>
+  </data>
+  <data name="CyclePhase_Menstrual" xml:space="preserve">
+    <value>Menstruacija</value>
+  </data>
+  <data name="CyclePhase_Follicular" xml:space="preserve">
+    <value>Folikularna faza</value>
+  </data>
+  <data name="CyclePhase_Ovulation" xml:space="preserve">
+    <value>Ovulacija</value>
+  </data>
+  <data name="CyclePhase_Luteal" xml:space="preserve">
+    <value>Lutealna faza</value>
+  </data>
+  <data name="Nav_Label" xml:space="preserve">
+    <value>Glavna navigacija</value>
+  </data>
+  <data name="Nav_Today" xml:space="preserve">
+    <value>Danas</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="Nav_Analysis" xml:space="preserve">
+    <value>Analiza</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Postavke</value>
+  </data>
+  <data name="Common_Recommended" xml:space="preserve">
+    <value>Preporučeno</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Nazad</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>Dalje</value>
+  </data>
+  <data name="Language_En" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_De" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="Language_Es" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Language_Bs" xml:space="preserve">
+    <value>Bosanski / Hrvatski / Srpski</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Tamno</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Svijetlo</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Jezik i izgled</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Boje</value>
+  </data>
+  <data name="Settings_LargeText" xml:space="preserve">
+    <value>Veliki tekst</value>
+  </data>
+  <data name="Settings_Modules" xml:space="preserve">
+    <value>Moduli</value>
+  </data>
+  <data name="Settings_ModulesHint" xml:space="preserve">
+    <value>Odaberi šta želiš bilježiti i kojim redom. Nivo detalja određuje koliko polja neko područje prikazuje.</value>
+  </data>
+  <data name="Settings_MoveUp" xml:space="preserve">
+    <value>{0} gore</value>
+  </data>
+  <data name="Settings_MoveDown" xml:space="preserve">
+    <value>{0} dolje</value>
+  </data>
+  <data name="Settings_DetailLevelFor" xml:space="preserve">
+    <value>Nivo detalja za {0}</value>
+  </data>
+  <data name="Settings_ShowIntroduction" xml:space="preserve">
+    <value>Ponovo pogledaj uvod</value>
+  </data>
+  <data name="Onboarding_Step" xml:space="preserve">
+    <value>Korak {0} od {1}</value>
+  </data>
+  <data name="Onboarding_WelcomeTitle" xml:space="preserve">
+    <value>Dobrodošlica</value>
+  </data>
+  <data name="Onboarding_WelcomeText" xml:space="preserve">
+    <value>Neapnote ti pomaže da svaki dan zabilježiš kako se osjećaš, pa obrasce možeš potražiti i ti.</value>
+  </data>
+  <data name="Onboarding_PointLocal" xml:space="preserve">
+    <value>Tvoji unosi ostaju šifrovani na ovom uređaju.</value>
+  </data>
+  <data name="Onboarding_PointNoAccount" xml:space="preserve">
+    <value>Bez računa, bez praćenja, bez pristupa internetu.</value>
+  </data>
+  <data name="Onboarding_PointQuick" xml:space="preserve">
+    <value>Brzi unosi: nekoliko dodira dnevno.</value>
+  </data>
+  <data name="Onboarding_LookTitle" xml:space="preserve">
+    <value>Jezik i izgled</value>
+  </data>
+  <data name="Onboarding_DisclaimerTitle" xml:space="preserve">
+    <value>Prije početka</value>
+  </data>
+  <data name="Onboarding_DisclaimerText" xml:space="preserve">
+    <value>Neapnote je lični dnevnik za samoposmatranje. Nije medicinski proizvod i ne daje medicinsku procjenu niti preporuku za liječenje. Pitanja o svom zdravlju razgovaraj s doktorom. Korištenje je dobrovoljno i na vlastitu odgovornost, bez garancije.</value>
+  </data>
+  <data name="Onboarding_DisclaimerAccept" xml:space="preserve">
+    <value>Pročitano. Slažem se.</value>
+  </data>
+  <data name="Consent_GateTitle" xml:space="preserve">
+    <value>Potrebna je saglasnost</value>
+  </data>
+  <data name="Consent_GateText" xml:space="preserve">
+    <value>neapnote je pauziran dok ne daš saglasnost. Ništa nije obrisano; tvoji unosi i postavke ostaju kakvi jesu.</value>
+  </data>
+  <data name="Consent_GateAccept" xml:space="preserve">
+    <value>Saglasnost i nastavak</value>
+  </data>
+  <data name="Consent_SaveFailed" xml:space="preserve">
+    <value>Tvoj izbor nije sačuvan. Pokušaj ponovo.</value>
+  </data>
+  <data name="SettingsError_Title" xml:space="preserve">
+    <value>Postavke nisu čitljive</value>
+  </data>
+  <data name="SettingsError_Text" xml:space="preserve">
+    <value>neapnote trenutno ne može pročitati tvoje postavke. Ništa nije promijenjeno ni obrisano.</value>
+  </data>
+  <data name="SettingsError_Retry" xml:space="preserve">
+    <value>Pokušaj ponovo</value>
+  </data>
+  <data name="Onboarding_ModulesTitle" xml:space="preserve">
+    <value>Šta želiš bilježiti?</value>
+  </data>
+  <data name="Onboarding_ModulesHint" xml:space="preserve">
+    <value>Prijedlog: stanje, san, opterećenje i crash. To je minimum s kojim aplikacija može upoređivati obrasce, a svaki traži samo jedan ili dva dodira.</value>
+  </data>
+  <data name="Onboarding_Suggested" xml:space="preserve">
+    <value>Prijedlog</value>
+  </data>
+  <data name="Onboarding_Finish" xml:space="preserve">
+    <value>Gotovo</value>
+  </data>
+  <data name="Common_Done" xml:space="preserve">
+    <value>Gotovo</value>
+  </data>
+  <data name="Settings_Reorder" xml:space="preserve">
+    <value>Promijeni redoslijed</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Više opcija izgleda</value>
+  </data>
+  <data name="Advanced_Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Font_Nunito" xml:space="preserve">
+    <value>Nunito</value>
+  </data>
+  <data name="Font_Atkinson" xml:space="preserve">
+    <value>Atkinson Hyperlegible</value>
+  </data>
+  <data name="Font_Figtree" xml:space="preserve">
+    <value>Figtree</value>
+  </data>
+  <data name="FontNote_Nunito" xml:space="preserve">
+    <value>Mekan i miran (standardno)</value>
+  </data>
+  <data name="FontNote_Atkinson" xml:space="preserve">
+    <value>Najbolja čitljivost</value>
+  </data>
+  <data name="FontNote_Figtree" xml:space="preserve">
+    <value>Moderan i neutralan</value>
+  </data>
+  <data name="Common_Reset" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="Common_NotSet" xml:space="preserve">
+    <value>Nije postavljeno</value>
+  </data>
+  <data name="EmojiScale_Level1" xml:space="preserve">
+    <value>Jako loše</value>
+  </data>
+  <data name="EmojiScale_Level2" xml:space="preserve">
+    <value>Loše</value>
+  </data>
+  <data name="EmojiScale_Level3" xml:space="preserve">
+    <value>Srednje</value>
+  </data>
+  <data name="EmojiScale_Level4" xml:space="preserve">
+    <value>Dobro</value>
+  </data>
+  <data name="EmojiScale_Level5" xml:space="preserve">
+    <value>Jako dobro</value>
+  </data>
+  <data name="Number_Decrease" xml:space="preserve">
+    <value>{0} manje</value>
+  </data>
+  <data name="Number_Increase" xml:space="preserve">
+    <value>{0} više</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="TagPicker_Favorites" xml:space="preserve">
+    <value>Često korišteno</value>
+  </data>
+  <data name="TagPicker_Others" xml:space="preserve">
+    <value>Ostalo</value>
+  </data>
+  <data name="TagPicker_AddOwn" xml:space="preserve">
+    <value>+ Vlastiti unos</value>
+  </data>
+  <data name="TagPicker_Add" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="TagPicker_ErrorEmpty" xml:space="preserve">
+    <value>Upiši naziv.</value>
+  </data>
+  <data name="TagPicker_ErrorTooLong" xml:space="preserve">
+    <value>Najviše {0} znakova.</value>
+  </data>
+  <data name="TagPicker_ErrorDuplicate" xml:space="preserve">
+    <value>Ovaj unos već postoji.</value>
+  </data>
+  <data name="Symptoms_IntensityFor" xml:space="preserve">
+    <value>Jačina: {0}</value>
+  </data>
+  <data name="Autosave_Saving" xml:space="preserve">
+    <value>Čuva se …</value>
+  </data>
+  <data name="Autosave_Saved" xml:space="preserve">
+    <value>Sačuvano</value>
+  </data>
+  <data name="Autosave_Failed" xml:space="preserve">
+    <value>Čuvanje nije uspjelo.</value>
+  </data>
+  <data name="Autosave_Retry" xml:space="preserve">
+    <value>Pokušaj ponovo</value>
+  </data>
+  <data name="Today_SameAsYesterday" xml:space="preserve">
+    <value>Kao jučer</value>
+  </data>
+  <data name="Today_PreviousDay" xml:space="preserve">
+    <value>Prethodni dan</value>
+  </data>
+  <data name="Today_NextDay" xml:space="preserve">
+    <value>Sljedeći dan</value>
+  </data>
+  <data name="Today_PickDay" xml:space="preserve">
+    <value>Odaberi dan</value>
+  </data>
+  <data name="Today_ChooseMonth" xml:space="preserve">
+    <value>{0}, odaberi mjesec i godinu</value>
+  </data>
+  <data name="Today_PreviousYear" xml:space="preserve">
+    <value>Prethodna godina</value>
+  </data>
+  <data name="Today_NextYear" xml:space="preserve">
+    <value>Sljedeća godina</value>
+  </data>
+  <data name="Today_GoToToday" xml:space="preserve">
+    <value>Danas</value>
+  </data>
+  <data name="Today_NoModules" xml:space="preserve">
+    <value>Nijedan modul nije aktivan. Možeš ih odabrati u postavkama.</value>
+  </data>
+  <data name="Today_UnreadableEntries" xml:space="preserve">
+    <value>Nije moguće pročitati unose ovog dana: {0}.</value>
+  </data>
+  <data name="Advanced_Wallpaper" xml:space="preserve">
+    <value>Pozadina</value>
+  </data>
+  <data name="Wallpaper_None" xml:space="preserve">
+    <value>Jednostavno</value>
+  </data>
+  <data name="Wallpaper_Dusk" xml:space="preserve">
+    <value>Sumrak</value>
+  </data>
+  <data name="Wallpaper_Mist" xml:space="preserve">
+    <value>Magla</value>
+  </data>
+  <data name="Wallpaper_Dawn" xml:space="preserve">
+    <value>Zora</value>
+  </data>
+  <data name="WallpaperNote_None" xml:space="preserve">
+    <value>Štedi bateriju na OLED ekranima (standardno)</value>
+  </data>
+  <data name="WallpaperNote_Dusk" xml:space="preserve">
+    <value>Mirna, duboka plava</value>
+  </data>
+  <data name="WallpaperNote_Mist" xml:space="preserve">
+    <value>Nježna sivozelena</value>
+  </data>
+  <data name="WallpaperNote_Dawn" xml:space="preserve">
+    <value>Topli ton pijeska i ruže</value>
+  </data>
+  <data name="ModuleHelp_Energy" xml:space="preserve">
+    <value>Kako ti je danas. „Ukupno“ je tvoj opći dojam. Na nivou detalja Standardno bilježiš i energiju i raspoloženje odvojeno, jer se često razlikuju: dobro raspoloženje i potpuna iscrpljenost mogu ići zajedno.</value>
+  </data>
+  <data name="ModuleHelp_Sleep" xml:space="preserve">
+    <value>Kakav je bio san u noći koja danas završava.</value>
+  </data>
+  <data name="ModuleHelp_Pain" xml:space="preserve">
+    <value>Gdje u tijelu osjećaš bol i koliko je jaka.</value>
+  </data>
+  <data name="ModuleHelp_Symptoms" xml:space="preserve">
+    <value>Tegobe koje danas primjećuješ. Odaberi šta se odnosi na tebe i, po želji, koliko je jako.</value>
+  </data>
+  <data name="ModuleHelp_Strain" xml:space="preserve">
+    <value>Koliko je dan za tebe bio naporan – tjelesno, mentalno ili emocionalno.</value>
+  </data>
+  <data name="ModuleHelp_Movement" xml:space="preserve">
+    <value>Kako ti je danas bilo nakon kretanja. Od nivoa Standardno i koja aktivnost i koliko dugo. Dovoljno je jedno od toga.</value>
+  </data>
+  <data name="ModuleHelp_Nutrition" xml:space="preserve">
+    <value>Hrana i piće od danas koje želiš pratiti, na primjer kafa ili šećer.</value>
+  </data>
+  <data name="ModuleHelp_Hydration" xml:space="preserve">
+    <value>Je li danas bilo dovoljno tekućine i dovoljno soli.</value>
+  </data>
+  <data name="ModuleHelp_Medication" xml:space="preserve">
+    <value>Lijekovi i suplementi od danas. Doza je samo slobodna bilješka; aplikacija ne provjerava i ne računa doze.</value>
+  </data>
+  <data name="ModuleHelp_Cycle" xml:space="preserve">
+    <value>Gdje si u svom ciklusu, ako je to za tebe važno.</value>
+  </data>
+  <data name="ModuleHelp_Crash" xml:space="preserve">
+    <value>Jasno pogoršanje tegoba, često nakon napora, ponekad s odgodom (post-exertional malaise, PEM). Jedan dodir bilježi početak, a kraj i jačinu možeš dodati kasnije.</value>
+  </data>
+  <data name="ModuleHelp_Note" xml:space="preserve">
+    <value>Sve ostalo što želiš zapamtiti o današnjem danu, svojim riječima.</value>
+  </data>
+  <data name="SymptomsTagHelp_Fatigue" xml:space="preserve">
+    <value>Duboki umor ili iscrpljenost koja se odmorom ne povlači potpuno.</value>
+  </data>
+  <data name="SymptomsTagHelp_BrainFog" xml:space="preserve">
+    <value>Teškoće s jasnim razmišljanjem: usporene misli, problemi s koncentracijom ili pamćenjem.</value>
+  </data>
+  <data name="SymptomsTagHelp_Palpitations" xml:space="preserve">
+    <value>Otkucaji srca djeluju ubrzano, snažno ili nepravilno.</value>
+  </data>
+  <data name="SymptomsTagHelp_Breathlessness" xml:space="preserve">
+    <value>Osjećaj da nema dovoljno zraka ili da se mora disati jače nego inače.</value>
+  </data>
+  <data name="SymptomsTagHelp_Dizziness" xml:space="preserve">
+    <value>Omaglica, nesigurnost ili osjećaj da se sve vrti.</value>
+  </data>
+  <data name="SymptomsTagHelp_SensorySensitivity" xml:space="preserve">
+    <value>Svjetlo, buka, mirisi ili dodir djeluju jače ili se teže podnose nego inače.</value>
+  </data>
+  <data name="SymptomsTagHelp_FluLike" xml:space="preserve">
+    <value>Osjećaj kao na početku gripe: bolovi u udovima, drhtavica, opće loše stanje.</value>
+  </data>
+  <data name="SymptomsTagHelp_SoreThroat" xml:space="preserve">
+    <value>Bol, grebanje ili peckanje u grlu, posebno pri gutanju.</value>
+  </data>
+  <data name="SymptomsTagHelp_Nausea" xml:space="preserve">
+    <value>Mučnina ili nelagoda u želucu.</value>
+  </data>
+  <data name="PainKindHelp_Burning" xml:space="preserve">
+    <value>Vreo, žareći osjećaj.</value>
+  </data>
+  <data name="PainKindHelp_Stabbing" xml:space="preserve">
+    <value>Iznenadna, oštra, probadajuća bol.</value>
+  </data>
+  <data name="PainKindHelp_Dull" xml:space="preserve">
+    <value>Ujednačena, teška bol koju je teško tačno odrediti.</value>
+  </data>
+  <data name="PainKindHelp_Muscle" xml:space="preserve">
+    <value>Bol ili upala mišića koja kao da dolazi iz mišića.</value>
+  </data>
+  <data name="PainKindHelp_Joint" xml:space="preserve">
+    <value>Bol u zglobu ili oko njega, na primjer koljeno, kuk ili prsti.</value>
+  </data>
+  <data name="PainKindHelp_Headache" xml:space="preserve">
+    <value>Bol u glavi, sljepoočnicama ili iza očiju.</value>
+  </data>
+  <data name="PainKindHelp_Tingling" xml:space="preserve">
+    <value>Trnci, mravinjanje ili utrnula mjesta.</value>
+  </data>
+  <data name="MovementTagHelp_Walking" xml:space="preserve">
+    <value>Hodanje, unutra ili vani.</value>
+  </data>
+  <data name="MovementTagHelp_Cycling" xml:space="preserve">
+    <value>Vožnja bicikla, i na sobnom biciklu.</value>
+  </data>
+  <data name="MovementTagHelp_Stretching" xml:space="preserve">
+    <value>Nježno istezanje ili vježbe pokretljivosti.</value>
+  </data>
+  <data name="MovementTagHelp_Physiotherapy" xml:space="preserve">
+    <value>Vježbe ili tretman u okviru fizioterapije.</value>
+  </data>
+  <data name="MovementTagHelp_Household" xml:space="preserve">
+    <value>Svakodnevni poslovi kao kuhanje, čišćenje ili kupovina.</value>
+  </data>
+  <data name="NutritionTagHelp_Coffee" xml:space="preserve">
+    <value>Kafa ili druga pića s kofeinom.</value>
+  </data>
+  <data name="NutritionTagHelp_Alcohol" xml:space="preserve">
+    <value>Svako alkoholno piće.</value>
+  </data>
+  <data name="NutritionTagHelp_HistamineRich" xml:space="preserve">
+    <value>Namirnice s puno histamina, na primjer zreli sir, suhomesnati proizvodi ili crno vino.</value>
+  </data>
+  <data name="NutritionTagHelp_Sugar" xml:space="preserve">
+    <value>Slatkiši, zaslađena pića ili druga hrana s puno šećera.</value>
+  </data>
+  <data name="CyclePhaseHelp_Menstrual" xml:space="preserve">
+    <value>Dani krvarenja na početku ciklusa.</value>
+  </data>
+  <data name="CyclePhaseHelp_Follicular" xml:space="preserve">
+    <value>Vrijeme od kraja krvarenja do ovulacije.</value>
+  </data>
+  <data name="CyclePhaseHelp_Ovulation" xml:space="preserve">
+    <value>Dani oko ovulacije, otprilike u sredini ciklusa.</value>
+  </data>
+  <data name="CyclePhaseHelp_Luteal" xml:space="preserve">
+    <value>Vrijeme od ovulacije do sljedećeg krvarenja.</value>
+  </data>
+  <data name="Settings_Explanations" xml:space="preserve">
+    <value>Objašnjenja</value>
+  </data>
+  <data name="Explanations_Intro" xml:space="preserve">
+    <value>Drži pritisnut naziv modula ili unos bilo gdje u aplikaciji da vidiš objašnjenje. Ovdje su sva na jednom mjestu.</value>
+  </data>
+  <data name="Settings_LevelAdds" xml:space="preserve">
+    <value>Dodatno: {0}</value>
+  </data>
+  <data name="Settings_LevelSlider" xml:space="preserve">
+    <value>jačina klizačem</value>
+  </data>
+  <data name="Onboarding_PointHelp" xml:space="preserve">
+    <value>Drži pritisnut pojam da vidiš šta znači.</value>
+  </data>
+  <data name="Today_HelpTip" xml:space="preserve">
+    <value>Savjet: drži pritisnut naslov ili unos da vidiš šta znači.</value>
+  </data>
+  <data name="Today_HelpTipDismiss" xml:space="preserve">
+    <value>Jasno</value>
+  </data>
+  <data name="TagPicker_ErrorDescriptionTooLong" xml:space="preserve">
+    <value>Opis može imati najviše {0} znakova.</value>
+  </data>
+  <data name="BodyMap_Front" xml:space="preserve">
+    <value>Prednja strana</value>
+  </data>
+  <data name="BodyMap_Back" xml:space="preserve">
+    <value>Stražnja strana</value>
+  </data>
+  <data name="BodyMap_SideLeftShort" xml:space="preserve">
+    <value>L</value>
+  </data>
+  <data name="BodyMap_SideRightShort" xml:space="preserve">
+    <value>D</value>
+  </data>
+  <data name="BodyRegion_Head" xml:space="preserve">
+    <value>Glava</value>
+  </data>
+  <data name="BodyRegion_BackOfHead" xml:space="preserve">
+    <value>Potiljak</value>
+  </data>
+  <data name="BodyRegion_Neck" xml:space="preserve">
+    <value>Vrat</value>
+  </data>
+  <data name="BodyRegion_Chest" xml:space="preserve">
+    <value>Grudi</value>
+  </data>
+  <data name="BodyRegion_UpperBack" xml:space="preserve">
+    <value>Gornji dio leđa</value>
+  </data>
+  <data name="BodyRegion_Abdomen" xml:space="preserve">
+    <value>Stomak</value>
+  </data>
+  <data name="BodyRegion_LowerBack" xml:space="preserve">
+    <value>Donji dio leđa</value>
+  </data>
+  <data name="BodyRegion_ShoulderLeft" xml:space="preserve">
+    <value>Lijevo rame</value>
+  </data>
+  <data name="BodyRegion_ShoulderRight" xml:space="preserve">
+    <value>Desno rame</value>
+  </data>
+  <data name="BodyRegion_UpperArmLeft" xml:space="preserve">
+    <value>Lijeva nadlaktica</value>
+  </data>
+  <data name="BodyRegion_UpperArmRight" xml:space="preserve">
+    <value>Desna nadlaktica</value>
+  </data>
+  <data name="BodyRegion_ElbowLeft" xml:space="preserve">
+    <value>Lijevi lakat</value>
+  </data>
+  <data name="BodyRegion_ElbowRight" xml:space="preserve">
+    <value>Desni lakat</value>
+  </data>
+  <data name="BodyRegion_ForearmLeft" xml:space="preserve">
+    <value>Lijeva podlaktica</value>
+  </data>
+  <data name="BodyRegion_ForearmRight" xml:space="preserve">
+    <value>Desna podlaktica</value>
+  </data>
+  <data name="BodyRegion_HandLeft" xml:space="preserve">
+    <value>Lijeva šaka</value>
+  </data>
+  <data name="BodyRegion_HandRight" xml:space="preserve">
+    <value>Desna šaka</value>
+  </data>
+  <data name="BodyRegion_HipLeft" xml:space="preserve">
+    <value>Lijevi kuk</value>
+  </data>
+  <data name="BodyRegion_HipRight" xml:space="preserve">
+    <value>Desni kuk</value>
+  </data>
+  <data name="BodyRegion_ThighLeft" xml:space="preserve">
+    <value>Lijeva natkoljenica</value>
+  </data>
+  <data name="BodyRegion_ThighRight" xml:space="preserve">
+    <value>Desna natkoljenica</value>
+  </data>
+  <data name="BodyRegion_KneeLeft" xml:space="preserve">
+    <value>Lijevo koljeno</value>
+  </data>
+  <data name="BodyRegion_KneeRight" xml:space="preserve">
+    <value>Desno koljeno</value>
+  </data>
+  <data name="BodyRegion_LowerLegLeft" xml:space="preserve">
+    <value>Lijeva potkoljenica</value>
+  </data>
+  <data name="BodyRegion_LowerLegRight" xml:space="preserve">
+    <value>Desna potkoljenica</value>
+  </data>
+  <data name="BodyRegion_FootLeft" xml:space="preserve">
+    <value>Lijevo stopalo</value>
+  </data>
+  <data name="BodyRegion_FootRight" xml:space="preserve">
+    <value>Desno stopalo</value>
+  </data>
+  <data name="Pain_View" xml:space="preserve">
+    <value>Prikaz</value>
+  </data>
+  <data name="Pain_ViewFront" xml:space="preserve">
+    <value>Sprijeda</value>
+  </data>
+  <data name="Pain_ViewBack" xml:space="preserve">
+    <value>Straga</value>
+  </data>
+  <data name="Pain_ViewList" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="Pain_Hint" xml:space="preserve">
+    <value>Dodirni mjesta koja bole ili drži pritisnuto i povuci preko više njih.</value>
+  </data>
+  <data name="Pain_Remove" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="Pain_IntensityFor" xml:space="preserve">
+    <value>Jačina: {0}</value>
+  </data>
+  <data name="Pain_IntensityValue" xml:space="preserve">
+    <value>Jačina {0}</value>
+  </data>
+  <data name="BodyRegionGroup_HeadAndTorso" xml:space="preserve">
+    <value>Glava i trup</value>
+  </data>
+  <data name="BodyRegionGroup_Arms" xml:space="preserve">
+    <value>Ruke</value>
+  </data>
+  <data name="BodyRegionGroup_Legs" xml:space="preserve">
+    <value>Noge</value>
+  </data>
+  <data name="BodySide_Left" xml:space="preserve">
+    <value>Lijevo</value>
+  </data>
+  <data name="BodySide_Right" xml:space="preserve">
+    <value>Desno</value>
+  </data>
+  <data name="BodyPart_Shoulder" xml:space="preserve">
+    <value>Rame</value>
+  </data>
+  <data name="BodyPart_UpperArm" xml:space="preserve">
+    <value>Nadlaktica</value>
+  </data>
+  <data name="BodyPart_Elbow" xml:space="preserve">
+    <value>Lakat</value>
+  </data>
+  <data name="BodyPart_Forearm" xml:space="preserve">
+    <value>Podlaktica</value>
+  </data>
+  <data name="BodyPart_Hand" xml:space="preserve">
+    <value>Šaka</value>
+  </data>
+  <data name="BodyPart_Hip" xml:space="preserve">
+    <value>Kuk</value>
+  </data>
+  <data name="BodyPart_Thigh" xml:space="preserve">
+    <value>Natkoljenica</value>
+  </data>
+  <data name="BodyPart_Knee" xml:space="preserve">
+    <value>Koljeno</value>
+  </data>
+  <data name="BodyPart_LowerLeg" xml:space="preserve">
+    <value>Potkoljenica</value>
+  </data>
+  <data name="BodyPart_Foot" xml:space="preserve">
+    <value>Stopalo</value>
+  </data>
+  <data name="BodyArea_ArmLeft" xml:space="preserve">
+    <value>Lijeva ruka</value>
+  </data>
+  <data name="BodyArea_ArmRight" xml:space="preserve">
+    <value>Desna ruka</value>
+  </data>
+  <data name="BodyArea_LegLeft" xml:space="preserve">
+    <value>Lijeva noga</value>
+  </data>
+  <data name="BodyArea_LegRight" xml:space="preserve">
+    <value>Desna noga</value>
+  </data>
+  <data name="BodyArea_Back" xml:space="preserve">
+    <value>Leđa</value>
+  </data>
+  <data name="Pain_AddArea" xml:space="preserve">
+    <value>Cijelo područje: {0}</value>
+  </data>
+  <data name="Pain_SelectionCount" xml:space="preserve">
+    <value>{0:plural:# mjesto|# mjesta|# mjesta}</value>
+  </data>
+  <data name="Pain_SelectionHint" xml:space="preserve">
+    <value>Dodirni još mjesta ili drži pritisnuto i povuci da ih podesiš zajedno.</value>
+  </data>
+  <data name="BodyMap_RegionValue" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Settings_Tags" xml:space="preserve">
+    <value>Upravljanje opcijama</value>
+  </data>
+  <data name="Tags_Intro" xml:space="preserve">
+    <value>Ovdje biraš koje se opcije pojavljuju u modulima na ekranu „Danas“. Skrivene opcije se tamo više ne vide. Dani koji su već uneseni ostaju nepromijenjeni.</value>
+  </data>
+  <data name="Tags_Shown" xml:space="preserve">
+    <value>Vidljivo</value>
+  </data>
+  <data name="Tags_Hidden" xml:space="preserve">
+    <value>Skriveno ({0})</value>
+  </data>
+  <data name="Tags_NoneShown" xml:space="preserve">
+    <value>Nijedna opcija nije vidljiva.</value>
+  </data>
+  <data name="Tags_HideFor" xml:space="preserve">
+    <value>Sakrij: {0}</value>
+  </data>
+  <data name="Tags_ShowFor" xml:space="preserve">
+    <value>Prikaži: {0}</value>
+  </data>
+  <data name="Tags_EditFor" xml:space="preserve">
+    <value>Uredi: {0}</value>
+  </data>
+  <data name="Tags_Save" xml:space="preserve">
+    <value>Sačuvaj</value>
+  </data>
+  <data name="Tags_Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="TagPicker_More" xml:space="preserve">
+    <value>Još ({0})</value>
+  </data>
+  <data name="TagPicker_Less" xml:space="preserve">
+    <value>Prikaži manje</value>
+  </data>
+  <data name="TagPicker_HiddenExists" xml:space="preserve">
+    <value>„{0}“ je skriveno.</value>
+  </data>
+  <data name="TagPicker_Restore" xml:space="preserve">
+    <value>Prikaži i odaberi</value>
+  </data>
+  <data name="Today_SameAsDay" xml:space="preserve">
+    <value>Isto kao: {0}</value>
+  </data>
+  <data name="TagDialog_NewTitle" xml:space="preserve">
+    <value>Novi unos</value>
+  </data>
+  <data name="TagDialog_EditTitle" xml:space="preserve">
+    <value>Uredi unos</value>
+  </data>
+  <data name="TagDialog_Name" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+  <data name="TagDialog_Description" xml:space="preserve">
+    <value>Opis (neobavezno)</value>
+  </data>
+  <data name="TagDialog_Count" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="Common_Now" xml:space="preserve">
+    <value>Sada</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Volume_Liters" xml:space="preserve">
+    <value>{0} l</value>
+  </data>
+  <data name="TextField_Count" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="TimeField_Future" xml:space="preserve">
+    <value>Ovo vrijeme je još u budućnosti.</value>
+  </data>
+  <data name="Medication_Empty" xml:space="preserve">
+    <value>Ovdje dodaj vlastite lijekove ili suplemente. Nazivi ostaju šifrovani na ovom uređaju.</value>
+  </data>
+  <data name="Medication_DoseNotePlaceholder" xml:space="preserve">
+    <value>Svojim riječima, npr. vrijeme ili količina</value>
+  </data>
+  <data name="Note_Placeholder" xml:space="preserve">
+    <value>Sve što želiš zapamtiti o ovom danu</value>
+  </data>
+  <data name="Pain_ShowAll" xml:space="preserve">
+    <value>Prikaži sve ({0})</value>
+  </data>
+  <data name="Pain_ShowLess" xml:space="preserve">
+    <value>Prikaži manje</value>
+  </data>
+  <data name="SelectedItem_Remove" xml:space="preserve">
+    <value>Ukloni: {0}</value>
+  </data>
+  <data name="AddOwn_Symptom" xml:space="preserve">
+    <value>+ Vlastiti simptom</value>
+  </data>
+  <data name="AddOwn_Activity" xml:space="preserve">
+    <value>+ Vlastita aktivnost</value>
+  </data>
+  <data name="AddOwn_Medication" xml:space="preserve">
+    <value>+ Lijek ili suplement</value>
+  </data>
+  <data name="AddOwn_PainKind" xml:space="preserve">
+    <value>+ Vlastita vrsta bola</value>
+  </data>
+  <data name="Tags_Builtin" xml:space="preserve">
+    <value>Ugrađeno</value>
+  </data>
+  <data name="Tags_Own" xml:space="preserve">
+    <value>Vlastito</value>
+  </data>
+  <data name="Crash_Start" xml:space="preserve">
+    <value>Imam crash</value>
+  </data>
+  <data name="Crash_RunningSince" xml:space="preserve">
+    <value>Crash traje od {0}</value>
+  </data>
+  <data name="Crash_RunningSinceYesterday" xml:space="preserve">
+    <value>Crash traje od jučer</value>
+  </data>
+  <data name="Crash_RunningDays" xml:space="preserve">
+    <value>Crash traje {0:plural:# dan|# dana|# dana}</value>
+  </data>
+  <data name="Crash_End" xml:space="preserve">
+    <value>Završi sada</value>
+  </data>
+  <data name="Crash_StillRunning" xml:space="preserve">
+    <value>Traje li još? Kraj možeš unijeti i kasnije.</value>
+  </data>
+  <data name="Crash_HowSevere" xml:space="preserve">
+    <value>Koliko je bio jak? (neobavezno)</value>
+  </data>
+  <data name="Crash_AddForDay" xml:space="preserve">
+    <value>Unesi crash za ovaj dan</value>
+  </data>
+  <data name="Crash_RowRunning" xml:space="preserve">
+    <value>od {0}, traje</value>
+  </data>
+  <data name="Crash_RowWithSeverity" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Crash_NewTitle" xml:space="preserve">
+    <value>Unesi crash</value>
+  </data>
+  <data name="Crash_EditTitle" xml:space="preserve">
+    <value>Crash</value>
+  </data>
+  <data name="Crash_Add" xml:space="preserve">
+    <value>Unesi</value>
+  </data>
+  <data name="Crash_Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="Crash_Delete" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="Crash_DeleteAsk" xml:space="preserve">
+    <value>Obrisati ovaj crash?</value>
+  </data>
+  <data name="Crash_DeleteYes" xml:space="preserve">
+    <value>Obriši crash</value>
+  </data>
+  <data name="Crash_Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Crash_Time" xml:space="preserve">
+    <value>Vrijeme</value>
+  </data>
+  <data name="Crash_RunningKept" xml:space="preserve">
+    <value>Jedan crash još traje. Ostaje sačuvan.</value>
+  </data>
+  <data name="CrashError_EndBeforeStart" xml:space="preserve">
+    <value>Kraj ne može biti prije početka.</value>
+  </data>
+  <data name="CrashError_StartInFuture" xml:space="preserve">
+    <value>Početak ne može biti u budućnosti.</value>
+  </data>
+  <data name="CrashError_EndInFuture" xml:space="preserve">
+    <value>Kraj ne može biti u budućnosti.</value>
+  </data>
+  <data name="CrashError_Overlap" xml:space="preserve">
+    <value>Preklapanje: crash {0}.</value>
+  </data>
+  <data name="CrashError_LaterCrashExists" xml:space="preserve">
+    <value>Bez kraja bi ovaj crash trajao do sljedećeg (crash {0}). Postavi kraj prije toga.</value>
+  </data>
+  <data name="CrashError_AnotherRunning" xml:space="preserve">
+    <value>Drugi crash još traje ({0}). Prvo njega završi.</value>
+  </data>
+  <data name="CrashError_NotFound" xml:space="preserve">
+    <value>Ovaj crash više ne postoji.</value>
+  </data>
+  <data name="CrashError_StorageFailed" xml:space="preserve">
+    <value>Čuvanje nije uspjelo. Pokušaj ponovo.</value>
+  </data>
+  <data name="CrashError_Invalid" xml:space="preserve">
+    <value>Ovi podaci se ne mogu sačuvati.</value>
+  </data>
+  <data name="Crash_ChangeEnd" xml:space="preserve">
+    <value>Promijeni kraj</value>
+  </data>
+  <data name="Crash_Ongoing" xml:space="preserve">
+    <value>Još traje</value>
+  </data>
+  <data name="Crash_SetEnd" xml:space="preserve">
+    <value>Postavi kraj</value>
+  </data>
+  <data name="CrashError_NotSavedExisting" xml:space="preserve">
+    <value>Nije sačuvano, ostaje prethodna verzija.</value>
+  </data>
+  <data name="Crash_DiscardTimes" xml:space="preserve">
+    <value>Odbaci vremena i zatvori</value>
+  </data>
+  <data name="Crash_EndShort" xml:space="preserve">
+    <value>Završi</value>
+  </data>
+  <data name="CrashError_StorageFailedClose" xml:space="preserve">
+    <value>Čuvanje nije uspjelo. Pokušaj ponovo ili zatvori još jednom da odbaciš promjenu.</value>
+  </data>
+  <data name="CrashError_DeleteFailed" xml:space="preserve">
+    <value>Brisanje nije uspjelo. Pokušaj ponovo.</value>
+  </data>
+  <data name="CrashError_LoadFailed" xml:space="preserve">
+    <value>Crash unosi se nisu mogli pročitati. Pokušaj ponovo.</value>
+  </data>
+  <data name="Onboarding_WelcomeLead" xml:space="preserve">
+    <value>Lijepo je što si tu. Ti odlučuješ šta bilježiš i kada.</value>
+  </data>
+  <data name="Onboarding_PointLocalTitle" xml:space="preserve">
+    <value>Privatno</value>
+  </data>
+  <data name="Onboarding_PointNoAccountTitle" xml:space="preserve">
+    <value>Bez računa</value>
+  </data>
+  <data name="Onboarding_PointQuickTitle" xml:space="preserve">
+    <value>Brzo</value>
+  </data>
+  <data name="Onboarding_PointHelpTitle" xml:space="preserve">
+    <value>Objašnjeno</value>
+  </data>
+  <data name="Onboarding_GroupSuggested" xml:space="preserve">
+    <value>Prijedlog za početak</value>
+  </data>
+  <data name="Onboarding_GroupOthers" xml:space="preserve">
+    <value>Ostali moduli</value>
+  </data>
+  <data name="Onboarding_ModulesMore" xml:space="preserve">
+    <value>Što više bilježiš, to aplikacija kasnije može bolje upoređivati obrasce. Ti odlučuješ koliko bilježiš i to možeš promijeniti bilo kada.</value>
+  </data>
+  <data name="Settings_ModulesDesc" xml:space="preserve">
+    <value>Uključivanje i isključivanje, redoslijed, nivo detalja</value>
+  </data>
+  <data name="Settings_TagsDesc" xml:space="preserve">
+    <value>Prikaz ili skrivanje opcija, uređivanje vlastitih</value>
+  </data>
+  <data name="Settings_AdvancedDesc" xml:space="preserve">
+    <value>Font, pozadina i vibracija</value>
+  </data>
+  <data name="Settings_ResetOrder" xml:space="preserve">
+    <value>Standardni redoslijed</value>
+  </data>
+  <data name="Settings_ResetOrderHint" xml:space="preserve">
+    <value>Predloženi moduli prvi, ostali uobičajenim redom. Prekidači i nivoi detalja ostaju kakvi jesu.</value>
+  </data>
+  <data name="History_PreviousMonth" xml:space="preserve">
+    <value>Prethodni mjesec</value>
+  </data>
+  <data name="History_NextMonth" xml:space="preserve">
+    <value>Sljedeći mjesec</value>
+  </data>
+  <data name="History_DayOverall" xml:space="preserve">
+    <value>{0}, ukupno: {1} od 5</value>
+  </data>
+  <data name="History_DayNoValue" xml:space="preserve">
+    <value>{0}, nema unesene vrijednosti</value>
+  </data>
+  <data name="History_CrashOne" xml:space="preserve">
+    <value>crash</value>
+  </data>
+  <data name="History_CrashMany" xml:space="preserve">
+    <value>{0} × crash</value>
+  </data>
+  <data name="History_Legend" xml:space="preserve">
+    <value>Ukupno</value>
+  </data>
+  <data name="History_LegendNone" xml:space="preserve">
+    <value>Bez vrijednosti</value>
+  </data>
+  <data name="History_LegendCrash" xml:space="preserve">
+    <value>Crash</value>
+  </data>
+  <data name="History_Crashes" xml:space="preserve">
+    <value>Crash – posljednjih {0} dana</value>
+  </data>
+  <data name="History_NoCrashes" xml:space="preserve">
+    <value>U ovom periodu nije unesen nijedan crash.</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Još ništa nije uneseno. Unosi s ekrana „Danas“ pojavljuju se ovdje.</value>
+  </data>
+  <data name="History_UnreadableEntries" xml:space="preserve">
+    <value>Nije moguće pročitati unose: {0}.</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>Pregled se nije mogao učitati.</value>
+  </data>
+  <data name="History_Retry" xml:space="preserve">
+    <value>Pokušaj ponovo</value>
+  </data>
+  <data name="History_Calendar" xml:space="preserve">
+    <value>Kalendar</value>
+  </data>
+  <data name="History_NoValue" xml:space="preserve">
+    <value>Bez vrijednosti</value>
+  </data>
+  <data name="History_CrashBar" xml:space="preserve">
+    <value>Traka za crash</value>
+  </data>
+  <data name="HistoryHelp_Calendar" xml:space="preserve">
+    <value>Boja dana pokazuje tvoju vrijednost „Ukupno“ iz modula Stanje: od 1 😣 do 5 😄, svaki nivo svojom nijansom. Ništa se ne računa i boja nije ocjena.</value>
+  </data>
+  <data name="HistoryHelp_NoValue" xml:space="preserve">
+    <value>Pločica s isprekidanim okvirom i bez boje nema vrijednost „Ukupno“ za taj dan. Ili ništa nije uneseno, ili samo druga polja. To ne znači da je vrijednost bila niska.</value>
+  </data>
+  <data name="HistoryHelp_CrashBar" xml:space="preserve">
+    <value>Tanka traka na dnu dana označava crash. Crash kroz više dana je jedna neprekinuta traka; gdje se nastavlja u sljedećem redu, kraj joj je zašiljen. Crash koji još traje završava isprekidano. Mali broj pokazuje više crash unosa u jednom danu. Lista ispod kalendara navodi svaki posebno.</value>
+  </data>
+  <data name="History_CrashRunning" xml:space="preserve">
+    <value>crash, još traje</value>
+  </data>
+  <data name="History_Range" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="History_RangeDays" xml:space="preserve">
+    <value>{0} dana</value>
+  </data>
+  <data name="History_NoValues" xml:space="preserve">
+    <value>U ovom periodu nema unesenih vrijednosti.</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>Uneseno na {0} od {1} dana · najniže {2} · najviše {3} · prosjek {4}</value>
+  </data>
+  <data name="History_SummaryNone" xml:space="preserve">
+    <value>U ovih {0} dana nije unesena nijedna vrijednost.</value>
+  </data>
+  <data name="History_UnitShortHours" xml:space="preserve">
+    <value>h</value>
+  </data>
+  <data name="History_UnitShortMinutes" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="History_UnitShortLiters" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="History_UnitShortKilometers" xml:space="preserve">
+    <value>km</value>
+  </data>
+  <data name="History_UnitShortMeters" xml:space="preserve">
+    <value>m</value>
+  </data>
+  <data name="History_UnitShortKilocalories" xml:space="preserve">
+    <value>kcal</value>
+  </data>
+  <data name="History_UnitShortBpm" xml:space="preserve">
+    <value>o/min</value>
+  </data>
+  <data name="History_UnitShortMilliseconds" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="History_HealthSection" xml:space="preserve">
+    <value>Iz Health Connecta</value>
+  </data>
+  <data name="History_HealthRuler" xml:space="preserve">
+    <value>{0} (Health Connect)</value>
+  </data>
+  <data name="History_TableStages" xml:space="preserve">
+    <value>Faze sna</value>
+  </data>
+  <data name="History_Heart" xml:space="preserve">
+    <value>Puls</value>
+  </data>
+  <data name="History_HeartSubtitle" xml:space="preserve">
+    <value>Automatski iz Health Connecta</value>
+  </data>
+  <data name="HistoryHelp_Heart" xml:space="preserve">
+    <value>Vrijednosti koje tvoj sat sprema u Health Connect; ovdje ništa ne unosiš. Puls u mirovanju je najniža vrijednost dana, HRV prosjek dana, najviši puls najviše mjerenje dana.</value>
+  </data>
+  <data name="History_OutsideHint" xml:space="preserve">
+    <value>Prsten na rubu označava vrijednost izvan skale. Dodirni dan da je vidiš.</value>
+  </data>
+  <data name="HistorySeries_HealthSleep" xml:space="preserve">
+    <value>San</value>
+  </data>
+  <data name="HistorySeriesHelp_HealthSleep" xml:space="preserve">
+    <value>Vrijeme sna prema Health Connectu, bez faza budnosti. Dodirni dan da vidiš njegove faze sna.</value>
+  </data>
+  <data name="HistorySeries_HealthSteps" xml:space="preserve">
+    <value>Koraci</value>
+  </data>
+  <data name="HistorySeries_HealthPushes" xml:space="preserve">
+    <value>Potisci invalidskih kolica</value>
+  </data>
+  <data name="HistorySeries_HealthActiveMinutes" xml:space="preserve">
+    <value>Aktivne minute</value>
+  </data>
+  <data name="HistorySeries_HealthDistance" xml:space="preserve">
+    <value>Udaljenost</value>
+  </data>
+  <data name="HistorySeries_HealthElevation" xml:space="preserve">
+    <value>Savladana visina</value>
+  </data>
+  <data name="HistorySeries_HealthFloors" xml:space="preserve">
+    <value>Savladani spratovi</value>
+  </data>
+  <data name="HistorySeries_HealthActiveCalories" xml:space="preserve">
+    <value>Aktivne kalorije</value>
+  </data>
+  <data name="HistorySeries_HealthEnergyEaten" xml:space="preserve">
+    <value>Unesena energija</value>
+  </data>
+  <data name="HistorySeries_HealthFluid" xml:space="preserve">
+    <value>Popijeno</value>
+  </data>
+  <data name="HistorySeries_HealthRestingHeartRate" xml:space="preserve">
+    <value>Puls u mirovanju</value>
+  </data>
+  <data name="HistorySeries_HealthHrv" xml:space="preserve">
+    <value>HRV</value>
+  </data>
+  <data name="HistorySeries_HealthMaxHeartRate" xml:space="preserve">
+    <value>Najviši puls</value>
+  </data>
+  <data name="HistorySeries_PainMax" xml:space="preserve">
+    <value>Najjača bol</value>
+  </data>
+  <data name="HistorySeries_PainCount" xml:space="preserve">
+    <value>Broj bolnih područja</value>
+  </data>
+  <data name="HistorySeries_SymptomsMax" xml:space="preserve">
+    <value>Jačina najjačeg simptoma</value>
+  </data>
+  <data name="HistorySeries_SymptomsCount" xml:space="preserve">
+    <value>Broj simptoma</value>
+  </data>
+  <data name="HistorySeries_MovementMinutes" xml:space="preserve">
+    <value>Vrijeme u kretanju</value>
+  </data>
+  <data name="HistorySeries_SymptomChosen" xml:space="preserve">
+    <value>{0}: jačina</value>
+  </data>
+  <data name="History_SymptomChoose" xml:space="preserve">
+    <value>Dodaj jačinu jednog simptoma</value>
+  </data>
+  <data name="History_SymptomNoValues" xml:space="preserve">
+    <value>Za ovaj simptom u ovom periodu nije unesena jačina.</value>
+  </data>
+  <data name="History_UnknownTag" xml:space="preserve">
+    <value>Nepoznat unos</value>
+  </data>
+  <data name="History_NotePresent" xml:space="preserve">
+    <value>Postoji bilješka</value>
+  </data>
+  <data name="History_MarkerSummary" xml:space="preserve">
+    <value>{0}: označeno na {1} od {2} dana</value>
+  </data>
+  <data name="History_MarkerSummaryYesNo" xml:space="preserve">
+    <value>{0}: da – {1:plural:# dan|# dana|# dana}, ne – {2} od {3} dana</value>
+  </data>
+  <data name="History_More" xml:space="preserve">
+    <value>Još ({0})</value>
+  </data>
+  <data name="History_Fewer" xml:space="preserve">
+    <value>Manje</value>
+  </data>
+  <data name="History_HollowHint" xml:space="preserve">
+    <value>Prazna tačka znači „ne“.</value>
+  </data>
+  <data name="History_TableShow" xml:space="preserve">
+    <value>Vrijednosti kao tabela</value>
+  </data>
+  <data name="History_TableHide" xml:space="preserve">
+    <value>Sakrij tabelu</value>
+  </data>
+  <data name="History_TableCaption" xml:space="preserve">
+    <value>{0}: vrijednosti po danu, najnovije prvo</value>
+  </data>
+  <data name="History_TableDay" xml:space="preserve">
+    <value>Dan</value>
+  </data>
+  <data name="History_TableCrash" xml:space="preserve">
+    <value>Crash</value>
+  </data>
+  <data name="History_Yes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="History_No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="HistorySeries_FluidLiters" xml:space="preserve">
+    <value>Popijeno</value>
+  </data>
+  <data name="History_SmallDotHint" xml:space="preserve">
+    <value>Mala tačka znači „ne“.</value>
+  </data>
+  <data name="EnergyHelp_Overall" xml:space="preserve">
+    <value>Tvoj opći dojam o danu, sve zajedno. Nema tačnog ni pogrešnog.</value>
+  </data>
+  <data name="EnergyHelp_Energy" xml:space="preserve">
+    <value>Tvoja rezerva snage: koliko ti je danas na raspolaganju tjelesne i mentalne energije. 0 = nimalo, 10 = puna. Ono što je potrošeno spada pod Opterećenje.</value>
+  </data>
+  <data name="EnergyHelp_Mood" xml:space="preserve">
+    <value>Tvoje raspoloženje, nezavisno od toga koliko snage imaš. 0 = jako potišteno, 10 = jako dobro.</value>
+  </data>
+  <data name="SleepHelp_Awakenings" xml:space="preserve">
+    <value>Koliko je puta noću bilo buđenja, i kratkih. Misli se na noć koja danas završava.</value>
+  </data>
+  <data name="StrainHelp_Physical" xml:space="preserve">
+    <value>Koliko je dan bio tjelesno zahtjevan, na primjer hodanje, kućni poslovi ili tuširanje. 0 = nimalo, 10 = jako.</value>
+  </data>
+  <data name="StrainHelp_Cognitive" xml:space="preserve">
+    <value>Koliko je dan bio mentalno zahtjevan, na primjer razmišljanje, koncentracija, čitanje, ekrani ili razgovori. 0 = nimalo, 10 = jako.</value>
+  </data>
+  <data name="StrainHelp_Emotional" xml:space="preserve">
+    <value>Koliko je dan bio emocionalno zahtjevan, na primjer brige, stres ili sukobi, ali i uzbudljiva radost. 0 = nimalo, 10 = jako.</value>
+  </data>
+  <data name="MovementHelp_Rating" xml:space="preserve">
+    <value>Kako ti je bilo nakon kretanja, ne koliko ga je bilo. Aktivnost i trajanje su od nivoa Standardno poseban unos.</value>
+  </data>
+  <data name="NutritionHelp_MealCount" xml:space="preserve">
+    <value>Koliko je danas bilo obroka. Da li se mala užina računa, odlučuješ ti.</value>
+  </data>
+  <data name="HydrationHelp_FluidSufficient" xml:space="preserve">
+    <value>Tvoj vlastiti dojam o tome da li je danas bilo dovoljno pića. Ne postoji fiksna zadana vrijednost.</value>
+  </data>
+  <data name="HydrationHelp_SaltSufficient" xml:space="preserve">
+    <value>Tvoj vlastiti dojam o tome da li je danas bilo dovoljno soli. Ne postoji fiksna zadana vrijednost.</value>
+  </data>
+  <data name="History_Charts" xml:space="preserve">
+    <value>Grafikoni</value>
+  </data>
+  <data name="History_FactRecorded" xml:space="preserve">
+    <value>Uneseni dani</value>
+  </data>
+  <data name="History_FactRecordedValue" xml:space="preserve">
+    <value>{0} od {1}</value>
+  </data>
+  <data name="History_FactLowest" xml:space="preserve">
+    <value>Najniže</value>
+  </data>
+  <data name="History_FactHighest" xml:space="preserve">
+    <value>Najviše</value>
+  </data>
+  <data name="History_FactAverage" xml:space="preserve">
+    <value>Prosjek</value>
+  </data>
+  <data name="History_RulerEmpty" xml:space="preserve">
+    <value>Ništa uneseno</value>
+  </data>
+  <data name="History_TableWhich" xml:space="preserve">
+    <value>Koje</value>
+  </data>
+  <data name="History_DotHint" xml:space="preserve">
+    <value>Tačka označava dan s unosom. Dodirni dan da ga vidiš.</value>
+  </data>
+  <data name="HistorySeriesHelp_PainMax" xml:space="preserve">
+    <value>Najveća jačina unesena tog dana među svim bolnim područjima. Dodirni dan na grafikonu da vidiš koje je to područje bilo.</value>
+  </data>
+  <data name="HistorySeriesHelp_PainCount" xml:space="preserve">
+    <value>Koliko je područja s bolom uneseno tog dana.</value>
+  </data>
+  <data name="HistorySeriesHelp_SymptomsMax" xml:space="preserve">
+    <value>Najveća jačina među svim simptomima unesenim tog dana. Dodirni dan na grafikonu da vidiš koji je to simptom bio. Oznakom simptoma vidiš tok jednog simptoma.</value>
+  </data>
+  <data name="HistorySeriesHelp_SymptomsCount" xml:space="preserve">
+    <value>Koliko je simptoma uneseno tog dana.</value>
+  </data>
+  <data name="HistorySeriesHelp_MovementMinutes" xml:space="preserve">
+    <value>Zbir trajanja svih aktivnosti za koje je uneseno trajanje.</value>
+  </data>
+  <data name="Startup_Loading" xml:space="preserve">
+    <value>Tvoji podaci se otvaraju …</value>
+  </data>
+  <data name="Startup_Retry" xml:space="preserve">
+    <value>Pokušaj ponovo</value>
+  </data>
+  <data name="Startup_KeyMismatchTitle" xml:space="preserve">
+    <value>Tvoji podaci se ne mogu otvoriti</value>
+  </data>
+  <data name="Startup_KeyMismatchText" xml:space="preserve">
+    <value>Ključ na ovom uređaju ne odgovara sačuvanim podacima, pa se tvoji unosi ne mogu pročitati. Ništa nije obrisano ni promijenjeno. Možeš pokušati ponovo ili početi iznova s praznom bazom podataka; nečitljivi podaci tada ostaju odloženi na ovom uređaju.</value>
+  </data>
+  <data name="Startup_KeyStoreTitle" xml:space="preserve">
+    <value>Spremište ključeva nije dostupno</value>
+  </data>
+  <data name="Startup_KeyStoreText" xml:space="preserve">
+    <value>Sigurno spremište ključeva ovog uređaja trenutno ne odgovara. Ništa nije obrisano ni promijenjeno. Pokušaj ponovo za trenutak.</value>
+  </data>
+  <data name="Startup_SchemaTitle" xml:space="preserve">
+    <value>Podaci iz novije verzije</value>
+  </data>
+  <data name="Startup_SchemaText" xml:space="preserve">
+    <value>Tvoje podatke je sačuvala novija verzija aplikacije. Ažuriraj aplikaciju. Ništa nije obrisano ni promijenjeno.</value>
+  </data>
+  <data name="Startup_FailedTitle" xml:space="preserve">
+    <value>Aplikacija se nije mogla pokrenuti</value>
+  </data>
+  <data name="Startup_FailedText" xml:space="preserve">
+    <value>Otvaranje tvojih podataka nije uspjelo. Ništa nije obrisano ni promijenjeno. Možeš pokušati ponovo.</value>
+  </data>
+  <data name="HistorySeries_MovementRating" xml:space="preserve">
+    <value>Stanje nakon kretanja</value>
+  </data>
+  <data name="Today_DayCompleteTitle" xml:space="preserve">
+    <value>Osnovni podaci za ovaj dan su uneseni. Bravo!</value>
+  </data>
+  <data name="Today_DayCompleteNote" xml:space="preserve">
+    <value>Bilo kada možeš dodati još unosa ili nešto promijeniti.</value>
+  </data>
+  <data name="Settings_StartTour" xml:space="preserve">
+    <value>Pokreni obilazak</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>O aplikaciji neapnote</value>
+  </data>
+  <data name="Tour_ChooseTitle" xml:space="preserve">
+    <value>Želiš li obilazak?</value>
+  </data>
+  <data name="Tour_ChooseText" xml:space="preserve">
+    <value>Prolazi kroz prave ekrane i ništa ne unosi. Možeš ga završiti bilo kada i ponovo pokrenuti u postavkama.</value>
+  </data>
+  <data name="Tour_Short" xml:space="preserve">
+    <value>Kratko</value>
+  </data>
+  <data name="Tour_ShortNote" xml:space="preserve">
+    <value>Oko 5 koraka</value>
+  </data>
+  <data name="Tour_Detailed" xml:space="preserve">
+    <value>Detaljno</value>
+  </data>
+  <data name="Tour_DetailedNote" xml:space="preserve">
+    <value>Oko 12 koraka</value>
+  </data>
+  <data name="Tour_Later" xml:space="preserve">
+    <value>Kasnije</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>Korak {0} od {1}</value>
+  </data>
+  <data name="Tour_End" xml:space="preserve">
+    <value>Završi</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Gotovo</value>
+  </data>
+  <data name="Tour_DaysTitle" xml:space="preserve">
+    <value>Odabir dana</value>
+  </data>
+  <data name="Tour_DaysText" xml:space="preserve">
+    <value>Gore na ekranu „Danas“ biraš dan. Strelicama ideš dan naprijed ili nazad, a dodir na datum otvara kalendar.</value>
+  </data>
+  <data name="Tour_CardTitle" xml:space="preserve">
+    <value>Moduli i kartice</value>
+  </data>
+  <data name="Tour_CardText" xml:space="preserve">
+    <value>Unosi se u modulima, na primjer San ili Stanje. Svaki modul je kartica na ekranu „Danas“. Unosi se čuvaju sami i sve smije ostati prazno.</value>
+  </data>
+  <data name="Tour_HelpTitle" xml:space="preserve">
+    <value>Objašnjenja</value>
+  </data>
+  <data name="Tour_HelpText" xml:space="preserve">
+    <value>Drži pritisnut naslov ili unos da vidiš šta znači. Objašnjenja su skupljena u Postavke &gt; Objašnjenja.</value>
+  </data>
+  <data name="Tour_CrashTitle" xml:space="preserve">
+    <value>Crash – unos</value>
+  </data>
+  <data name="Tour_CrashText" xml:space="preserve">
+    <value>Kad crash počne, ovdje je dovoljan jedan dodir. Dok traje, gore stoji traka; tamo ga završavaš, također jednim dodirom.</value>
+  </data>
+  <data name="Tour_CalendarTitle" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="Tour_CalendarText" xml:space="preserve">
+    <value>Kalendar pokazuje tvoje dane na jedan pogled. Dodir na dan otvara taj dan.</value>
+  </data>
+  <data name="Tour_ChartsTitle" xml:space="preserve">
+    <value>Grafikoni</value>
+  </data>
+  <data name="Tour_ChartsText" xml:space="preserve">
+    <value>Grafikoni pokazuju tvoje unose po modulu. Ovdje biraš period: 7, 30 ili 90 dana.</value>
+  </data>
+  <data name="Tour_AnalysisTitle" xml:space="preserve">
+    <value>Analiza</value>
+  </data>
+  <data name="Tour_AnalysisText" xml:space="preserve">
+    <value>Kad bude dovoljno unosa, aplikacija ovdje traži moguće povezanosti s crash epizodama. Osvrt na crash pokazuje šta je prije crash epizode bilo drugačije. Oboje objašnjava „Kako radi analiza“.</value>
+  </data>
+  <data name="Tour_ReportText" xml:space="preserve">
+    <value>U Postavke &gt; Izvještaj sastavljaš izvod, za ispis, kao PDF ili CSV, na primjer za sljedeći pregled kod doktora.</value>
+  </data>
+  <data name="Tour_AppearanceText" xml:space="preserve">
+    <value>Ovdje mijenjaš jezik, boje i veličinu teksta. Niže, pod „Pomoć“, možeš ponovo pokrenuti ovaj obilazak bilo kada.</value>
+  </data>
+  <data name="Tour_ModulesTitle" xml:space="preserve">
+    <value>Prilagođavanje modula</value>
+  </data>
+  <data name="Tour_ModulesText" xml:space="preserve">
+    <value>U Postavke &gt; Moduli određuješ koje se kartice pojavljuju na ekranu „Danas“ i koliko su detaljne. Tako se trud prilagođava tvojoj energiji: manje je brže, više daje analizi više uporišta.</value>
+  </data>
+  <data name="Tour_AreasTitle" xml:space="preserve">
+    <value>Četiri dijela</value>
+  </data>
+  <data name="Tour_AreasText" xml:space="preserve">
+    <value>Ova aplikacija ti pomaže da bilježiš svakodnevicu i otkriješ moguće povezanosti s crash epizodama. Ima četiri dijela: Danas, Pregled, Analiza i Postavke. Na ekranu „Danas“ unosiš; to je centralni dio.</value>
+  </data>
+  <data name="Settings_Reminder" xml:space="preserve">
+    <value>Dnevni podsjetnik</value>
+  </data>
+  <data name="Settings_ReminderDesc" xml:space="preserve">
+    <value>Tiha obavijest u vrijeme koje odabereš, bez zvuka i vibracije.</value>
+  </data>
+  <data name="Settings_ReminderTime" xml:space="preserve">
+    <value>Vrijeme</value>
+  </data>
+  <data name="Settings_ReminderExplainTitle" xml:space="preserve">
+    <value>Dozvoliti obavijesti?</value>
+  </data>
+  <data name="Settings_ReminderExplainText" xml:space="preserve">
+    <value>Za podsjetnik Android traži dozvolu za prikaz obavijesti. Tekst je uvijek isti i nikad ne sadrži ništa od onoga što je zabilježeno.</value>
+  </data>
+  <data name="Settings_ReminderContinue" xml:space="preserve">
+    <value>Dalje</value>
+  </data>
+  <data name="Settings_ReminderBlocked" xml:space="preserve">
+    <value>Obavijesti su za ovu aplikaciju isključene, pa se podsjetnik ne može pojaviti. To se može promijeniti u postavkama sistema.</value>
+  </data>
+  <data name="Settings_ReminderOpenSystem" xml:space="preserve">
+    <value>Otvori postavke sistema</value>
+  </data>
+  <data name="Reminder_NotificationTitle" xml:space="preserve">
+    <value>neapnote</value>
+  </data>
+  <data name="Reminder_NotificationText" xml:space="preserve">
+    <value>Ako želiš, možeš zabilježiti današnji dan.</value>
+  </data>
+  <data name="Reminder_ChannelName" xml:space="preserve">
+    <value>Dnevni podsjetnik</value>
+  </data>
+  <data name="Reminder_ChannelDesc" xml:space="preserve">
+    <value>Tihi dnevni podsjetnik bez zvuka i vibracije.</value>
+  </data>
+  <data name="Advanced_Input" xml:space="preserve">
+    <value>Upravljanje</value>
+  </data>
+  <data name="Advanced_Haptics" xml:space="preserve">
+    <value>Haptička povratna informacija</value>
+  </data>
+  <data name="Advanced_HapticsNote" xml:space="preserve">
+    <value>Kratka vibracija kad postaviš vrijednost. Prati i Android postavku za povratnu informaciju na dodir: ako je isključena, i aplikacija ostaje tiha.</value>
+  </data>
+  <data name="Common_BackToTop" xml:space="preserve">
+    <value>Na vrh</value>
+  </data>
+  <data name="Wallpaper_Custom" xml:space="preserve">
+    <value>Vlastita slika</value>
+  </data>
+  <data name="WallpaperNote_Custom" xml:space="preserve">
+    <value>Tvoja slika, prigušena za čitanje</value>
+  </data>
+  <data name="WallpaperNote_CustomEmpty" xml:space="preserve">
+    <value>Odaberi sliku iz galerije ili datoteka</value>
+  </data>
+  <data name="Wallpaper_Preparing" xml:space="preserve">
+    <value>Slika se priprema …</value>
+  </data>
+  <data name="Wallpaper_Dim" xml:space="preserve">
+    <value>Priguši sliku</value>
+  </data>
+  <data name="Wallpaper_DimValue" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Wallpaper_Replace" xml:space="preserve">
+    <value>Odaberi drugu sliku</value>
+  </data>
+  <data name="Wallpaper_Remove" xml:space="preserve">
+    <value>Ukloni sliku</value>
+  </data>
+  <data name="Wallpaper_PrivacyNote" xml:space="preserve">
+    <value>Slika se sprema u manjoj veličini i samo šifrovana na ovom uređaju.</value>
+  </data>
+  <data name="Wallpaper_PickUnreadable" xml:space="preserve">
+    <value>Ova datoteka se ne može otvoriti kao slika.</value>
+  </data>
+  <data name="Wallpaper_PickFailed" xml:space="preserve">
+    <value>Slika se nije mogla sačuvati. Pokušaj još jednom.</value>
+  </data>
+  <data name="Wallpaper_RemoveFailed" xml:space="preserve">
+    <value>Slika se nije mogla ukloniti. Pokušaj još jednom.</value>
+  </data>
+  <data name="Startup_RecoveryStart" xml:space="preserve">
+    <value>Počni iznova…</value>
+  </data>
+  <data name="Startup_RecoveryBack" xml:space="preserve">
+    <value>Nazad</value>
+  </data>
+  <data name="Startup_RecoveryContinue" xml:space="preserve">
+    <value>Dalje</value>
+  </data>
+  <data name="Startup_RecoveryExplainTitle" xml:space="preserve">
+    <value>Početi iznova s praznom bazom podataka?</value>
+  </data>
+  <data name="Startup_RecoveryExplainText" xml:space="preserve">
+    <value>Dosadašnji unosi se na ovom uređaju više ne mogu pročitati. Ništa se ne briše: nečitljivi podaci ostaju odloženi na ovom uređaju, a čuvaju se tri najnovije verzije. Aplikacija zatim počinje prazna s novim ključem. Ako imaš backup datoteku (.neapbak), možeš je poslije vratiti.</value>
+  </data>
+  <data name="Startup_RecoveryConfirmTitle" xml:space="preserve">
+    <value>Zaista početi iznova?</value>
+  </data>
+  <data name="Startup_RecoveryConfirmText" xml:space="preserve">
+    <value>Dosadašnji unosi se poslije više neće vidjeti u aplikaciji. To se u aplikaciji ne može poništiti.</value>
+  </data>
+  <data name="Startup_RecoveryCancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="Startup_RecoveryConfirm" xml:space="preserve">
+    <value>Počni iznova</value>
+  </data>
+  <data name="Startup_KeyStoreRepeated" xml:space="preserve">
+    <value>Ovo nije uspjelo više puta. Spremište ključeva tvog uređaja ne odgovara. Tvoji podaci nisu promijenjeni. Ponovno pokretanje uređaja često pomaže.</value>
+  </data>
+  <data name="SettingsError_Reset" xml:space="preserve">
+    <value>Standardne vrijednosti za nečitljivu postavku…</value>
+  </data>
+  <data name="SettingsError_ResetTitle" xml:space="preserve">
+    <value>Koristiti standardne vrijednosti?</value>
+  </data>
+  <data name="SettingsError_ResetText" xml:space="preserve">
+    <value>Postavka koja se ne može pročitati odlaže se na stranu i važi njena standardna vrijednost. Tvoji unosi time nisu pogođeni. Ništa se ne briše: nečitljiva vrijednost ostaje odložena na ovom uređaju, a čuvaju se tri najnovije.</value>
+  </data>
+  <data name="SettingsError_Back" xml:space="preserve">
+    <value>Nazad</value>
+  </data>
+  <data name="SettingsError_Continue" xml:space="preserve">
+    <value>Dalje</value>
+  </data>
+  <data name="SettingsError_ConfirmTitle" xml:space="preserve">
+    <value>Zaista koristiti standardne vrijednosti?</value>
+  </data>
+  <data name="SettingsError_ConfirmText" xml:space="preserve">
+    <value>Izbori napravljeni u aplikaciji, na primjer jezik, boje ili lista modula, mogu se vratiti na standardne vrijednosti.</value>
+  </data>
+  <data name="SettingsError_Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="SettingsError_Confirm" xml:space="preserve">
+    <value>Koristi standardne vrijednosti</value>
+  </data>
+  <data name="SettingsError_ResetFailed" xml:space="preserve">
+    <value>To nije uspjelo. Ništa nije promijenjeno. Pokušaj ponovo.</value>
+  </data>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="Settings_BackupDesc" xml:space="preserve">
+    <value>Sačuvaj podatke kao šifrovanu datoteku</value>
+  </data>
+  <data name="Backup_Intro" xml:space="preserve">
+    <value>Backup je šifrovana datoteka sa svim unosima i postavkama. Možeš je sačuvati ili podijeliti, na primjer pri prelasku na novi telefon. Može se otvoriti samo njenom pristupnom frazom.</value>
+  </data>
+  <data name="Backup_Responsibility" xml:space="preserve">
+    <value>Odgovornost za backupe je na tebi.</value>
+  </data>
+  <data name="Backup_Create" xml:space="preserve">
+    <value>Napravi backup</value>
+  </data>
+  <data name="Backup_NotAvailable" xml:space="preserve">
+    <value>Čuvanje datoteka ovdje nije dostupno.</value>
+  </data>
+  <data name="Backup_PassphraseTitle" xml:space="preserve">
+    <value>Pristupna fraza</value>
+  </data>
+  <data name="Backup_PassphraseKind" xml:space="preserve">
+    <value>Vrsta pristupne fraze</value>
+  </data>
+  <data name="Backup_UseSuggestion" xml:space="preserve">
+    <value>Prijedlog</value>
+  </data>
+  <data name="Backup_UseOwn" xml:space="preserve">
+    <value>Vlastita</value>
+  </data>
+  <data name="Backup_SuggestionHint" xml:space="preserve">
+    <value>Šest nasumičnih riječi. Zapiši ih tačno onako kako ovdje stoje.</value>
+  </data>
+  <data name="Backup_NewSuggestion" xml:space="preserve">
+    <value>Druge riječi</value>
+  </data>
+  <data name="Backup_Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Backup_CopyNote" xml:space="preserve">
+    <value>Briše se iz međuspremnika nakon jedne minute. Neke aplikacije za tastaturu vode vlastitu historiju.</value>
+  </data>
+  <data name="Backup_Copied" xml:space="preserve">
+    <value>Kopirano. Briše se iz međuspremnika nakon jedne minute. Neke aplikacije za tastaturu vode vlastitu historiju.</value>
+  </data>
+  <data name="Backup_CopyFailed" xml:space="preserve">
+    <value>Kopiranje nije uspjelo.</value>
+  </data>
+  <data name="Backup_Passphrase" xml:space="preserve">
+    <value>Pristupna fraza</value>
+  </data>
+  <data name="Backup_PassphraseRepeat" xml:space="preserve">
+    <value>Ponovi pristupnu frazu</value>
+  </data>
+  <data name="Backup_PassphraseMinLength" xml:space="preserve">
+    <value>Najmanje {0} znakova.</value>
+  </data>
+  <data name="Backup_PassphraseMismatch" xml:space="preserve">
+    <value>Dva unosa se ne podudaraju.</value>
+  </data>
+  <data name="Backup_Show" xml:space="preserve">
+    <value>Prikaži</value>
+  </data>
+  <data name="Backup_ClearPassphrase" xml:space="preserve">
+    <value>Obriši pristupnu frazu</value>
+  </data>
+  <data name="Backup_Hide" xml:space="preserve">
+    <value>Sakrij</value>
+  </data>
+  <data name="Backup_Strength" xml:space="preserve">
+    <value>Jačina: {0}</value>
+  </data>
+  <data name="BackupStrength_TooShort" xml:space="preserve">
+    <value>prekratka</value>
+  </data>
+  <data name="BackupStrength_Weak" xml:space="preserve">
+    <value>slaba</value>
+  </data>
+  <data name="BackupStrength_Fair" xml:space="preserve">
+    <value>srednja</value>
+  </data>
+  <data name="BackupStrength_Good" xml:space="preserve">
+    <value>dobra</value>
+  </data>
+  <data name="BackupStrength_Strong" xml:space="preserve">
+    <value>jaka</value>
+  </data>
+  <data name="Backup_WarningTitle" xml:space="preserve">
+    <value>Izgubljena fraza, izgubljeni podaci</value>
+  </data>
+  <data name="Backup_WarningText" xml:space="preserve">
+    <value>Bez pristupne fraze niko ne može otvoriti backup, ni neapnote. Ne postoji način da se vrati.</value>
+  </data>
+  <data name="Backup_WarningAccept" xml:space="preserve">
+    <value>Pristupna fraza je zapisana.</value>
+  </data>
+  <data name="Backup_IncludeWallpaper" xml:space="preserve">
+    <value>Uključi vlastitu sliku pozadine</value>
+  </data>
+  <data name="Backup_IncludeWallpaperNote" xml:space="preserve">
+    <value>Oko {0} KB. Tvoja slika je privatna i zato ostaje izvan backupa ako je ne odabereš.</value>
+  </data>
+  <data name="Backup_Working" xml:space="preserve">
+    <value>Backup se pravi. To traje nekoliko sekundi …</value>
+  </data>
+  <data name="Backup_ResultTitle" xml:space="preserve">
+    <value>Backup je napravljen</value>
+  </data>
+  <data name="Backup_ResultEntries" xml:space="preserve">
+    <value>Unosi u backupu: {0}</value>
+  </data>
+  <data name="Backup_ResultIncomplete" xml:space="preserve">
+    <value>Ovaj backup je nepotpun. Nedostaju sačuvani zapisi koji se nisu mogli pročitati: {0}</value>
+  </data>
+  <data name="Backup_ResultHint" xml:space="preserve">
+    <value>Rezervna kopija još nije nigdje pohranjena. Datoteka nastaje tek kada odabereš „Sačuvaj“ ili „Podijeli“.</value>
+  </data>
+  <data name="Backup_Save" xml:space="preserve">
+    <value>Sačuvaj</value>
+  </data>
+  <data name="Backup_Share" xml:space="preserve">
+    <value>Podijeli</value>
+  </data>
+  <data name="Backup_Saved" xml:space="preserve">
+    <value>Sačuvano.</value>
+  </data>
+  <data name="Backup_SaveFailed" xml:space="preserve">
+    <value>Datoteka se nije mogla sačuvati. Backup je još tu, pokušaj ponovo.</value>
+  </data>
+  <data name="Backup_ShareFailed" xml:space="preserve">
+    <value>Dijeljenje nije uspjelo. Backup je još tu, pokušaj ponovo.</value>
+  </data>
+  <data name="Backup_ErrorTooLarge" xml:space="preserve">
+    <value>Podataka je previše za jednu backup datoteku. Nijedna datoteka nije napravljena.</value>
+  </data>
+  <data name="Backup_ErrorFailed" xml:space="preserve">
+    <value>Backup se nije mogao napraviti. Ništa nije promijenjeno. Pokušaj ponovo.</value>
+  </data>
+  <data name="Backup_TryAgain" xml:space="preserve">
+    <value>Pokušaj ponovo</value>
+  </data>
+  <data name="Advanced_Data" xml:space="preserve">
+    <value>Podaci</value>
+  </data>
+  <data name="Common_Explanation" xml:space="preserve">
+    <value>Objašnjenje</value>
+  </data>
+  <data name="BackupHelp_Passphrase" xml:space="preserve">
+    <value>Pristupna fraza je ključ tvog backupa. Datoteka se njome šifruje i bez nje se ne može otvoriti, ni u aplikaciji neapnote. Šest nasumičnih riječi lakše je zapisati i teže pogoditi od kratke lozinke. Čuvaj je na sigurnom mjestu, odvojeno od datoteke.</value>
+  </data>
+  <data name="Today_Restored" xml:space="preserve">
+    <value>Backup je vraćen. Unosi: {0}.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Vraćanje iz backupa</value>
+  </data>
+  <data name="Restore_Intro" xml:space="preserve">
+    <value>Odaberi backup datoteku (.neapbak) i upiši njenu pristupnu frazu. Prije nego što se išta promijeni, vidjećeš šta sadrži.</value>
+  </data>
+  <data name="Restore_Pick" xml:space="preserve">
+    <value>Odaberi datoteku</value>
+  </data>
+  <data name="Restore_PickAnother" xml:space="preserve">
+    <value>Odaberi drugu datoteku</value>
+  </data>
+  <data name="Restore_PickFailed" xml:space="preserve">
+    <value>Datoteka se nije mogla pročitati. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Restore_File" xml:space="preserve">
+    <value>Datoteka: {0}</value>
+  </data>
+  <data name="Restore_Passphrase" xml:space="preserve">
+    <value>Pristupna fraza ovog backupa</value>
+  </data>
+  <data name="Restore_Open" xml:space="preserve">
+    <value>Otvori backup</value>
+  </data>
+  <data name="Restore_Opening" xml:space="preserve">
+    <value>Backup se otvara. To traje nekoliko sekundi.</value>
+  </data>
+  <data name="Restore_Reading" xml:space="preserve">
+    <value>Datoteka se učitava …</value>
+  </data>
+  <data name="Restore_Replacing" xml:space="preserve">
+    <value>Backup se vraća …</value>
+  </data>
+  <data name="Restore_ErrorWrongOrDamaged" xml:space="preserve">
+    <value>Pristupna fraza nije tačna ili je datoteka oštećena. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Restore_ErrorNotABackup" xml:space="preserve">
+    <value>Ova datoteka nije neapnote backup. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Restore_ErrorNewerVersion" xml:space="preserve">
+    <value>Ovaj backup potiče iz novije verzije aplikacije. Prvo ažuriraj aplikaciju. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Restore_ErrorTooLarge" xml:space="preserve">
+    <value>Ova datoteka je prevelika za backup. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Restore_ErrorInvalid" xml:space="preserve">
+    <value>Sadržaj ovog backupa nije ispravan. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Restore_ErrorNotEnoughSpace" xml:space="preserve">
+    <value>Na telefonu nema dovoljno slobodnog prostora. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Restore_ErrorSafetyCopy" xml:space="preserve">
+    <value>Sigurnosna kopija trenutnih podataka se nije mogla napraviti. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Restore_ErrorFailed" xml:space="preserve">
+    <value>Vraćanje nije uspjelo. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Restore_TryAgain" xml:space="preserve">
+    <value>Pokušaj ponovo</value>
+  </data>
+  <data name="Restore_PreviewTitle" xml:space="preserve">
+    <value>Ovaj backup sadrži</value>
+  </data>
+  <data name="Restore_PreviewCreated" xml:space="preserve">
+    <value>Napravljen: {0}</value>
+  </data>
+  <data name="Restore_PreviewRange" xml:space="preserve">
+    <value>Period: {0} – {1}</value>
+  </data>
+  <data name="Restore_PreviewNoEntries" xml:space="preserve">
+    <value>Nema unosa</value>
+  </data>
+  <data name="Restore_PreviewEntries" xml:space="preserve">
+    <value>Unosi: {0}</value>
+  </data>
+  <data name="Restore_PreviewCrashes" xml:space="preserve">
+    <value>Crash: {0}</value>
+  </data>
+  <data name="Restore_PreviewWallpaperYes" xml:space="preserve">
+    <value>Slika pozadine: uključena</value>
+  </data>
+  <data name="Restore_PreviewWallpaperNo" xml:space="preserve">
+    <value>Slika pozadine: nije uključena (slika na ovom uređaju ostaje)</value>
+  </data>
+  <data name="Restore_Replace" xml:space="preserve">
+    <value>Zamijeni podatke na ovom uređaju …</value>
+  </data>
+  <data name="Restore_ExplainTitle" xml:space="preserve">
+    <value>Zamijeniti sve podatke?</value>
+  </data>
+  <data name="Restore_ExplainText" xml:space="preserve">
+    <value>Backup zamjenjuje sve na ovom uređaju: unose i postavke, i unose koji se više ne mogu otvoriti. Prije toga aplikacija pravi šifrovanu kopiju trenutnih podataka i briše je nakon sedam dana. Tvoja saglasnost s napomenom ostaje.</value>
+  </data>
+  <data name="Restore_ExplainContinue" xml:space="preserve">
+    <value>Dalje</value>
+  </data>
+  <data name="Restore_ConfirmTitle" xml:space="preserve">
+    <value>Zaista zamijeniti?</value>
+  </data>
+  <data name="Restore_ConfirmText" xml:space="preserve">
+    <value>Trenutni podaci se poslije više neće vidjeti u aplikaciji. To se u aplikaciji ne može poništiti.</value>
+  </data>
+  <data name="Restore_ConfirmReplace" xml:space="preserve">
+    <value>Zamijeni</value>
+  </data>
+  <data name="Backup_Restore" xml:space="preserve">
+    <value>Vrati backup</value>
+  </data>
+  <data name="Onboarding_Restore" xml:space="preserve">
+    <value>Vraćanje iz backupa</value>
+  </data>
+  <data name="Restore_Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="Restore_Merge" xml:space="preserve">
+    <value>Spoji s podacima na ovom uređaju …</value>
+  </data>
+  <data name="Restore_MergeHint" xml:space="preserve">
+    <value>Spajanje zadržava sve na ovom uređaju i dodaje samo ono što ovdje nedostaje.</value>
+  </data>
+  <data name="Restore_MergeTitle" xml:space="preserve">
+    <value>Spojiti backup?</value>
+  </data>
+  <data name="Restore_MergeAdded" xml:space="preserve">
+    <value>Novi unosi: {0}</value>
+  </data>
+  <data name="Restore_MergeNothingToAdd" xml:space="preserve">
+    <value>Backup ne sadrži ništa što nedostaje na ovom uređaju.</value>
+  </data>
+  <data name="Restore_MergeTags" xml:space="preserve">
+    <value>Nove vlastite oznake: {0}</value>
+  </data>
+  <data name="Restore_MergeDisabledModules" xml:space="preserve">
+    <value>Od toga u modulima koji su ovdje isključeni: {0}. Pojavljuju se kad se modul uključi.</value>
+  </data>
+  <data name="Restore_MergeSkipped" xml:space="preserve">
+    <value>Preskočeno: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedAlreadyThere" xml:space="preserve">
+    <value>Već na ovom uređaju: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedDayTaken" xml:space="preserve">
+    <value>Dan je ovdje već unesen: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedCrashOverlap" xml:space="preserve">
+    <value>Preklapanje s crash unosom na ovom uređaju: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedUnreadable" xml:space="preserve">
+    <value>Mjesto zauzima nečitljiv zapis ovdje: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedOlderInFile" xml:space="preserve">
+    <value>Starija verzija unutar backupa: {0}</value>
+  </data>
+  <data name="Restore_MergeText" xml:space="preserve">
+    <value>Na ovom uređaju se ništa ne mijenja ni uklanja, a postavke ostaju kakve jesu. Prije toga aplikacija pravi šifrovanu sigurnosnu kopiju trenutnih podataka na ovom uređaju.</value>
+  </data>
+  <data name="Restore_ConfirmMerge" xml:space="preserve">
+    <value>Spoji</value>
+  </data>
+  <data name="Restore_Merging" xml:space="preserve">
+    <value>Backup se spaja …</value>
+  </data>
+  <data name="Today_Merged" xml:space="preserve">
+    <value>Backup je spojen. Novi unosi: {0}, preskočeno: {1}.</value>
+  </data>
+  <data name="Settings_Capture" xml:space="preserve">
+    <value>Bilježenje</value>
+  </data>
+  <data name="Settings_Help" xml:space="preserve">
+    <value>Pomoć</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="Health_Title" xml:space="preserve">
+    <value>Health Connect</value>
+  </data>
+  <data name="Health_Intro" xml:space="preserve">
+    <value>Preko Health Connecta neapnote čita vrijednosti koje bilježe tvoj sat ili druge aplikacije. Za to ništa ne unosiš.</value>
+  </data>
+  <data name="Health_ReadTitle" xml:space="preserve">
+    <value>Čita se prema tvojim modulima</value>
+  </data>
+  <data name="HealthGroup_Sleep" xml:space="preserve">
+    <value>San</value>
+  </data>
+  <data name="HealthGroup_Movement" xml:space="preserve">
+    <value>Kretanje</value>
+  </data>
+  <data name="HealthGroup_Nutrition" xml:space="preserve">
+    <value>Prehrana</value>
+  </data>
+  <data name="HealthGroup_Hydration" xml:space="preserve">
+    <value>Tekućina</value>
+  </data>
+  <data name="HealthGroupDesc_Sleep" xml:space="preserve">
+    <value>Trajanje i faze sna</value>
+  </data>
+  <data name="HealthGroupDesc_Movement" xml:space="preserve">
+    <value>Koraci ili potisci invalidskih kolica, treninzi, udaljenost, savladana visina, spratovi, aktivne kalorije</value>
+  </data>
+  <data name="HealthGroupDesc_Nutrition" xml:space="preserve">
+    <value>Unesene kalorije</value>
+  </data>
+  <data name="HealthGroupDesc_Hydration" xml:space="preserve">
+    <value>Popijeno</value>
+  </data>
+  <data name="Health_Heart" xml:space="preserve">
+    <value>Čitaj vrijednosti pulsa</value>
+  </data>
+  <data name="Health_HeartDesc" xml:space="preserve">
+    <value>Puls u mirovanju, HRV i najviši puls. Vide se u pregledu i kasnije pomažu analizi da pokaže moguće povezanosti s crash epizodama.</value>
+  </data>
+  <data name="Health_Promise" xml:space="preserve">
+    <value>Samo čitanje, ništa se ne upisuje nazad. Vrijednosti ostaju šifrovane na ovom uređaju. Prvi put posljednjih 30 dana, poslije samo dok je aplikacija otvorena.</value>
+  </data>
+  <data name="Health_Allow" xml:space="preserve">
+    <value>Dozvoli pristup</value>
+  </data>
+  <data name="Health_Privacy" xml:space="preserve">
+    <value>Kako neapnote koristi ove podatke</value>
+  </data>
+  <data name="Health_PrivacyDesc" xml:space="preserve">
+    <value>Šta se čita i da ostaje na uređaju</value>
+  </data>
+  <data name="Health_LearnMore" xml:space="preserve">
+    <value>Saznaj više</value>
+  </data>
+  <data name="Health_NothingToRead" xml:space="preserve">
+    <value>Uključi San, Kretanje, Prehranu ili Tekućinu, ili čitaj vrijednosti pulsa.</value>
+  </data>
+  <data name="Health_ToModules" xml:space="preserve">
+    <value>Otvori module</value>
+  </data>
+  <data name="Health_Denied" xml:space="preserve">
+    <value>Pristup nije dozvoljen. Možeš ga dozvoliti u Health Connectu.</value>
+  </data>
+  <data name="Health_OpenHealthConnect" xml:space="preserve">
+    <value>Otvori Health Connect</value>
+  </data>
+  <data name="Health_LastSync" xml:space="preserve">
+    <value>Posljednje usklađivanje: {0}</value>
+  </data>
+  <data name="Health_NotSyncedYet" xml:space="preserve">
+    <value>Još nije usklađeno</value>
+  </data>
+  <data name="Health_TodayAt" xml:space="preserve">
+    <value>danas, {0}</value>
+  </data>
+  <data name="Health_YesterdayAt" xml:space="preserve">
+    <value>jučer, {0}</value>
+  </data>
+  <data name="Health_DateAt" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Health_SyncNow" xml:space="preserve">
+    <value>Uskladi sada</value>
+  </data>
+  <data name="Health_Syncing" xml:space="preserve">
+    <value>Usklađuje se …</value>
+  </data>
+  <data name="Health_SyncFailed" xml:space="preserve">
+    <value>Usklađivanje trenutno nije moguće. Pokušaj kasnije.</value>
+  </data>
+  <data name="Health_AllowNew" xml:space="preserve">
+    <value>Dozvoli pristup za nove vrijednosti</value>
+  </data>
+  <data name="Health_Values" xml:space="preserve">
+    <value>Vrijednosti</value>
+  </data>
+  <data name="Health_Automatic" xml:space="preserve">
+    <value>Automatski</value>
+  </data>
+  <data name="Health_AutomaticFrom" xml:space="preserve">
+    <value>Automatski · {0}</value>
+  </data>
+  <data name="Health_ManageAccess" xml:space="preserve">
+    <value>Promijeni pristup u Health Connectu</value>
+  </data>
+  <data name="Health_Delete" xml:space="preserve">
+    <value>Obriši pročitane vrijednosti …</value>
+  </data>
+  <data name="Health_DeleteTitle" xml:space="preserve">
+    <value>Obrisati pročitane vrijednosti?</value>
+  </data>
+  <data name="Health_DeleteText" xml:space="preserve">
+    <value>Ovo uklanja vrijednosti koje je neapnote pročitao iz Health Connecta. Pristup ostaje, a sljedeće usklađivanje vraća posljednjih 30 dana. Starije vrijednosti vraćaju se samo iz backupa.</value>
+  </data>
+  <data name="Health_DeleteConfirm" xml:space="preserve">
+    <value>Obriši vrijednosti</value>
+  </data>
+  <data name="Health_Deleting" xml:space="preserve">
+    <value>Vrijednosti se brišu.</value>
+  </data>
+  <data name="Health_Deleted" xml:space="preserve">
+    <value>Pročitane vrijednosti su obrisane.</value>
+  </data>
+  <data name="Health_SourceTitle" xml:space="preserve">
+    <value>Izvor za: {0}</value>
+  </data>
+  <data name="Health_SourceAutomaticNote" xml:space="preserve">
+    <value>Aplikacija s najviše dana s podacima</value>
+  </data>
+  <data name="Health_SourceDays" xml:space="preserve">
+    <value>{0:plural:# dan|# dana|# dana} s podacima</value>
+  </data>
+  <data name="Health_SourceDaysOne" xml:space="preserve">
+    <value>1 dan s podacima</value>
+  </data>
+  <data name="Health_NotAvailable" xml:space="preserve">
+    <value>Health Connect nije dostupan na ovom uređaju.</value>
+  </data>
+  <data name="Health_Unreadable" xml:space="preserve">
+    <value>Postavke za Health Connect nisu se mogle pročitati. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Health_HubNotConnected" xml:space="preserve">
+    <value>Nije povezano</value>
+  </data>
+  <data name="HealthKind_SleepSession" xml:space="preserve">
+    <value>San</value>
+  </data>
+  <data name="HealthKind_Steps" xml:space="preserve">
+    <value>Koraci</value>
+  </data>
+  <data name="HealthKind_ExerciseSession" xml:space="preserve">
+    <value>Treninzi</value>
+  </data>
+  <data name="HealthKind_Distance" xml:space="preserve">
+    <value>Udaljenost</value>
+  </data>
+  <data name="HealthKind_ElevationGained" xml:space="preserve">
+    <value>Savladana visina</value>
+  </data>
+  <data name="HealthKind_FloorsClimbed" xml:space="preserve">
+    <value>Savladani spratovi</value>
+  </data>
+  <data name="HealthKind_ActiveCaloriesBurned" xml:space="preserve">
+    <value>Aktivne kalorije</value>
+  </data>
+  <data name="HealthKind_WheelchairPushes" xml:space="preserve">
+    <value>Potisci invalidskih kolica</value>
+  </data>
+  <data name="HealthKind_HeartRate" xml:space="preserve">
+    <value>Puls</value>
+  </data>
+  <data name="HealthKind_RestingHeartRate" xml:space="preserve">
+    <value>Puls u mirovanju</value>
+  </data>
+  <data name="HealthKind_HeartRateVariabilityRmssd" xml:space="preserve">
+    <value>Varijabilnost srčanog ritma (HRV)</value>
+  </data>
+  <data name="HealthKind_Nutrition" xml:space="preserve">
+    <value>Unesene kalorije</value>
+  </data>
+  <data name="HealthKind_Hydration" xml:space="preserve">
+    <value>Popijeno</value>
+  </data>
+  <data name="Onboarding_HealthHint" xml:space="preserve">
+    <value>Nosiš li sat? Vrijednosti iz Health Connecta možeš kasnije povezati u postavkama.</value>
+  </data>
+  <data name="Health_NoAccessList" xml:space="preserve">
+    <value>Bez pristupa: {0}.</value>
+  </data>
+  <data name="Health_UnknownApp" xml:space="preserve">
+    <value>Druga aplikacija</value>
+  </data>
+  <data name="Health_ReadoutSource" xml:space="preserve">
+    <value>Prema: {0}</value>
+  </data>
+  <data name="Health_Reading" xml:space="preserve">
+    <value>Čitaju se vrijednosti iz Health Connecta …</value>
+  </data>
+  <data name="Health_Preparing" xml:space="preserve">
+    <value>Vrijednosti iz Health Connecta se pripremaju …</value>
+  </data>
+  <data name="Health_TakesAWhile" xml:space="preserve">
+    <value>To može potrajati.</value>
+  </data>
+  <data name="Health_SourceChangeNote" xml:space="preserve">
+    <value>Nakon promjene svi dani se ponovo računaju s odabranim izvorom. To može trajati nekoliko sekundi.</value>
+  </data>
+  <data name="Health_StageDeep" xml:space="preserve">
+    <value>Duboki {0}</value>
+  </data>
+  <data name="Health_StageRem" xml:space="preserve">
+    <value>REM {0}</value>
+  </data>
+  <data name="Health_StageLight" xml:space="preserve">
+    <value>Lagani {0}</value>
+  </data>
+  <data name="Health_StageAwake" xml:space="preserve">
+    <value>Budno {0}</value>
+  </data>
+  <data name="Health_Steps" xml:space="preserve">
+    <value>{0:plural:# korak|# koraka|# koraka}</value>
+  </data>
+  <data name="Health_Pushes" xml:space="preserve">
+    <value>{0:plural:# potisak|# potiska|# potisaka}</value>
+  </data>
+  <data name="Health_ActiveMinutes" xml:space="preserve">
+    <value>{0} min aktivno</value>
+  </data>
+  <data name="Sleep_TakeOverDuration" xml:space="preserve">
+    <value>Preuzmi kao trajanje sna</value>
+  </data>
+  <data name="Hydration_TakeOverFluid" xml:space="preserve">
+    <value>Preuzmi kao popijeno</value>
+  </data>
+  <data name="Health_Use" xml:space="preserve">
+    <value>Koristi Health Connect</value>
+  </data>
+  <data name="Health_UseDesc" xml:space="preserve">
+    <value>Čita vrijednosti koje sat, fitnes narukvica, telefon ili druge aplikacije spremaju u Health Connect. Standardno isključeno.</value>
+  </data>
+  <data name="Health_AboutLink" xml:space="preserve">
+    <value>Kako radi Health Connect</value>
+  </data>
+  <data name="Health_AboutLinkDesc" xml:space="preserve">
+    <value>Šta je Health Connect i kako vrijednosti stižu u neapnote</value>
+  </data>
+  <data name="Health_EmptyMore" xml:space="preserve">
+    <value>Bez vrijednosti ({0})</value>
+  </data>
+  <data name="Health_EmptyLess" xml:space="preserve">
+    <value>Prikaži manje</value>
+  </data>
+  <data name="Health_EmptyNote" xml:space="preserve">
+    <value>Health Connect za ovo još nema vrijednosti. Pojavit će se ovdje čim ih neki uređaj ili aplikacija tamo spremi.</value>
+  </data>
+  <data name="Health_HubOff" xml:space="preserve">
+    <value>Isključeno</value>
+  </data>
+  <data name="Health_HubConnected" xml:space="preserve">
+    <value>Povezano</value>
+  </data>
+  <data name="Health_OffTitle" xml:space="preserve">
+    <value>Isključiti Health Connect?</value>
+  </data>
+  <data name="Health_OffText" xml:space="preserve">
+    <value>neapnote tada više ništa ne čita i ne prikazuje vrijednosti iz Health Connecta. Android povlači dozvolu čim zatvoriš aplikaciju.</value>
+  </data>
+  <data name="Health_OffKeptNote" xml:space="preserve">
+    <value>Zadržane vrijednosti ponovo vidiš kad uključiš Health Connect.</value>
+  </data>
+  <data name="Health_OffKeep" xml:space="preserve">
+    <value>Isključi, zadrži vrijednosti</value>
+  </data>
+  <data name="Health_OffDelete" xml:space="preserve">
+    <value>Isključi i obriši vrijednosti</value>
+  </data>
+  <data name="HealthAbout_Intro" xml:space="preserve">
+    <value>Health Connect je dio Androida. Čuva zdravstvene vrijednosti na tvom telefonu i određuje koja ih aplikacija smije čitati.</value>
+  </data>
+  <data name="HealthAbout_FlowLabel" xml:space="preserve">
+    <value>Put vrijednosti</value>
+  </data>
+  <data name="HealthAbout_Device" xml:space="preserve">
+    <value>Uređaj mjeri</value>
+  </data>
+  <data name="HealthAbout_DeviceDesc" xml:space="preserve">
+    <value>Sat, fitnes narukvica ili sam telefon, na primjer korake ili san.</value>
+  </data>
+  <data name="HealthAbout_Phone" xml:space="preserve">
+    <value>Na tvom telefonu</value>
+  </data>
+  <data name="HealthAbout_DeviceApp" xml:space="preserve">
+    <value>Aplikacija uređaja</value>
+  </data>
+  <data name="HealthAbout_DeviceAppDesc" xml:space="preserve">
+    <value>Na primjer Garmin Connect. Prosljeđuje vrijednosti u Health Connect ako je to u njoj uključeno. Neke aplikacije spremaju vrijednosti i bez uređaja.</value>
+  </data>
+  <data name="HealthAbout_PartOfAndroid" xml:space="preserve">
+    <value>Dio Androida</value>
+  </data>
+  <data name="HealthAbout_HcDesc" xml:space="preserve">
+    <value>Čuva vrijednosti i pita te koja aplikacija smije čitati koje vrijednosti.</value>
+  </data>
+  <data name="HealthAbout_AppDesc" xml:space="preserve">
+    <value>Čita samo ono što dozvoliš i ništa ne upisuje nazad.</value>
+  </data>
+  <data name="HealthAbout_NeedsTitle" xml:space="preserve">
+    <value>Šta je potrebno</value>
+  </data>
+  <data name="HealthAbout_Needs1" xml:space="preserve">
+    <value>Android 14 ili noviji. Tamo je Health Connect ugrađen.</value>
+  </data>
+  <data name="HealthAbout_Needs2" xml:space="preserve">
+    <value>U aplikaciji tvog uređaja uključeno je povezivanje s Health Connectom.</value>
+  </data>
+  <data name="HealthAbout_Needs3" xml:space="preserve">
+    <value>Uređaj mjeri tu vrijednost. Ne mjeri svaki uređaj sve.</value>
+  </data>
+  <data name="HealthAbout_Needs4" xml:space="preserve">
+    <value>Aplikacija tvog uređaja se sinhronizovala. Zato nove vrijednosti ponekad stižu nešto kasnije.</value>
+  </data>
+  <data name="HealthAbout_UseTitle" xml:space="preserve">
+    <value>Šta neapnote radi s tim</value>
+  </data>
+  <data name="HealthAbout_Use1" xml:space="preserve">
+    <value>Čita samo vrijednosti za tvoje aktivne module, vrijednosti pulsa samo s vlastitim prekidačem.</value>
+  </data>
+  <data name="HealthAbout_Use2" xml:space="preserve">
+    <value>Prvi put posljednjih 30 dana, poslije samo dok je aplikacija otvorena.</value>
+  </data>
+  <data name="HealthAbout_Use3" xml:space="preserve">
+    <value>Sve ostaje šifrovano na ovom telefonu. Ništa se ne upisuje nazad niti šalje.</value>
+  </data>
+  <data name="HealthAbout_MissingTitle" xml:space="preserve">
+    <value>Zašto vrijednosti mogu nedostajati</value>
+  </data>
+  <data name="HealthAbout_MissingText" xml:space="preserve">
+    <value>Koje vrijednosti postoje zavisi od toga šta tvoji uređaji mjere i koje ih aplikacije prosljeđuju u Health Connect. Ako vrijednost nedostaje, nijedan uređaj ni aplikacija je tamo još nije spremila.</value>
+  </data>
+  <data name="HealthAbout_OffTitle" xml:space="preserve">
+    <value>Isključivanje</value>
+  </data>
+  <data name="HealthAbout_OffText" xml:space="preserve">
+    <value>Health Connect u aplikaciji neapnote možeš isključiti bilo kada. neapnote tada više ništa ne čita, a Android povlači dozvolu čim zatvoriš aplikaciju.</value>
+  </data>
+  <data name="Health_LostAccessTitle" xml:space="preserve">
+    <value>Nema više pristupa</value>
+  </data>
+  <data name="Health_LostAccessText" xml:space="preserve">
+    <value>Health Connect je uključen, ali je Android povukao dozvolu, na primjer nakon isključivanja. Ponovo dozvoli pristup, pa će vrijednosti opet stizati.</value>
+  </data>
+  <data name="Health_RevokePending" xml:space="preserve">
+    <value>Upravo je isključen Health Connect. Android povlači dozvolu čim zatvoriš aplikaciju. Nakon toga ovdje još jednom dozvoli pristup.</value>
+  </data>
+  <data name="Health_HubNoAccess" xml:space="preserve">
+    <value>Nema pristupa</value>
+  </data>
+  <data name="Tour_HealthTitle" xml:space="preserve">
+    <value>Health Connect</value>
+  </data>
+  <data name="Tour_HealthText" xml:space="preserve">
+    <value>Preko Health Connecta neapnote može čitati vrijednosti tvog sata, fitnes narukvice ili drugih aplikacija, na primjer san i korake. Standardno je isključeno; ti odlučuješ.</value>
+  </data>
+  <data name="HealthPrompt_Title" xml:space="preserve">
+    <value>Health Connect bez pristupa</value>
+  </data>
+  <data name="HealthPrompt_Lost" xml:space="preserve">
+    <value>Health Connect je uključen, ali je Android povukao dozvolu. Dok je ponovo ne dozvoliš, neapnote ne čita vrijednosti.</value>
+  </data>
+  <data name="HealthPrompt_Never" xml:space="preserve">
+    <value>Health Connect je uključen, ali pristup još nije dozvoljen. Do tada neapnote ne čita vrijednosti.</value>
+  </data>
+  <data name="HealthPrompt_Last" xml:space="preserve">
+    <value>Ovo je posljednja napomena o tome. U Postavke › Health Connect možeš dozvoliti pristup bilo kada.</value>
+  </data>
+  <data name="HealthPrompt_SwitchOff" xml:space="preserve">
+    <value>Isključi Health Connect</value>
+  </data>
+  <data name="HealthPrompt_Later" xml:space="preserve">
+    <value>Kasnije</value>
+  </data>
+  <data name="Health_StepTitle" xml:space="preserve">
+    <value>Još jedan korak</value>
+  </data>
+  <data name="Health_StepText" xml:space="preserve">
+    <value>Dozvoli pristup aplikaciji neapnote, inače ne čita nikakve vrijednosti. Android te tada pita koje vrijednosti neapnote smije čitati.</value>
+  </data>
+  <data name="Health_DeleteCopyNote" xml:space="preserve">
+    <value>Briše se i sigurnosna kopija od posljednjeg vraćanja backupa.</value>
+  </data>
+  <data name="Health_OffCopyNote" xml:space="preserve">
+    <value>„Isključi i obriši vrijednosti“ uklanja i sigurnosnu kopiju od posljednjeg vraćanja backupa.</value>
+  </data>
+  <data name="Restore_PreviewHealthDays" xml:space="preserve">
+    <value>Vrijednosti iz Health Connecta: {0:plural:# dan|# dana|# dana}</value>
+  </data>
+  <data name="Restore_ExplainTextHealth" xml:space="preserve">
+    <value>Backup zamjenjuje sve na ovom uređaju: unose, postavke i vrijednosti iz Health Connecta, i unose koji se više ne mogu otvoriti. Prije toga aplikacija pravi šifrovanu kopiju trenutnih podataka i briše je nakon sedam dana. Tvoja saglasnost s napomenom ostaje.</value>
+  </data>
+  <data name="Restore_ConfirmHealthFromFile" xml:space="preserve">
+    <value>Postavke za Health Connect dolaze iz backupa. Sljedeće usklađivanje dopunjava vrijednosti iz Health Connecta.</value>
+  </data>
+  <data name="Restore_ConfirmHealthRemoved" xml:space="preserve">
+    <value>Backup ne sadrži vrijednosti iz Health Connecta. Sačuvane vrijednosti na ovom uređaju se uklanjaju. Ako je Health Connect poslije uključen, sljedeće usklađivanje ponovo čita posljednjih 30 dana.</value>
+  </data>
+  <data name="Restore_MergeHealthDays" xml:space="preserve">
+    <value>Vrijednosti iz Health Connecta: nove za {0:plural:# dan|# dana|# dana}</value>
+  </data>
+  <data name="Restore_TakesAWhile" xml:space="preserve">
+    <value>To može potrajati.</value>
+  </data>
+  <data name="Restore_ErrorNotEnoughSpaceAbout" xml:space="preserve">
+    <value>Na telefonu nema dovoljno slobodnog prostora. Ništa nije promijenjeno. Oslobodi oko {0} MB i pokušaj ponovo.</value>
+  </data>
+  <data name="Today_RestoredHealth" xml:space="preserve">
+    <value>Backup je vraćen. Unosi: {0}, vrijednosti iz Health Connecta: {1:plural:# dan|# dana|# dana}.</value>
+  </data>
+  <data name="Today_MergedHealth" xml:space="preserve">
+    <value>Backup je spojen. Novi unosi: {0}, preskočeno: {1}, vrijednosti iz Health Connecta: nove za {2:plural:# dan|# dana|# dana}.</value>
+  </data>
+  <data name="Backup_HealthNote" xml:space="preserve">
+    <value>Iz Health Connecta backup čuva dnevne vrijednosti svih dana i pojedinačna mjerenja posljednjih 12 mjeseci.</value>
+  </data>
+  <data name="Backup_RawFrom" xml:space="preserve">
+    <value>Pojedinačna mjerenja iz Health Connecta sadrži od {0}, za ranije dane samo dnevne vrijednosti.</value>
+  </data>
+  <data name="Backup_RawNone" xml:space="preserve">
+    <value>Iz Health Connecta sadrži samo dnevne vrijednosti.</value>
+  </data>
+  <data name="AnalysisName_EnergyOverallLow" xml:space="preserve">
+    <value>nisko ukupno stanje</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyOverallLow" xml:space="preserve">
+    <value>nisko ukupno stanje</value>
+  </data>
+  <data name="AnalysisName_EnergyOverallHigh" xml:space="preserve">
+    <value>visoko ukupno stanje</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyOverallHigh" xml:space="preserve">
+    <value>visoko ukupno stanje</value>
+  </data>
+  <data name="AnalysisName_EnergyEnergyLow" xml:space="preserve">
+    <value>malo energije</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyEnergyLow" xml:space="preserve">
+    <value>malo energije</value>
+  </data>
+  <data name="AnalysisName_EnergyEnergyHigh" xml:space="preserve">
+    <value>puno energije</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyEnergyHigh" xml:space="preserve">
+    <value>puno energije</value>
+  </data>
+  <data name="AnalysisName_EnergyMoodLow" xml:space="preserve">
+    <value>loše raspoloženje</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyMoodLow" xml:space="preserve">
+    <value>loše raspoloženje</value>
+  </data>
+  <data name="AnalysisName_EnergyMoodHigh" xml:space="preserve">
+    <value>dobro raspoloženje</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyMoodHigh" xml:space="preserve">
+    <value>dobro raspoloženje</value>
+  </data>
+  <data name="AnalysisName_SleepQualityLow" xml:space="preserve">
+    <value>nizak kvalitet sna</value>
+  </data>
+  <data name="AnalysisPhrase_SleepQualityLow" xml:space="preserve">
+    <value>nizak kvalitet sna</value>
+  </data>
+  <data name="AnalysisName_SleepQualityHigh" xml:space="preserve">
+    <value>visok kvalitet sna</value>
+  </data>
+  <data name="AnalysisPhrase_SleepQualityHigh" xml:space="preserve">
+    <value>visok kvalitet sna</value>
+  </data>
+  <data name="AnalysisName_SleepDurationMinutesLow" xml:space="preserve">
+    <value>malo sna</value>
+  </data>
+  <data name="AnalysisPhrase_SleepDurationMinutesLow" xml:space="preserve">
+    <value>malo sna</value>
+  </data>
+  <data name="AnalysisName_SleepDurationMinutesHigh" xml:space="preserve">
+    <value>puno sna</value>
+  </data>
+  <data name="AnalysisPhrase_SleepDurationMinutesHigh" xml:space="preserve">
+    <value>puno sna</value>
+  </data>
+  <data name="AnalysisName_SleepAwakeningsLow" xml:space="preserve">
+    <value>rijetko buđenje</value>
+  </data>
+  <data name="AnalysisPhrase_SleepAwakeningsLow" xml:space="preserve">
+    <value>rijetko buđenje</value>
+  </data>
+  <data name="AnalysisName_SleepAwakeningsHigh" xml:space="preserve">
+    <value>često buđenje</value>
+  </data>
+  <data name="AnalysisPhrase_SleepAwakeningsHigh" xml:space="preserve">
+    <value>često buđenje</value>
+  </data>
+  <data name="AnalysisName_StrainOverallLow" xml:space="preserve">
+    <value>nisko opterećenje</value>
+  </data>
+  <data name="AnalysisPhrase_StrainOverallLow" xml:space="preserve">
+    <value>nisko opterećenje</value>
+  </data>
+  <data name="AnalysisName_StrainOverallHigh" xml:space="preserve">
+    <value>visoko opterećenje</value>
+  </data>
+  <data name="AnalysisPhrase_StrainOverallHigh" xml:space="preserve">
+    <value>visoko opterećenje</value>
+  </data>
+  <data name="AnalysisName_StrainPhysicalLow" xml:space="preserve">
+    <value>nisko tjelesno opterećenje</value>
+  </data>
+  <data name="AnalysisPhrase_StrainPhysicalLow" xml:space="preserve">
+    <value>nisko tjelesno opterećenje</value>
+  </data>
+  <data name="AnalysisName_StrainPhysicalHigh" xml:space="preserve">
+    <value>visoko tjelesno opterećenje</value>
+  </data>
+  <data name="AnalysisPhrase_StrainPhysicalHigh" xml:space="preserve">
+    <value>visoko tjelesno opterećenje</value>
+  </data>
+  <data name="AnalysisName_StrainCognitiveLow" xml:space="preserve">
+    <value>nisko kognitivno opterećenje</value>
+  </data>
+  <data name="AnalysisPhrase_StrainCognitiveLow" xml:space="preserve">
+    <value>nisko kognitivno opterećenje</value>
+  </data>
+  <data name="AnalysisName_StrainCognitiveHigh" xml:space="preserve">
+    <value>visoko kognitivno opterećenje</value>
+  </data>
+  <data name="AnalysisPhrase_StrainCognitiveHigh" xml:space="preserve">
+    <value>visoko kognitivno opterećenje</value>
+  </data>
+  <data name="AnalysisName_StrainEmotionalLow" xml:space="preserve">
+    <value>nisko emocionalno opterećenje</value>
+  </data>
+  <data name="AnalysisPhrase_StrainEmotionalLow" xml:space="preserve">
+    <value>nisko emocionalno opterećenje</value>
+  </data>
+  <data name="AnalysisName_StrainEmotionalHigh" xml:space="preserve">
+    <value>visoko emocionalno opterećenje</value>
+  </data>
+  <data name="AnalysisPhrase_StrainEmotionalHigh" xml:space="preserve">
+    <value>visoko emocionalno opterećenje</value>
+  </data>
+  <data name="AnalysisName_MovementRatingLow" xml:space="preserve">
+    <value>loše stanje nakon kretanja</value>
+  </data>
+  <data name="AnalysisPhrase_MovementRatingLow" xml:space="preserve">
+    <value>loše stanje nakon kretanja</value>
+  </data>
+  <data name="AnalysisName_MovementRatingHigh" xml:space="preserve">
+    <value>dobro stanje nakon kretanja</value>
+  </data>
+  <data name="AnalysisPhrase_MovementRatingHigh" xml:space="preserve">
+    <value>dobro stanje nakon kretanja</value>
+  </data>
+  <data name="AnalysisName_MovementDurationMinutesLow" xml:space="preserve">
+    <value>malo kretanja</value>
+  </data>
+  <data name="AnalysisPhrase_MovementDurationMinutesLow" xml:space="preserve">
+    <value>malo kretanja</value>
+  </data>
+  <data name="AnalysisName_MovementDurationMinutesHigh" xml:space="preserve">
+    <value>puno kretanja</value>
+  </data>
+  <data name="AnalysisPhrase_MovementDurationMinutesHigh" xml:space="preserve">
+    <value>puno kretanja</value>
+  </data>
+  <data name="AnalysisName_NutritionMealCountLow" xml:space="preserve">
+    <value>malo obroka</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionMealCountLow" xml:space="preserve">
+    <value>malo obroka</value>
+  </data>
+  <data name="AnalysisName_NutritionMealCountHigh" xml:space="preserve">
+    <value>puno obroka</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionMealCountHigh" xml:space="preserve">
+    <value>puno obroka</value>
+  </data>
+  <data name="AnalysisName_HydrationFluidMillilitersLow" xml:space="preserve">
+    <value>malo popijene tekućine</value>
+  </data>
+  <data name="AnalysisPhrase_HydrationFluidMillilitersLow" xml:space="preserve">
+    <value>malo popijene tekućine</value>
+  </data>
+  <data name="AnalysisName_HydrationFluidMillilitersHigh" xml:space="preserve">
+    <value>puno popijene tekućine</value>
+  </data>
+  <data name="AnalysisPhrase_HydrationFluidMillilitersHigh" xml:space="preserve">
+    <value>puno popijene tekućine</value>
+  </data>
+  <data name="AnalysisName_HcSleepLow" xml:space="preserve">
+    <value>malo sna prema Health Connectu</value>
+  </data>
+  <data name="AnalysisPhrase_HcSleepLow" xml:space="preserve">
+    <value>malo sna prema Health Connectu</value>
+  </data>
+  <data name="AnalysisName_HcSleepHigh" xml:space="preserve">
+    <value>puno sna prema Health Connectu</value>
+  </data>
+  <data name="AnalysisPhrase_HcSleepHigh" xml:space="preserve">
+    <value>puno sna prema Health Connectu</value>
+  </data>
+  <data name="AnalysisName_HcStepsLow" xml:space="preserve">
+    <value>malo koraka</value>
+  </data>
+  <data name="AnalysisPhrase_HcStepsLow" xml:space="preserve">
+    <value>malo koraka</value>
+  </data>
+  <data name="AnalysisName_HcStepsHigh" xml:space="preserve">
+    <value>puno koraka</value>
+  </data>
+  <data name="AnalysisPhrase_HcStepsHigh" xml:space="preserve">
+    <value>puno koraka</value>
+  </data>
+  <data name="AnalysisName_HcRestingHeartRateLow" xml:space="preserve">
+    <value>nizak puls u mirovanju</value>
+  </data>
+  <data name="AnalysisPhrase_HcRestingHeartRateLow" xml:space="preserve">
+    <value>nizak puls u mirovanju</value>
+  </data>
+  <data name="AnalysisName_HcRestingHeartRateHigh" xml:space="preserve">
+    <value>visok puls u mirovanju</value>
+  </data>
+  <data name="AnalysisPhrase_HcRestingHeartRateHigh" xml:space="preserve">
+    <value>visok puls u mirovanju</value>
+  </data>
+  <data name="AnalysisName_HcHrvLow" xml:space="preserve">
+    <value>nizak HRV</value>
+  </data>
+  <data name="AnalysisPhrase_HcHrvLow" xml:space="preserve">
+    <value>nizak HRV</value>
+  </data>
+  <data name="AnalysisName_HcHrvHigh" xml:space="preserve">
+    <value>visok HRV</value>
+  </data>
+  <data name="AnalysisPhrase_HcHrvHigh" xml:space="preserve">
+    <value>visok HRV</value>
+  </data>
+  <data name="AnalysisName_HcMaxHeartRateLow" xml:space="preserve">
+    <value>nizak maksimalni puls</value>
+  </data>
+  <data name="AnalysisPhrase_HcMaxHeartRateLow" xml:space="preserve">
+    <value>nizak maksimalni puls</value>
+  </data>
+  <data name="AnalysisName_HcMaxHeartRateHigh" xml:space="preserve">
+    <value>visok maksimalni puls</value>
+  </data>
+  <data name="AnalysisPhrase_HcMaxHeartRateHigh" xml:space="preserve">
+    <value>visok maksimalni puls</value>
+  </data>
+  <data name="AnalysisName_HcWheelchairPushesLow" xml:space="preserve">
+    <value>malo potisaka invalidskih kolica</value>
+  </data>
+  <data name="AnalysisPhrase_HcWheelchairPushesLow" xml:space="preserve">
+    <value>malo potisaka invalidskih kolica</value>
+  </data>
+  <data name="AnalysisName_HcWheelchairPushesHigh" xml:space="preserve">
+    <value>puno potisaka invalidskih kolica</value>
+  </data>
+  <data name="AnalysisPhrase_HcWheelchairPushesHigh" xml:space="preserve">
+    <value>puno potisaka invalidskih kolica</value>
+  </data>
+  <data name="AnalysisName_HcActiveMinutesLow" xml:space="preserve">
+    <value>malo aktivnih minuta</value>
+  </data>
+  <data name="AnalysisPhrase_HcActiveMinutesLow" xml:space="preserve">
+    <value>malo aktivnih minuta</value>
+  </data>
+  <data name="AnalysisName_HcActiveMinutesHigh" xml:space="preserve">
+    <value>puno aktivnih minuta</value>
+  </data>
+  <data name="AnalysisPhrase_HcActiveMinutesHigh" xml:space="preserve">
+    <value>puno aktivnih minuta</value>
+  </data>
+  <data name="AnalysisName_HcActiveCaloriesLow" xml:space="preserve">
+    <value>malo aktivne energije</value>
+  </data>
+  <data name="AnalysisPhrase_HcActiveCaloriesLow" xml:space="preserve">
+    <value>malo aktivne energije</value>
+  </data>
+  <data name="AnalysisName_HcActiveCaloriesHigh" xml:space="preserve">
+    <value>puno aktivne energije</value>
+  </data>
+  <data name="AnalysisPhrase_HcActiveCaloriesHigh" xml:space="preserve">
+    <value>puno aktivne energije</value>
+  </data>
+  <data name="AnalysisName_HcNutritionCaloriesLow" xml:space="preserve">
+    <value>malo unesene energije</value>
+  </data>
+  <data name="AnalysisPhrase_HcNutritionCaloriesLow" xml:space="preserve">
+    <value>malo unesene energije</value>
+  </data>
+  <data name="AnalysisName_HcNutritionCaloriesHigh" xml:space="preserve">
+    <value>puno unesene energije</value>
+  </data>
+  <data name="AnalysisPhrase_HcNutritionCaloriesHigh" xml:space="preserve">
+    <value>puno unesene energije</value>
+  </data>
+  <data name="AnalysisName_HcHydrationLow" xml:space="preserve">
+    <value>malo popijene tekućine prema Health Connectu</value>
+  </data>
+  <data name="AnalysisPhrase_HcHydrationLow" xml:space="preserve">
+    <value>malo popijene tekućine prema Health Connectu</value>
+  </data>
+  <data name="AnalysisName_HcHydrationHigh" xml:space="preserve">
+    <value>puno popijene tekućine prema Health Connectu</value>
+  </data>
+  <data name="AnalysisPhrase_HcHydrationHigh" xml:space="preserve">
+    <value>puno popijene tekućine prema Health Connectu</value>
+  </data>
+  <data name="AnalysisName_HydrationFluidSufficientNo" xml:space="preserve">
+    <value>nedovoljno tekućine</value>
+  </data>
+  <data name="AnalysisPhrase_HydrationFluidSufficientNo" xml:space="preserve">
+    <value>nedovoljno tekućine</value>
+  </data>
+  <data name="AnalysisName_HydrationSaltSufficientNo" xml:space="preserve">
+    <value>nedovoljno soli</value>
+  </data>
+  <data name="AnalysisPhrase_HydrationSaltSufficientNo" xml:space="preserve">
+    <value>nedovoljno soli</value>
+  </data>
+  <data name="AnalysisName_CycleMenstruatingYes" xml:space="preserve">
+    <value>menstruacija</value>
+  </data>
+  <data name="AnalysisPhrase_CycleMenstruatingYes" xml:space="preserve">
+    <value>menstruacija</value>
+  </data>
+  <data name="AnalysisName_CyclePhaseMenstrual" xml:space="preserve">
+    <value>menstrualna faza</value>
+  </data>
+  <data name="AnalysisPhrase_CyclePhaseMenstrual" xml:space="preserve">
+    <value>menstrualna faza</value>
+  </data>
+  <data name="AnalysisName_CyclePhaseFollicular" xml:space="preserve">
+    <value>folikularna faza</value>
+  </data>
+  <data name="AnalysisPhrase_CyclePhaseFollicular" xml:space="preserve">
+    <value>folikularna faza</value>
+  </data>
+  <data name="AnalysisName_CyclePhaseOvulation" xml:space="preserve">
+    <value>ovulacija</value>
+  </data>
+  <data name="AnalysisPhrase_CyclePhaseOvulation" xml:space="preserve">
+    <value>ovulacija</value>
+  </data>
+  <data name="AnalysisName_CyclePhaseLuteal" xml:space="preserve">
+    <value>lutealna faza</value>
+  </data>
+  <data name="AnalysisPhrase_CyclePhaseLuteal" xml:space="preserve">
+    <value>lutealna faza</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesWalking" xml:space="preserve">
+    <value>šetnje</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesWalking" xml:space="preserve">
+    <value>šetnje</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesCycling" xml:space="preserve">
+    <value>vožnja bicikla</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesCycling" xml:space="preserve">
+    <value>vožnja bicikla</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesStretching" xml:space="preserve">
+    <value>istezanje</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesStretching" xml:space="preserve">
+    <value>istezanje</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesPhysiotherapy" xml:space="preserve">
+    <value>fizioterapija</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesPhysiotherapy" xml:space="preserve">
+    <value>fizioterapija</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesHousehold" xml:space="preserve">
+    <value>kućni poslovi</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesHousehold" xml:space="preserve">
+    <value>kućni poslovi</value>
+  </data>
+  <data name="AnalysisName_NutritionTagsCoffee" xml:space="preserve">
+    <value>kafa</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionTagsCoffee" xml:space="preserve">
+    <value>kafa</value>
+  </data>
+  <data name="AnalysisName_NutritionTagsAlcohol" xml:space="preserve">
+    <value>alkohol</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionTagsAlcohol" xml:space="preserve">
+    <value>alkohol</value>
+  </data>
+  <data name="AnalysisName_NutritionTagsHistamineRich" xml:space="preserve">
+    <value>hrana bogata histaminom</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionTagsHistamineRich" xml:space="preserve">
+    <value>hrana bogata histaminom</value>
+  </data>
+  <data name="AnalysisName_NutritionTagsSugar" xml:space="preserve">
+    <value>šećer</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionTagsSugar" xml:space="preserve">
+    <value>šećer</value>
+  </data>
+  <data name="AnalysisName_Entry" xml:space="preserve">
+    <value>unos „{0}“</value>
+  </data>
+  <data name="AnalysisPhrase_Entry" xml:space="preserve">
+    <value>unos „{0}“</value>
+  </data>
+  <data name="AnalysisName_UnnamedEntry" xml:space="preserve">
+    <value>unos bez naziva</value>
+  </data>
+  <data name="AnalysisPhrase_UnnamedEntry" xml:space="preserve">
+    <value>unos bez naziva</value>
+  </data>
+  <data name="Analysis_Disclaimer" xml:space="preserve">
+    <value>Ovo su statistička zapažanja iz tvojih vlastitih unosa, ne medicinska procjena. O mogućim povezanostima razgovaraj s doktorom.</value>
+  </data>
+  <data name="Analysis_LockedIntro" xml:space="preserve">
+    <value>Napomene se pojavljuju čim bude dovoljno unosa.</value>
+  </data>
+  <data name="Analysis_DaysLabel" xml:space="preserve">
+    <value>Uneseni dani</value>
+  </data>
+  <data name="Analysis_DaysProgress" xml:space="preserve">
+    <value>Uneseni dani: {0} od {1}</value>
+  </data>
+  <data name="Analysis_DaysExplained" xml:space="preserve">
+    <value>Dan se računa ako je za njega uneseno nešto osim crash unosa i bilješke.</value>
+  </data>
+  <data name="Analysis_DaysReached" xml:space="preserve">
+    <value>Unesenih dana: {0}, dovoljno za napomene.</value>
+  </data>
+  <data name="Analysis_CrashesNone" xml:space="preserve">
+    <value>Dosad nije unesen nijedan crash. Za napomene je potrebno najmanje {0}.</value>
+  </data>
+  <data name="Analysis_CrashesOne" xml:space="preserve">
+    <value>Dosad je unesen 1 crash. Za napomene je potrebno najmanje {0}.</value>
+  </data>
+  <data name="Analysis_CrashesOther" xml:space="preserve">
+    <value>Dosad unesenih crash epizoda: {0}. Za napomene je potrebno najmanje {1}.</value>
+  </data>
+  <data name="Analysis_CrashModuleOff" xml:space="preserve">
+    <value>Crash epizode se unose modulom „Crash“. On je isključen. Već unesene crash epizode i dalje se računaju.</value>
+  </data>
+  <data name="Analysis_EmptyTitle" xml:space="preserve">
+    <value>Zasad ništa ne upada u oči.</value>
+  </data>
+  <data name="Analysis_EmptyText" xml:space="preserve">
+    <value>Napomene se često pojavljuju tek nakon mnogo mjeseci.</value>
+  </data>
+  <data name="Analysis_FrequentFeatures" xml:space="preserve">
+    <value>Ono što unosiš vrlo često, na primjer kafa, ovdje teško može upasti u oči: i bez crash epizode skoro uvijek se javlja u 3 uzastopna dana. Ako o tome nema napomene, to dakle ništa ne govori.</value>
+  </data>
+  <data name="Analysis_HintTitle" xml:space="preserve">
+    <value>Moguća povezanost: {0}</value>
+  </data>
+  <data name="Analysis_Pair" xml:space="preserve">
+    <value>{0} i {1} istog dana</value>
+  </data>
+  <data name="Analysis_WithThreshold" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Analysis_Observation" xml:space="preserve">
+    <value>U 3 dana prije {0} od {1:plural:# crash epizode|# crash epizode|# crash epizoda}: {2} (inače prije {3} % dana).</value>
+  </data>
+  <data name="Analysis_Basis" xml:space="preserve">
+    <value>Analizirani dani: {0}, crash epizode: {1} · Jačina: {2}</value>
+  </data>
+  <data name="Analysis_StrengthWeak" xml:space="preserve">
+    <value>slaba</value>
+  </data>
+  <data name="Analysis_StrengthMedium" xml:space="preserve">
+    <value>srednja</value>
+  </data>
+  <data name="Analysis_StrengthClear" xml:space="preserve">
+    <value>jasna</value>
+  </data>
+  <data name="Analysis_SelfCheck" xml:space="preserve">
+    <value>Provjeri da li ti to odgovara i, ako želiš, razgovaraj o tome s doktorom.</value>
+  </data>
+  <data name="Analysis_Details" xml:space="preserve">
+    <value>Detalji</value>
+  </data>
+  <data name="Analysis_DayViewDays" xml:space="preserve">
+    <value>{0:plural:# dan|# dana|# dana} s ovim: {1}.</value>
+  </data>
+  <data name="Analysis_DayViewCasesOne" xml:space="preserve">
+    <value>U 1 slučaju crash je počeo u roku od 3 dana nakon toga ({0} %, inače {1} %).</value>
+  </data>
+  <data name="Analysis_DayViewCasesOther" xml:space="preserve">
+    <value>{0:plural:U # slučaju|U # slučaja|U # slučajeva} crash je počeo u roku od 3 dana nakon toga ({1} %, inače {2} %).</value>
+  </data>
+  <data name="Analysis_TypicalLagOne" xml:space="preserve">
+    <value>Crash je najčešće počeo 1 dan nakon toga.</value>
+  </data>
+  <data name="Analysis_TypicalLagOther" xml:space="preserve">
+    <value>Crash je najčešće počeo {0:plural:# dan|# dana|# dana} nakon toga.</value>
+  </data>
+  <data name="Analysis_DescriptiveOnly" xml:space="preserve">
+    <value>Samo opisno, nije osnova napomene</value>
+  </data>
+  <data name="Analysis_LagHeadBefore" xml:space="preserve">
+    <value>Prije crash epizode</value>
+  </data>
+  <data name="Analysis_LagHeadMean" xml:space="preserve">
+    <value>Prosjek</value>
+  </data>
+  <data name="Analysis_LagHeadOther" xml:space="preserve">
+    <value>inače</value>
+  </data>
+  <data name="Analysis_LagHeadD" xml:space="preserve">
+    <value>d</value>
+  </data>
+  <data name="Analysis_LagDayOne" xml:space="preserve">
+    <value>1 dan prije</value>
+  </data>
+  <data name="Analysis_LagDayOther" xml:space="preserve">
+    <value>{0:plural:# dan|# dana|# dana} prije</value>
+  </data>
+  <data name="Analysis_MoreHints" xml:space="preserve">
+    <value>Još napomena ({0})</value>
+  </data>
+  <data name="Analysis_Loading" xml:space="preserve">
+    <value>Tvoji unosi se analiziraju …</value>
+  </data>
+  <data name="Analysis_LoadFailed" xml:space="preserve">
+    <value>Analiza se nije mogla učitati.</value>
+  </data>
+  <data name="Analysis_Retry" xml:space="preserve">
+    <value>Pokušaj ponovo</value>
+  </data>
+  <data name="Analysis_UnreadableOne" xml:space="preserve">
+    <value>1 unos se nije mogao pročitati.</value>
+  </data>
+  <data name="Analysis_UnreadableOther" xml:space="preserve">
+    <value>Nije moguće pročitati unose: {0}.</value>
+  </data>
+  <data name="Analysis_AtMost" xml:space="preserve">
+    <value>najviše {0}</value>
+  </data>
+  <data name="Analysis_AtLeast" xml:space="preserve">
+    <value>najmanje {0}</value>
+  </data>
+  <data name="Analysis_Level" xml:space="preserve">
+    <value>nivo {0} od {1}</value>
+  </data>
+  <data name="Analysis_LevelRange" xml:space="preserve">
+    <value>nivo {0}–{1} od {2}</value>
+  </data>
+  <data name="Analysis_OfScale" xml:space="preserve">
+    <value>{0} od {1}</value>
+  </data>
+  <data name="Analysis_TimesOne" xml:space="preserve">
+    <value>{0} put</value>
+  </data>
+  <data name="Analysis_TimesOther" xml:space="preserve">
+    <value>{0:plural:# put|# puta|# puta}</value>
+  </data>
+  <data name="Analysis_PercentBelowOne" xml:space="preserve">
+    <value>&lt; 1</value>
+  </data>
+  <data name="AnalysisFeature_EnergyOverall" xml:space="preserve">
+    <value>Ukupno stanje</value>
+  </data>
+  <data name="AnalysisFeature_EnergyEnergy" xml:space="preserve">
+    <value>Energija</value>
+  </data>
+  <data name="AnalysisFeature_EnergyMood" xml:space="preserve">
+    <value>Raspoloženje</value>
+  </data>
+  <data name="AnalysisFeature_SleepQuality" xml:space="preserve">
+    <value>Kvalitet sna</value>
+  </data>
+  <data name="AnalysisFeature_SleepDurationMinutes" xml:space="preserve">
+    <value>Trajanje sna</value>
+  </data>
+  <data name="AnalysisFeature_SleepAwakenings" xml:space="preserve">
+    <value>Broj buđenja</value>
+  </data>
+  <data name="AnalysisFeature_StrainOverall" xml:space="preserve">
+    <value>Opterećenje</value>
+  </data>
+  <data name="AnalysisFeature_StrainPhysical" xml:space="preserve">
+    <value>Tjelesno opterećenje</value>
+  </data>
+  <data name="AnalysisFeature_StrainCognitive" xml:space="preserve">
+    <value>Kognitivno opterećenje</value>
+  </data>
+  <data name="AnalysisFeature_StrainEmotional" xml:space="preserve">
+    <value>Emocionalno opterećenje</value>
+  </data>
+  <data name="AnalysisFeature_MovementRating" xml:space="preserve">
+    <value>Stanje nakon kretanja</value>
+  </data>
+  <data name="AnalysisFeature_MovementDurationMinutes" xml:space="preserve">
+    <value>Trajanje kretanja</value>
+  </data>
+  <data name="AnalysisFeature_NutritionMealCount" xml:space="preserve">
+    <value>Obroci</value>
+  </data>
+  <data name="AnalysisFeature_HydrationFluidMilliliters" xml:space="preserve">
+    <value>Popijeno</value>
+  </data>
+  <data name="AnalysisFeature_HcSleep" xml:space="preserve">
+    <value>San prema Health Connectu</value>
+  </data>
+  <data name="AnalysisFeature_HcSteps" xml:space="preserve">
+    <value>Koraci</value>
+  </data>
+  <data name="AnalysisFeature_HcRestingHeartRate" xml:space="preserve">
+    <value>Puls u mirovanju</value>
+  </data>
+  <data name="AnalysisFeature_HcHrv" xml:space="preserve">
+    <value>HRV</value>
+  </data>
+  <data name="AnalysisFeature_HcWheelchairPushes" xml:space="preserve">
+    <value>Potisci invalidskih kolica</value>
+  </data>
+  <data name="AnalysisFeature_HcActiveMinutes" xml:space="preserve">
+    <value>Aktivne minute</value>
+  </data>
+  <data name="AnalysisFeature_HcActiveCalories" xml:space="preserve">
+    <value>Aktivna energija</value>
+  </data>
+  <data name="AnalysisFeature_HcNutritionCalories" xml:space="preserve">
+    <value>Unesena energija</value>
+  </data>
+  <data name="AnalysisFeature_HcHydration" xml:space="preserve">
+    <value>Popijeno prema Health Connectu</value>
+  </data>
+  <data name="AnalysisFeature_HcMaxHeartRate" xml:space="preserve">
+    <value>Maksimalni puls</value>
+  </data>
+  <data name="AnalysisFeature_SymptomsMax" xml:space="preserve">
+    <value>Najjači simptom</value>
+  </data>
+  <data name="AnalysisFeature_PainMax" xml:space="preserve">
+    <value>Najjača bol</value>
+  </data>
+  <data name="AnalysisFeature_PainCount" xml:space="preserve">
+    <value>Mjesta s bolom</value>
+  </data>
+  <data name="CrashReview_Title" xml:space="preserve">
+    <value>Osvrt na crash</value>
+  </data>
+  <data name="CrashReview_Intro" xml:space="preserve">
+    <value>Šta je prije crash epizode bilo drugačije nego inače? {0} dana prije crash epizode porede se s {1} dana prije toga (bez crash dana i dana oporavka).</value>
+  </data>
+  <data name="CrashReview_MoreCrashes" xml:space="preserve">
+    <value>Još crash epizoda ({0})</value>
+  </data>
+  <data name="CrashReview_MoreRows" xml:space="preserve">
+    <value>Još ({0})</value>
+  </data>
+  <data name="CrashReview_Head" xml:space="preserve">
+    <value>{1} dana prije ({0}), u poređenju s uobičajenim:</value>
+  </data>
+  <data name="CrashReview_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="CrashReview_NumberValue" xml:space="preserve">
+    <value>u prosjeku {0} · inače {1}</value>
+  </data>
+  <data name="CrashReview_Above" xml:space="preserve">
+    <value>iznad tvog prosjeka</value>
+  </data>
+  <data name="CrashReview_Below" xml:space="preserve">
+    <value>ispod tvog prosjeka</value>
+  </data>
+  <data name="CrashReview_YesNoValue" xml:space="preserve">
+    <value>na {0} od {1} dana · inače na {2} % dana</value>
+  </data>
+  <data name="CrashReview_New" xml:space="preserve">
+    <value>Novo u ovim danima (nije uneseno u {1} dana prije toga): {0}</value>
+  </data>
+  <data name="CrashReview_OnlyCrashDays" xml:space="preserve">
+    <value>Inače uneseno samo na crash dane ili dane oporavka: {0}</value>
+  </data>
+  <data name="CrashReview_Basis" xml:space="preserve">
+    <value>Osnova – analizirani dani: {0}</value>
+  </data>
+  <data name="CrashReview_SelfCheck" xml:space="preserve">
+    <value>Ovo je poređenje, ne napomena o povezanosti. Provjeri da li ti to odgovara.</value>
+  </data>
+  <data name="CrashReview_Empty" xml:space="preserve">
+    <value>U 3 dana prije ({0}) ništa nije bilo izvan tvog uobičajenog raspona.</value>
+  </data>
+  <data name="CrashReview_TooFewDays" xml:space="preserve">
+    <value>Za ovu crash epizodu nema poređenja: od {2} dana za poređenje prije nje premalo ih se može analizirati ({1}, potrebno: {0}). Crash dani i dani oporavka se ne računaju.</value>
+  </data>
+  <data name="CrashReview_Ordinary" xml:space="preserve">
+    <value>I u sasvim običnim periodima od 3 dana obično je nekoliko vrijednosti izvan uobičajenog raspona. Jedan red zato malo govori.</value>
+  </data>
+  <data name="CrashReview_YesNoValueActivity" xml:space="preserve">
+    <value>na {0} od {1} dana s aktivnošću · inače na {2} % tih dana</value>
+  </data>
+  <data name="CrashReview_YesNoValueNutrition" xml:space="preserve">
+    <value>na {0} od {1} dana s unosom prehrane · inače na {2} % tih dana</value>
+  </data>
+  <data name="CrashReview_YesNoValueMedication" xml:space="preserve">
+    <value>na {0} od {1} dana s unosom lijekova · inače na {2} % tih dana</value>
+  </data>
+  <data name="AnalysisInline_EnergyOverall" xml:space="preserve">
+    <value>ukupno stanje</value>
+  </data>
+  <data name="AnalysisInline_EnergyEnergy" xml:space="preserve">
+    <value>energija</value>
+  </data>
+  <data name="AnalysisInline_EnergyMood" xml:space="preserve">
+    <value>raspoloženje</value>
+  </data>
+  <data name="AnalysisInline_SleepQuality" xml:space="preserve">
+    <value>kvalitet sna</value>
+  </data>
+  <data name="AnalysisInline_SleepDurationMinutes" xml:space="preserve">
+    <value>trajanje sna</value>
+  </data>
+  <data name="AnalysisInline_SleepAwakenings" xml:space="preserve">
+    <value>broj buđenja</value>
+  </data>
+  <data name="AnalysisInline_StrainOverall" xml:space="preserve">
+    <value>opterećenje</value>
+  </data>
+  <data name="AnalysisInline_StrainPhysical" xml:space="preserve">
+    <value>tjelesno opterećenje</value>
+  </data>
+  <data name="AnalysisInline_StrainCognitive" xml:space="preserve">
+    <value>kognitivno opterećenje</value>
+  </data>
+  <data name="AnalysisInline_StrainEmotional" xml:space="preserve">
+    <value>emocionalno opterećenje</value>
+  </data>
+  <data name="AnalysisInline_MovementRating" xml:space="preserve">
+    <value>stanje nakon kretanja</value>
+  </data>
+  <data name="AnalysisInline_MovementDurationMinutes" xml:space="preserve">
+    <value>trajanje kretanja</value>
+  </data>
+  <data name="AnalysisInline_NutritionMealCount" xml:space="preserve">
+    <value>obroci</value>
+  </data>
+  <data name="AnalysisInline_HydrationFluidMilliliters" xml:space="preserve">
+    <value>popijeno</value>
+  </data>
+  <data name="AnalysisInline_HcSleep" xml:space="preserve">
+    <value>san prema Health Connectu</value>
+  </data>
+  <data name="AnalysisInline_HcSteps" xml:space="preserve">
+    <value>koraci</value>
+  </data>
+  <data name="AnalysisInline_HcRestingHeartRate" xml:space="preserve">
+    <value>puls u mirovanju</value>
+  </data>
+  <data name="AnalysisInline_HcHrv" xml:space="preserve">
+    <value>HRV</value>
+  </data>
+  <data name="AnalysisInline_HcWheelchairPushes" xml:space="preserve">
+    <value>potisci invalidskih kolica</value>
+  </data>
+  <data name="AnalysisInline_HcActiveMinutes" xml:space="preserve">
+    <value>aktivne minute</value>
+  </data>
+  <data name="AnalysisInline_HcActiveCalories" xml:space="preserve">
+    <value>aktivna energija</value>
+  </data>
+  <data name="AnalysisInline_HcNutritionCalories" xml:space="preserve">
+    <value>unesena energija</value>
+  </data>
+  <data name="AnalysisInline_HcHydration" xml:space="preserve">
+    <value>popijeno prema Health Connectu</value>
+  </data>
+  <data name="AnalysisInline_HcMaxHeartRate" xml:space="preserve">
+    <value>maksimalni puls</value>
+  </data>
+  <data name="AnalysisInline_SymptomsMax" xml:space="preserve">
+    <value>najjači simptom</value>
+  </data>
+  <data name="AnalysisInline_PainMax" xml:space="preserve">
+    <value>najjača bol</value>
+  </data>
+  <data name="AnalysisInline_PainCount" xml:space="preserve">
+    <value>mjesta s bolom</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsFatigue" xml:space="preserve">
+    <value>iscrpljenost</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsBrainFog" xml:space="preserve">
+    <value>moždana magla</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsPalpitations" xml:space="preserve">
+    <value>lupanje srca</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsBreathlessness" xml:space="preserve">
+    <value>nedostatak zraka</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsDizziness" xml:space="preserve">
+    <value>vrtoglavica</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsSensorySensitivity" xml:space="preserve">
+    <value>osjetljivost na podražaje</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsFluLike" xml:space="preserve">
+    <value>osjećaj kao kod gripe</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsSoreThroat" xml:space="preserve">
+    <value>grlobolja</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsNausea" xml:space="preserve">
+    <value>mučnina</value>
+  </data>
+  <data name="AnalysisInline_HydrationFluidSufficientNo" xml:space="preserve">
+    <value>tekućina (procjena)</value>
+  </data>
+  <data name="AnalysisInline_HydrationSaltSufficientNo" xml:space="preserve">
+    <value>so (procjena)</value>
+  </data>
+  <data name="AnalysisInline_UnnamedNumbered" xml:space="preserve">
+    <value>unos bez naziva {0}</value>
+  </data>
+  <data name="Analysis_NotRelevant" xml:space="preserve">
+    <value>Nije relevantno za tebe?</value>
+  </data>
+  <data name="Analysis_HideFeature" xml:space="preserve">
+    <value>Sakrij: {0}</value>
+  </data>
+  <data name="Analysis_ShowFeature" xml:space="preserve">
+    <value>Prikaži: {0}</value>
+  </data>
+  <data name="Analysis_HiddenOne" xml:space="preserve">
+    <value>„{0}“ skriveno</value>
+  </data>
+  <data name="Analysis_HiddenWithOthersOne" xml:space="preserve">
+    <value>„{0}“ skriveno, i u još 1 napomeni</value>
+  </data>
+  <data name="Analysis_HiddenWithOthersOther" xml:space="preserve">
+    <value>„{0}“ skriveno, i u još {1:plural:# napomeni|# napomene|# napomena}</value>
+  </data>
+  <data name="Analysis_Undo" xml:space="preserve">
+    <value>Poništi</value>
+  </data>
+  <data name="Analysis_AllHiddenTitle" xml:space="preserve">
+    <value>Nema vidljivih napomena</value>
+  </data>
+  <data name="Analysis_AllHiddenTextOne" xml:space="preserve">
+    <value>Napomena se odnosi na obilježja koja su skrivena.</value>
+  </data>
+  <data name="Analysis_AllHiddenTextOther" xml:space="preserve">
+    <value>Sve napomene ({0}) odnose se na obilježja koja su skrivena.</value>
+  </data>
+  <data name="Analysis_ShowHiddenFeatures" xml:space="preserve">
+    <value>Prikaži skrivena obilježja</value>
+  </data>
+  <data name="Analysis_HiddenFeatures" xml:space="preserve">
+    <value>Skrivena obilježja ({0})</value>
+  </data>
+  <data name="Analysis_HiddenFeaturesText" xml:space="preserve">
+    <value>Ne pojavljuju se ni u napomenama ni u osvrtu. I dalje se analiziraju.</value>
+  </data>
+  <data name="Analysis_Show" xml:space="preserve">
+    <value>Prikaži</value>
+  </data>
+  <data name="CrashReview_Adjust" xml:space="preserve">
+    <value>Prilagodi</value>
+  </data>
+  <data name="CrashReview_Done" xml:space="preserve">
+    <value>Gotovo</value>
+  </data>
+  <data name="CrashReview_AllHidden" xml:space="preserve">
+    <value>Sve vrijednosti izvan uobičajenog raspona odnose se na skrivena obilježja.</value>
+  </data>
+  <data name="Analysis_ShownOne" xml:space="preserve">
+    <value>„{0}“ prikazano</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Izvod iz mog dnevnika</value>
+  </data>
+  <data name="Report_Period" xml:space="preserve">
+    <value>{0} – {1} · {2} dana</value>
+  </data>
+  <data name="Report_Made" xml:space="preserve">
+    <value>Napravljeno {0} aplikacijom neapnote</value>
+  </data>
+  <data name="Report_FigureRecorded" xml:space="preserve">
+    <value>od {0} dana uneseno</value>
+  </data>
+  <data name="Report_FigureCrashes" xml:space="preserve">
+    <value>Crash epizode</value>
+  </data>
+  <data name="Report_FigureCrashDays" xml:space="preserve">
+    <value>Dani u crash epizodi</value>
+  </data>
+  <data name="Report_FigureMeanOverall" xml:space="preserve">
+    <value>Ukupno, prosjek (1–5)</value>
+  </data>
+  <data name="Report_FigurePainDays" xml:space="preserve">
+    <value>Dani s bolom</value>
+  </data>
+  <data name="Report_Calendar" xml:space="preserve">
+    <value>Ukupno po danu</value>
+  </data>
+  <data name="Report_Crashes" xml:space="preserve">
+    <value>Crash epizode u periodu</value>
+  </data>
+  <data name="Report_NoCrashes" xml:space="preserve">
+    <value>Nema crash epizoda u ovom periodu.</value>
+  </data>
+  <data name="Report_Disclaimer" xml:space="preserve">
+    <value>Statistička zapažanja iz mojih vlastitih unosa, ne medicinska procjena. O mogućim povezanostima želim razgovarati s doktorom.</value>
+  </data>
+  <data name="Report_UnreadableOne" xml:space="preserve">
+    <value>1 sačuvani unos se nije mogao pročitati i ovdje nedostaje.</value>
+  </data>
+  <data name="Report_UnreadableOther" xml:space="preserve">
+    <value>Sačuvani unosi koji se nisu mogli pročitati i ovdje nedostaju: {0}.</value>
+  </data>
+  <data name="Report_Footer" xml:space="preserve">
+    <value>Vlastiti unosi iz aplikacije neapnote, ne medicinska procjena.</value>
+  </data>
+  <data name="Report_Header" xml:space="preserve">
+    <value>neapnote · Izvod {0}</value>
+  </data>
+  <data name="Report_Page" xml:space="preserve">
+    <value>Stranica {0} od {1}</value>
+  </data>
+  <data name="Report_Charts" xml:space="preserve">
+    <value>Tok</value>
+  </data>
+  <data name="Report_MarkerYesNo" xml:space="preserve">
+    <value>da: {0}, ne: {1:plural:# dan|# dana|# dana}</value>
+  </data>
+  <data name="Report_MarkerCount" xml:space="preserve">
+    <value>na {0} od {1} dana</value>
+  </data>
+  <data name="Report_PainRegion" xml:space="preserve">
+    <value>Područje</value>
+  </data>
+  <data name="Report_PainDays" xml:space="preserve">
+    <value>Dani</value>
+  </data>
+  <data name="Report_PainMean" xml:space="preserve">
+    <value>Jačina u prosjeku</value>
+  </data>
+  <data name="Report_PainNote" xml:space="preserve">
+    <value>Boja: prosječna jačina u danima s bolom u ovom području (0–10).</value>
+  </data>
+  <data name="Report_Hints" xml:space="preserve">
+    <value>Napomene</value>
+  </data>
+  <data name="Report_HintsPeriod" xml:space="preserve">
+    <value>Analizirani su svi moji unosi od {0} do {1}, ne samo period ovog izvoda.</value>
+  </data>
+  <data name="Report_HintsSelfCheck" xml:space="preserve">
+    <value>Svaka napomena opisuje moguću povezanost iz mojih unosa, ne medicinsku procjenu. Da li mi odgovara, provjeravam i razgovaram o tome s doktorom.</value>
+  </data>
+  <data name="Report_HintBasis" xml:space="preserve">
+    <value>analizirani dani: {0}, crash epizode: {1} ({2} – {3})</value>
+  </data>
+  <data name="Report_NoHints" xml:space="preserve">
+    <value>U mojim unosima od {0} do {1} zasad ništa ne upada u oči.</value>
+  </data>
+  <data name="Report_FrequentFeatures" xml:space="preserve">
+    <value>Ono što unosim vrlo često ovdje teško može upasti u oči: i bez crash epizode skoro uvijek se javlja u 3 uzastopna dana. Ako o tome nema napomene, to dakle ništa ne govori.</value>
+  </data>
+  <data name="Report_HiddenOne" xml:space="preserve">
+    <value>1 obilježje je skriveno i ovdje se ne pojavljuje.</value>
+  </data>
+  <data name="Report_HiddenOther" xml:space="preserve">
+    <value>Skrivena obilježja koja se ovdje ne pojavljuju: {0}.</value>
+  </data>
+  <data name="Report_Reviews" xml:space="preserve">
+    <value>Osvrti na crash epizode</value>
+  </data>
+  <data name="Report_ReviewsIntro" xml:space="preserve">
+    <value>Prikazane su samo crash epizode iz perioda ovog izvoda ({0}): šta je u {1} dana prije crash epizode bilo drugačije nego inače. „Inače“ su {2} dana prije toga, bez crash dana i dana oporavka. I u sasvim običnim periodima od {1} dana obično je nekoliko vrijednosti izvan uobičajenog raspona; jedan red zato malo govori.</value>
+  </data>
+  <data name="Report_ReviewsSelfCheck" xml:space="preserve">
+    <value>Ovo je poređenje, ne napomena o povezanosti. Da li mi odgovara, provjeravam.</value>
+  </data>
+  <data name="Report_LegendDots" xml:space="preserve">
+    <value>Tačke za 3 dana:</value>
+  </data>
+  <data name="Report_LegendYes" xml:space="preserve">
+    <value>da</value>
+  </data>
+  <data name="Report_LegendNo" xml:space="preserve">
+    <value>ne</value>
+  </data>
+  <data name="Report_LegendNone" xml:space="preserve">
+    <value>bez vrijednosti</value>
+  </data>
+  <data name="Report_LegendStrip" xml:space="preserve">
+    <value>Traka:</value>
+  </data>
+  <data name="Report_LegendBand" xml:space="preserve">
+    <value>uobičajeni raspon</value>
+  </data>
+  <data name="Report_LegendMean" xml:space="preserve">
+    <value>prosjek</value>
+  </data>
+  <data name="Report_LegendWindow" xml:space="preserve">
+    <value>prosjek 3 dana</value>
+  </data>
+  <data name="Report_ReviewHead" xml:space="preserve">
+    <value>3 dana prije: {0}</value>
+  </data>
+  <data name="Report_ReviewEmpty" xml:space="preserve">
+    <value>U 3 dana prije ({0}) ništa nije bilo izvan uobičajenog raspona.</value>
+  </data>
+  <data name="Report_ReviewAbove" xml:space="preserve">
+    <value>iznad prosjeka</value>
+  </data>
+  <data name="Report_ReviewBelow" xml:space="preserve">
+    <value>ispod prosjeka</value>
+  </data>
+  <data name="Report_Notes" xml:space="preserve">
+    <value>Prilog: bilješke</value>
+  </data>
+  <data name="Report_NoteBeforeCrash" xml:space="preserve">
+    <value>Šta je bilo prije? (crash {0})</value>
+  </data>
+  <data name="Report_NoteDose" xml:space="preserve">
+    <value>Bilješka o dozi: {0}</value>
+  </data>
+  <data name="Report_UnitMinutes" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Report_NoteKind" xml:space="preserve">
+    <value>{0}: </value>
+  </data>
+  <data name="Report_CalendarCrashes" xml:space="preserve">
+    <value>Crash epizode po danu</value>
+  </data>
+  <data name="ReportPage_Title" xml:space="preserve">
+    <value>Izvještaj</value>
+  </data>
+  <data name="ReportPage_Intro" xml:space="preserve">
+    <value>Izvod iz tvojih unosa za ispis ili kao PDF, na primjer za pregled kod doktora.</value>
+  </data>
+  <data name="ReportPage_Range" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="ReportPage_Areas" xml:space="preserve">
+    <value>Područja</value>
+  </data>
+  <data name="ReportPage_AreasAll" xml:space="preserve">
+    <value>Sva područja s unosima ({0})</value>
+  </data>
+  <data name="ReportPage_AreasSome" xml:space="preserve">
+    <value>{0} od {1}</value>
+  </data>
+  <data name="ReportPage_CrashesAlways" xml:space="preserve">
+    <value>Crash epizode su uvijek uključene.</value>
+  </data>
+  <data name="ReportPage_Hints" xml:space="preserve">
+    <value>Napomene i osvrti na crash epizode</value>
+  </data>
+  <data name="ReportPage_HintsNote" xml:space="preserve">
+    <value>Napomene se zasnivaju na svim unosima iz posljednje dvije godine.</value>
+  </data>
+  <data name="ReportPage_Reviews" xml:space="preserve">
+    <value>Osvrti na crash epizode</value>
+  </data>
+  <data name="ReportPage_ReviewsLocked" xml:space="preserve">
+    <value>Napomene se dodaju čim analiza bude otključana.</value>
+  </data>
+  <data name="ReportPage_Notes" xml:space="preserve">
+    <value>Uključi bilješke</value>
+  </data>
+  <data name="ReportPage_NotesOff" xml:space="preserve">
+    <value>Bilješke su često vrlo lične.</value>
+  </data>
+  <data name="ReportPage_NotesOn" xml:space="preserve">
+    <value>Bilješke su često vrlo lične. Tada stoje u izvještaju.</value>
+  </data>
+  <data name="ReportPage_Plain" xml:space="preserve">
+    <value>Ova datoteka nije šifrovana. Ko je ima, može je pročitati.</value>
+  </data>
+  <data name="ReportPage_PlainShare" xml:space="preserve">
+    <value>Ova datoteka nije šifrovana. Ko je ima, može je pročitati. Pri dijeljenju ide aplikaciji koju odabereš.</value>
+  </data>
+  <data name="ReportPage_Print" xml:space="preserve">
+    <value>Ispiši ili sačuvaj kao PDF</value>
+  </data>
+  <data name="ReportPage_Csv" xml:space="preserve">
+    <value>Tabela (CSV)</value>
+  </data>
+  <data name="ReportPage_SaveCsv" xml:space="preserve">
+    <value>Sačuvaj CSV</value>
+  </data>
+  <data name="ReportPage_CsvNote" xml:space="preserve">
+    <value>Dnevne vrijednosti odabranih područja, bez bilješki.</value>
+  </data>
+  <data name="ReportPage_SharePdf" xml:space="preserve">
+    <value>Podijeli PDF</value>
+  </data>
+  <data name="ReportPage_ShareCsv" xml:space="preserve">
+    <value>Podijeli CSV</value>
+  </data>
+  <data name="ReportPage_MakingPdf" xml:space="preserve">
+    <value>PDF se pravi … Zatim biraš aplikaciju za dijeljenje.</value>
+  </data>
+  <data name="ReportPage_PreparingPrint" xml:space="preserve">
+    <value>Izvještaj se priprema za ispis … Zatim se otvara dijalog za ispis.</value>
+  </data>
+  <data name="ReportPage_ShareFallback" xml:space="preserve">
+    <value>PDF se nije mogao napraviti direktno. U dijalogu za ispis možeš ga sačuvati kao PDF i zatim podijeliti iz aplikacije za datoteke.</value>
+  </data>
+  <data name="ReportPage_OpenPrintDialog" xml:space="preserve">
+    <value>Otvori dijalog za ispis</value>
+  </data>
+  <data name="ReportPage_CsvSaved" xml:space="preserve">
+    <value>CSV je sačuvan.</value>
+  </data>
+  <data name="ReportPage_Building" xml:space="preserve">
+    <value>Izvještaj se sastavlja … Zatim ga možeš ispisati ili sačuvati.</value>
+  </data>
+  <data name="ReportPage_Failed" xml:space="preserve">
+    <value>Izvještaj se nije mogao sastaviti.</value>
+  </data>
+  <data name="ReportPage_Retry" xml:space="preserve">
+    <value>Pokušaj ponovo</value>
+  </data>
+  <data name="ReportPage_ExportFailed" xml:space="preserve">
+    <value>To nije uspjelo. Izvještaj je nepromijenjen; možeš pokušati još jednom.</value>
+  </data>
+  <data name="ReportPage_Preview" xml:space="preserve">
+    <value>Pretpregled</value>
+  </data>
+  <data name="ReportPage_PreviewPages" xml:space="preserve">
+    <value>Pretpregled · {0:plural:# stranica|# stranice|# stranica}</value>
+  </data>
+  <data name="ReportPage_PreviewOnePage" xml:space="preserve">
+    <value>Pretpregled · 1 stranica</value>
+  </data>
+  <data name="ReportPage_PreviewTitle" xml:space="preserve">
+    <value>Pretpregled izvještaja</value>
+  </data>
+  <data name="Settings_Report" xml:space="preserve">
+    <value>Izvještaj</value>
+  </data>
+  <data name="Settings_ReportDesc" xml:space="preserve">
+    <value>Izvod za ispis, kao PDF ili CSV</value>
+  </data>
+  <data name="History_Report" xml:space="preserve">
+    <value>Napravi izvještaj</value>
+  </data>
+  <data name="History_ReportNote" xml:space="preserve">
+    <value>Posljednjih {0} dana za ispis ili kao PDF, na primjer za pregled kod doktora.</value>
+  </data>
+  <data name="ReportCsv_Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="ReportCsv_CrashDay" xml:space="preserve">
+    <value>Crash dan</value>
+  </data>
+  <data name="ReportCsv_CrashStart" xml:space="preserve">
+    <value>Crash početak</value>
+  </data>
+  <data name="Report_UnitMilliliters" xml:space="preserve">
+    <value>ml</value>
+  </data>
+  <data name="Settings_LanguagesMore" xml:space="preserve">
+    <value>Još jezika · automatski prevedeno</value>
+  </data>
+  <data name="AnalysisMethod_Title" xml:space="preserve">
+    <value>Kako radi analiza</value>
+  </data>
+  <data name="AnalysisMethod_Intro" xml:space="preserve">
+    <value>Aplikacija u tvojim unosima traži obilježja koja se prije crash epizoda javljaju upadljivo često. Primjer s izmišljenim brojevima: kućni poslovi, uneseni samo u nekoliko dana.</value>
+  </data>
+  <data name="AnalysisMethod_CompareTitle" xml:space="preserve">
+    <value>Šta se poredi</value>
+  </data>
+  <data name="AnalysisMethod_CompareText" xml:space="preserve">
+    <value>Prije crash epizode aplikacija gleda {0} dana prije nje: da li su u nekom od njih uneseni kućni poslovi? Isto pitanje postavlja za sve druge dane na koje je crash epizoda mogla početi. Odlučuje razlika, ne sam broj.</value>
+  </data>
+  <data name="AnalysisMethod_CompareCrashes" xml:space="preserve">
+    <value>Prije {0} od {1} crash epizoda</value>
+  </data>
+  <data name="AnalysisMethod_CompareOther" xml:space="preserve">
+    <value>Prije {0} od 100 dana bez crash epizode, preračunato na {2}: {1}</value>
+  </data>
+  <data name="AnalysisMethod_ChanceTitle" xml:space="preserve">
+    <value>Može li to biti slučajnost?</value>
+  </data>
+  <data name="AnalysisMethod_ChanceText" xml:space="preserve">
+    <value>Pretpostavimo da u ovom primjeru kućni poslovi i crash epizode nisu povezani. Tada bi se očekivalo {0} od {1}, nekad malo više, nekad malo manje. Samo slučajno bi se {2} ili više javilo tek oko {3} puta na 10.000.</value>
+  </data>
+  <data name="AnalysisMethod_ManyTitle" xml:space="preserve">
+    <value>Mnogo pitanja, stroža provjera</value>
+  </data>
+  <data name="AnalysisMethod_ManyText" xml:space="preserve">
+    <value>Aplikacija često provjerava oko {0} obilježja i kombinacija. Ko tako često pita, i slučajno nešto nađe. Zato obilježje mora to jasnije upasti u oči što se više provjerava.</value>
+  </data>
+  <data name="AnalysisMethod_StrengthTitle" xml:space="preserve">
+    <value>Kako nastaje jačina</value>
+  </data>
+  <data name="AnalysisMethod_StrengthText" xml:space="preserve">
+    <value>Broje se dvije stvari: koliko loše rezultat odgovara pukoj slučajnosti i koliko se češće obilježje javljalo prije crash epizoda. U primjeru tri puta češće ({0} % umjesto {1} %). Zajedno to daje „{2}“.</value>
+  </data>
+  <data name="AnalysisMethod_NoHintTitle" xml:space="preserve">
+    <value>Zašto nešto ne postane napomena</value>
+  </data>
+  <data name="AnalysisMethod_NoHintText" xml:space="preserve">
+    <value>Pretpostavimo da je primjer iznad manje jasan: prije {0} od {1} crash epizoda u {2} dana prije njih bili su uneseni kućni poslovi. Kod dana bez crash epizode to je bilo tako samo kod {3} od 100. Prije crash epizoda kućni poslovi su dakle bili uneseni više nego dvostruko češće ({4} % umjesto {3} %). To izgleda kao napomena.</value>
+  </data>
+  <data name="AnalysisMethod_NoHintChance" xml:space="preserve">
+    <value>Ali aplikacija često provjerava oko {0} obilježja i kombinacija. Čak i ako nijedno od njih nema ništa s crash epizodama, u prosjeku otprilike jedno čisto slučajno dostigne takav rezultat.</value>
+  </data>
+  <data name="AnalysisMethod_NoHintDots" xml:space="preserve">
+    <value>{0} provjera, u prosjeku jedan slučajan rezultat (u boji)</value>
+  </data>
+  <data name="AnalysisMethod_NoHintResult" xml:space="preserve">
+    <value>Uz ove brojeve i kućni poslovi bi mogli biti takav slučajan rezultat. Zato aplikacija ne prikazuje napomenu dok ništa drugo ne upada u oči. Nasuprot tome, tako jasan rezultat kao gore (kućni poslovi prije {0} od {1} crash epizoda) rijetko bi se slučajno pojavio i kod {2} provjera.</value>
+  </data>
+  <data name="AnalysisMethod_FrequentTitle" xml:space="preserve">
+    <value>Ono što unosiš vrlo često</value>
+  </data>
+  <data name="AnalysisMethod_FrequentText" xml:space="preserve">
+    <value>Kafa u {0} od 10 dana: tada je skoro uvijek bila bar u jednom od {1} dana, i bez crash epizode (oko {2} od 100 puta). Čak i prije {3} od {3} crash epizoda to bi bilo jedva više nego inače. Ono što unosiš vrlo često zato teško može upasti u oči, a ako nema napomene o tome, to ništa ne govori.</value>
+  </data>
+  <data name="AnalysisMethod_ReviewTitle" xml:space="preserve">
+    <value>Osvrt na crash</value>
+  </data>
+  <data name="AnalysisMethod_ReviewText" xml:space="preserve">
+    <value>Poredi {0} dana prije jedne crash epizode s vremenom prije toga. Pritom se ništa ne provjerava, samo se opisuje.</value>
+  </data>
+  <data name="AnalysisMethod_LimitsTitle" xml:space="preserve">
+    <value>Granice</value>
+  </data>
+  <data name="AnalysisMethod_LimitsFew" xml:space="preserve">
+    <value>Za napomene je potrebno najmanje unesenih dana: {0} i crash epizoda: {1}; gleda se posljednjih {2} dana. Kod malo crash epizoda slučajnost se teško može isključiti, zato se napomene često pojavljuju tek nakon mnogo mjeseci.</value>
+  </data>
+  <data name="AnalysisMethod_LimitsTogether" xml:space="preserve">
+    <value>Napomena samo pokazuje da se nešto javlja zajedno, ne zašto. Nešto je možda već rani znak.</value>
+  </data>
+  <data name="AnalysisMethod_LimitsNone" xml:space="preserve">
+    <value>Ako nema napomene, to ne znači da nema ničega.</value>
+  </data>
+  <data name="AnalysisMethod_TermsTitle" xml:space="preserve">
+    <value>Stručni pojmovi</value>
+  </data>
+  <data name="AnalysisMethod_TermDays" xml:space="preserve">
+    <value>Dani bez unosa, crash dani i {0} dana nakon njih ne računaju se kao dani prije.</value>
+  </data>
+  <data name="AnalysisMethod_TermNumbers" xml:space="preserve">
+    <value>Brojeve kao što su san ili koraci aplikacija dijeli prema tvojim vlastitim vrijednostima: „malo“ je otprilike tvoja donja četvrtina, „mnogo“ tvoja gornja.</value>
+  </data>
+  <data name="AnalysisMethod_TermBinomial" xml:space="preserve">
+    <value>Binomni test</value>
+  </data>
+  <data name="AnalysisMethod_TermBinomialText" xml:space="preserve">
+    <value>računa koliko često sama slučajnost da toliko pogodaka. Rezultat se zove p-vrijednost (u primjeru {0}).</value>
+  </data>
+  <data name="AnalysisMethod_TermBh" xml:space="preserve">
+    <value>Benjamini-Hochberg</value>
+  </data>
+  <data name="AnalysisMethod_TermBhText" xml:space="preserve">
+    <value>od p-vrijednosti pravi strožu q-vrijednost, jer se provjerava mnogo obilježja (u primjeru {0}).</value>
+  </data>
+  <data name="AnalysisMethod_TermLift" xml:space="preserve">
+    <value>Lift</value>
+  </data>
+  <data name="AnalysisMethod_TermLiftText" xml:space="preserve">
+    <value>koliko puta češće prije crash epizoda nego inače (u primjeru {0} % ÷ {1} % = {2}, dakle tri puta češće).</value>
+  </data>
+  <data name="AnalysisMethod_TermStrength" xml:space="preserve">
+    <value>Jačina</value>
+  </data>
+  <data name="AnalysisMethod_TermStrengthText" xml:space="preserve">
+    <value>{0}: q najviše {1} i lift najmanje {2} · {3}: {4} i {5} · {6}: {7} i {8}. Uz to najmanje {9} crash epizode s obilježjem prije njih.</value>
+  </data>
+  <data name="AnalysisMethod_TermOther" xml:space="preserve">
+    <value>Oba se računaju usput i ništa ne odlučuju: svaki dan uzimaju kao zaseban, a susjedni dani često su slični.</value>
+  </data>
+  <data name="AnalysisMethod_TermFisher" xml:space="preserve">
+    <value>Fisherov test</value>
+  </data>
+  <data name="AnalysisMethod_TermFisherText" xml:space="preserve">
+    <value>poredi dvije grupe dana: da li je crash epizoda u roku od {4} dana češće slijedila nakon dana s obilježjem nego nakon dana bez njega? Na primjer nakon {0} od {1} dana naspram {2} od {3}. Računa koliko bi često obilježje slučajno bilo barem toliko ispred kad bi se isti dani izmiješali.</value>
+  </data>
+  <data name="AnalysisMethod_TermMannWhitney" xml:space="preserve">
+    <value>Mann-Whitneyjev test</value>
+  </data>
+  <data name="AnalysisMethod_TermMannWhitneyText" xml:space="preserve">
+    <value>poredi vrijednosti, na primjer trajanje sna prije crash epizoda i inače. Sve vrijednosti se poredaju po veličini. Ako se one prije crash epizoda upadljivo skupljaju na jednom kraju niza, to loše odgovara pukoj slučajnosti.</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Verzija {0}</value>
+  </data>
+  <data name="About_Disclaimer" xml:space="preserve">
+    <value>neapnote je lični dnevnik za samoposmatranje. Nije medicinski proizvod i ne daje medicinsku procjenu niti preporuku za liječenje. Pitanja o svom zdravlju razgovaraj s doktorom.</value>
+  </data>
+  <data name="About_NoWarranty" xml:space="preserve">
+    <value>neapnote je besplatan hobi projekat i nudi se bez garancije. Korištenje je dobrovoljno i na vlastitu odgovornost. Tvoji unosi postoje samo na tvom uređaju: backup ih može zaštititi od gubitka.</value>
+  </data>
+  <data name="About_Security" xml:space="preserve">
+    <value>Kako neapnote šifruje tvoje unose: {0}</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Kontakt i podaci</value>
+  </data>
+  <data name="About_Email" xml:space="preserve">
+    <value>E-pošta</value>
+  </data>
+  <data name="About_EmailNote" xml:space="preserve">
+    <value>Molimo te, ne šalji zdravstvene podatke.</value>
+  </data>
+  <data name="About_Disclosure" xml:space="preserve">
+    <value>Ko nudi neapnote (impresum)</value>
+  </data>
+  <data name="About_Support" xml:space="preserve">
+    <value>Više o projektu i kako ga možeš podržati: {0}</value>
+  </data>
+  <data name="About_Legal" xml:space="preserve">
+    <value>Pravne informacije</value>
+  </data>
+  <data name="Privacy_Title" xml:space="preserve">
+    <value>Izjava o privatnosti</value>
+  </data>
+  <data name="Privacy_Web" xml:space="preserve">
+    <value>Ova izjava je i na web stranici: {0}</value>
+  </data>
+  <data name="Privacy_EnglishOnly" xml:space="preserve">
+    <value>Ova izjava postoji samo na engleskom i njemačkom. Slijedi engleski tekst.</value>
+  </data>
+  <data name="AnalysisMethod_Docs" xml:space="preserve">
+    <value>Detaljno, sa svim formulama i mjerenjima: {0}</value>
+  </data>
+  <data name="About_Licenses" xml:space="preserve">
+    <value>Licence otvorenog koda</value>
+  </data>
+  <data name="About_MadeWithLove" xml:space="preserve">
+    <value>Made with love</value>
+  </data>
+  <data name="Licenses_EnglishOnly" xml:space="preserve">
+    <value>Tekstovi licenci postoje samo na engleskom.</value>
+  </data>
+  <data name="Licenses_Intro" xml:space="preserve">
+    <value>neapnote je slobodan softver i gradi na radu drugih. Ovdje su komponente koje dolaze s aplikacijom i njihove licence.</value>
+  </data>
+  <data name="Licenses_App" xml:space="preserve">
+    <value>Ova aplikacija</value>
+  </data>
+  <data name="Licenses_AppLicenseName" xml:space="preserve">
+    <value>GNU General Public License v3.0</value>
+  </data>
+  <data name="Licenses_Components" xml:space="preserve">
+    <value>Komponente</value>
+  </data>
+  <data name="Licenses_Texts" xml:space="preserve">
+    <value>Tekstovi licenci</value>
+  </data>
+  <data name="Licenses_Notices" xml:space="preserve">
+    <value>Napomene komponenti</value>
+  </data>
+  <data name="Licenses_NoticesHint" xml:space="preserve">
+    <value>Neke komponente sadrže dijelove drugih projekata. Njihove napomene ovdje stoje neizmijenjene.</value>
+  </data>
+  <data name="Licenses_UnknownNotice" xml:space="preserve">
+    <value>Ova napomena ne postoji.</value>
+  </data>
+  <data name="Common_OpensOutside" xml:space="preserve">
+    <value>otvara se izvan aplikacije</value>
+  </data>
+  <data name="Common_LinkNoApp" xml:space="preserve">
+    <value>Nije pronađena aplikacija koja ovo može otvoriti.</value>
+  </data>
+  <data name="Common_LinkCopied" xml:space="preserve">
+    <value>Adresa je kopirana.</value>
+  </data>
+</root>

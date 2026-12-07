@@ -1,0 +1,78 @@
+@page "/settings/explanations"
+@inject IAppSettingsService Settings
+
+<PageTitle>@L["Settings_Explanations"]</PageTitle>
+
+<main class="page">
+    <a class="button button--quiet" href="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["Settings_Explanations"]</h1>
+    <p class="muted">@L["Explanations_Intro"]</p>
+
+    @foreach (var definition in ModuleCatalog.All.Where(m => CheckInModules.IsSupported(m.Id)))
+    {
+        var options = definition.Fields
+            .SelectMany(f => f.SubFields.Prepend(f))
+            .SelectMany(f => f.Options.Select(o => (Field: f, Item: o)))
+            .ToList();
+        var fields = definition.Fields.Where(f => f.HasHelp).ToList();
+        var custom = Settings.Current.CustomTags
+            .Where(t => t.Module == definition.Id && t.Description is { Length: > 0 })
+            .ToList();
+        <section class="explanation" aria-labelledby="@($"exp-{definition.Key}")">
+            <h2 class="group-title" id="@($"exp-{definition.Key}")">@L[definition.LabelKey]</h2>
+            <p>@L[definition.HelpKey]</p>
+            @if (fields.Count > 0 || options.Count > 0 || custom.Count > 0)
+            {
+                <dl class="explanation__terms">
+                    @foreach (var field in fields)
+                    {
+                        <dt>@L[field.LabelKey]</dt>
+                        <dd>@L[field.HelpKey]</dd>
+                    }
+                    @foreach (var (_, item) in options)
+                    {
+                        <dt>@L[item.LabelKey]</dt>
+                        <dd>@L[item.HelpKey]</dd>
+                    }
+                    @foreach (var tag in custom)
+                    {
+                        <dt>@tag.Label</dt>
+                        <dd>@tag.Description</dd>
+                    }
+                </dl>
+            }
+        </section>
+    }
+
+    <section class="explanation" aria-labelledby="exp-history">
+        <h2 class="group-title" id="exp-history">@L["Nav_History"]: @L["History_Calendar"]</h2>
+        <p>@L["HistoryHelp_Calendar"]</p>
+        <dl class="explanation__terms">
+            <dt>@L["History_NoValue"]</dt>
+            <dd>@L["HistoryHelp_NoValue"]</dd>
+            <dt>@L["History_CrashBar"]</dt>
+            <dd>@L["HistoryHelp_CrashBar"]</dd>
+            @foreach (var name in new[] { "PainMax", "PainCount", "SymptomsMax", "SymptomsCount", "MovementMinutes" })
+            {
+                <dt>@L[$"HistorySeries_{name}"]</dt>
+                <dd>@L[$"HistorySeriesHelp_{name}"]</dd>
+            }
+            <dt>@L["History_Heart"]</dt>
+            <dd>@L["HistoryHelp_Heart"]</dd>
+        </dl>
+    </section>
+
+    <div class="list-group">
+        <a class="list-row" href="analysis/method?from=explanations">
+            <span>@L["AnalysisMethod_Title"]</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </a>
+    </div>
+</main>
+
+@code {
+    protected override Task OnInitializedAsync() => Settings.EnsureLoadedAsync();
+}

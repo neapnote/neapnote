@@ -1,0 +1,156 @@
+@page "/settings/modules"
+@inject IAppSettingsService Settings
+@inject CrashState Crash
+@inject CrashText Text
+
+<PageTitle>@L["Settings_Modules"]</PageTitle>
+
+<main class="page">
+    <a class="button button--quiet" href="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1 id="modules-heading">@L["Settings_Modules"]</h1>
+
+    <section aria-labelledby="modules-heading">
+        <div class="group-header group-header--end">
+            <button type="button" class="button button--text" data-haptic="off" aria-pressed="@_sorting.ToString().ToLowerInvariant()"
+                    @onclick="() => _sorting = !_sorting">
+                @(_sorting ? L["Common_Done"] : L["Settings_Reorder"])
+            </button>
+        </div>
+        <p class="muted group-hint">@L["Settings_ModulesHint"]</p>
+        @if (_sorting)
+        {
+            <div class="order-reset">
+                <button type="button" class="button button--quiet" disabled="@ModuleSettings.IsDefaultOrder(Settings.Current.Modules)"
+                        @onclick="ResetOrderAsync">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4" /></svg>
+                    @L["Settings_ResetOrder"]
+                </button>
+                <p class="muted">@L["Settings_ResetOrderHint"]</p>
+            </div>
+        }
+
+        @{
+            var modules = Settings.Current.Modules;
+        }
+        <ul class="list-group module-list">
+            @foreach (var module in modules)
+            {
+                var definition = ModuleCatalog.Get(module.Module);
+                var name = L[definition.LabelKey].Value;
+                var first = module.Order == 0;
+                var last = module.Order == modules.Count - 1;
+                <li class="list-row list-row--stack @(_sorting && !module.Enabled ? "list-row--dim" : null)">
+                    @if (_sorting)
+                    {
+                        <div class="list-row__main">
+                            <span class="list-row__name">@name</span>
+                            <div class="list-row__actions">
+                                <button type="button" class="icon-button" disabled="@first"
+                                        aria-label="@L["Settings_MoveUp", name]" @onclick="() => MoveAsync(module.Module, -1)">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
+                                </button>
+                                <button type="button" class="icon-button" disabled="@last"
+                                        aria-label="@L["Settings_MoveDown", name]" @onclick="() => MoveAsync(module.Module, 1)">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                                </button>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <label class="toggle-row toggle-row--split">
+                            <span data-help="@definition.HelpKey">@name</span>
+                            <input type="checkbox" role="switch" checked="@module.Enabled" @key="SaveFailures"
+                                   @onchange="e => SaveAsync(module with { Enabled = (bool)e.Value! })" />
+                        </label>
+                        @if (module.Module == ModuleId.Crash && !module.Enabled && Crash.Running is not null)
+                        {
+                            <p class="muted">@L["Crash_RunningKept"]</p>
+                            <button type="button" class="button" disabled="@_ending" @onclick="EndRunningAsync">@L["Crash_End"]</button>
+                            @if (_endError is not null)
+                            {
+                                <p class="field-error" role="alert">@_endError</p>
+                            }
+                        }
+                        @if (module.Enabled && definition.AvailableLevels.Count > 1)
+                        {
+                            <div class="segmented" role="radiogroup" aria-label="@L["Settings_DetailLevelFor", name]">
+                                @foreach (var level in definition.AvailableLevels)
+                                {
+                                    var selected = module.DetailLevel == level;
+                                    <button type="button" class="choice" role="radio"
+                                            aria-checked="@selected.ToString().ToLowerInvariant()"
+                                            @onclick="() => SaveAsync(module with { DetailLevel = level })">
+                                        @L[$"DetailLevel_{level}"]
+                                    </button>
+                                }
+                            </div>
+                            @if (LevelHint(definition, module.DetailLevel) is { } hint)
+                            {
+                                <p class="muted level-hint">@hint</p>
+                            }
+                        }
+                    }
+                </li>
+            }
+        </ul>
+    </section>
+</main>
+
+@code {
+    /// <summary>What the chosen level adds to the one below, e.g. "Also includes: Sleep duration"; none for Minimal.</summary>
+    private string? LevelHint(ModuleDefinition definition, DetailLevel level)
+    {
+        var parts = definition.FieldsAddedAt(level).Select(f => L[f.LabelKey].Value).ToList();
+        if (definition.SwitchesIntensityToSliderAt(level))
+        {
+            parts.Add(L["Settings_LevelSlider"].Value);
+        }
+
+        return parts.Count == 0 ? null : L["Settings_LevelAdds", string.Join(", ", parts)].Value;
+    }
+
+    private bool _sorting;
+    private bool _ending;
+    private string? _endError;
+
+    protected override void OnInitialized() => Crash.Changed += OnCrashChanged;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Crash.Changed -= OnCrashChanged;
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void OnCrashChanged() => _ = InvokeAsync(StateHasChanged);
+
+    // Turning the module off keeps a running crash; this ends it without turning the module back on.
+    private async Task EndRunningAsync()
+    {
+        if (_ending || Crash.Running is not { } running)
+        {
+            return;
+        }
+
+        _ending = true;
+        var result = await Crash.EndAsync(running.Id, askSeverity: false);
+        _endError = result.Result == CrashResult.Saved ? null : Text.Error(result.Result);
+        _ending = false;
+    }
+
+    private Task SaveAsync(ModuleSettings changed) =>
+        TrySaveAsync(() => Settings.SaveModulesAsync(Settings.Current.Modules.Select(m => m.Module == changed.Module ? changed : m).ToList()));
+
+    private Task ResetOrderAsync() =>
+        TrySaveAsync(() => Settings.SaveModulesAsync(ModuleSettings.ResetOrder(Settings.Current.Modules)));
+
+    private Task MoveAsync(ModuleId module, int offset) =>
+        TrySaveAsync(() => Settings.SaveModulesAsync(ModuleSettings.Move(Settings.Current.Modules, module, offset)));
+}

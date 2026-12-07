@@ -1,0 +1,297 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <!-- Android only. Overrides the default of Directory.Build.props. -->
+    <TargetFramework>net10.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Neapnote.App</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <!-- Blazor handles the CSS, not MAUI. -->
+    <EnableDefaultCssItems>false</EnableDefaultCssItems>
+    <MauiXamlInflator>SourceGen</MauiXamlInflator>
+
+    <ApplicationTitle>neapnote</ApplicationTitle>
+    <!-- Immutable from the first Play upload. -->
+    <ApplicationId>app.neapnote</ApplicationId>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!--
+      No v4 signature: without the .idsig file next to the APK, adb does not install incrementally. An incremental
+      install crashed on the test device when the WebView was created.
+    -->
+    <AndroidApkSignerAdditionalArguments>--v4-signing-enabled false</AndroidApkSignerAdditionalArguments>
+  </PropertyGroup>
+
+  <!--
+    The store bundle (-p:AndroidPackageFormat=aab) also yields an APK that bundletool makes from that very bundle,
+    signed with the debug key, so the APK installed for trying the app holds exactly what goes to the store.
+  -->
+  <!--
+    Without source file information in the bundle's resource table: it would carry the build machine's folders.
+  -->
+  <PropertyGroup Condition="'$(AndroidPackageFormat)' == 'aab'">
+    <AndroidPackageFormats>aab;apk</AndroidPackageFormats>
+    <AndroidAapt2LinkExtraArgs>--exclude-sources $(AndroidAapt2LinkExtraArgs)</AndroidAapt2LinkExtraArgs>
+  </PropertyGroup>
+
+  <!-- What the Release checks expect of the manifest; an SDK update that moves them fails the build until set here. -->
+  <PropertyGroup>
+    <ReleaseMinSdk>26</ReleaseMinSdk>
+    <ReleaseTargetSdk>36</ReleaseTargetSdk>
+  </PropertyGroup>
+
+  <!--
+    A Debug APK is meant for the IDE, which pushes the assemblies to the device separately (fast deployment). Without
+    them the app cannot start, so a plain `adb install` of the APK would crash at once. Embed them, so the file is
+    self-contained.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidUseSharedRuntime>false</AndroidUseSharedRuntime>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#242839" ForegroundScale="1" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#242839" BaseSize="128,128" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="$(MauiVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Neapnote.Core\Neapnote.Core.csproj" />
+    <ProjectReference Include="..\Neapnote.Data\Neapnote.Data.csproj" />
+    <ProjectReference Include="..\Neapnote.Ui\Neapnote.Ui.csproj" />
+  </ItemGroup>
+
+  <!-- Sample data for the device (page /dev/seed). Debug only: a Release build contains no seed code. -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <ProjectReference Include="..\Neapnote.DevTools\Neapnote.DevTools.csproj" />
+  </ItemGroup>
+
+  <!--
+    PDF for sharing the report: a helper in the package android.print, called by name through JNI.
+    Not bound (Bind=false, the C# side needs no wrapper); the keep rule holds its name should R8 ever shrink the dex.
+    After removing a Java class or callback, build with -t:Rebuild (stale classes stay in the dex otherwise).
+  -->
+  <ItemGroup>
+    <AndroidJavaSource Remove="Platforms\Android\Java\**" />
+    <AndroidJavaSource Include="Platforms\Android\Java\NeapnotePdfWriter.java" Bind="false" />
+    <ProguardConfiguration Include="Platforms\Android\report-pdf.pro" />
+  </ItemGroup>
+
+  <!--
+    Release check: the merged manifest may only hold permissions from this allowlist.
+    INTERNET and ACCESS_NETWORK_STATE are not on it. The Debug build adds INTERNET itself and is not checked.
+    The two notification permissions serve the daily reminder only. The health permissions are read
+    only, one per kind; a WRITE_*, history or background permission is never on the list.
+  -->
+  <ItemGroup>
+    <ReleaseAllowedPermission Include="$(ApplicationId).DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    <ReleaseAllowedPermission Include="android.permission.POST_NOTIFICATIONS" />
+    <ReleaseAllowedPermission Include="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_SLEEP" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_STEPS" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_EXERCISE" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_DISTANCE" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_ELEVATION_GAINED" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_FLOORS_CLIMBED" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_WHEELCHAIR_PUSHES" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_HEART_RATE" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_RESTING_HEART_RATE" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_HEART_RATE_VARIABILITY" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_NUTRITION" />
+    <ReleaseAllowedPermission Include="android.permission.health.READ_HYDRATION" />
+  </ItemGroup>
+
+  <Target Name="CheckReleaseWithoutDevTools" BeforeTargets="CoreCompile" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <_DevToolsReference Include="@(ProjectReference)" Condition="'%(Filename)' == 'Neapnote.DevTools'" />
+    </ItemGroup>
+    <Error Condition="'@(_DevToolsReference)' != ''" Text="A Release build must not reference Neapnote.DevTools (sample data is Debug only)." />
+  </Target>
+
+  <!--
+    App icon: Platforms/Android/Resources/mipmap-anydpi-v26/neapnote*.xml point at the layers that
+    MauiIcon generates (appicon_background, appicon_foreground) and add the themed <monochrome> layer. Fail early if the
+    Resizetizer ever stops writing those layers, instead of shipping an icon with a missing layer.
+  -->
+  <Target Name="CheckAdaptiveIconLayers" AfterTargets="ResizetizeImages" Condition="'$(TargetPlatformIdentifier)' == 'android'">
+    <ItemGroup>
+      <_IconDensity Include="mdpi;hdpi;xhdpi;xxhdpi;xxxhdpi" />
+      <_ExpectedIconLayer Include="@(_IconDensity->'$(_MauiIntermediateImages)mipmap-%(Identity)\appicon_background.png')" />
+      <_ExpectedIconLayer Include="@(_IconDensity->'$(_MauiIntermediateImages)mipmap-%(Identity)\appicon_foreground.png')" />
+      <_MissingIconLayer Include="@(_ExpectedIconLayer)" Condition="!Exists('%(Identity)')" />
+    </ItemGroup>
+    <Error Condition="'@(_MissingIconLayer)' != ''"
+           Text="App icon: the Resizetizer did not generate these layers referenced by mipmap-anydpi-v26/neapnote*.xml: @(_MissingIconLayer)" />
+  </Target>
+
+  <UsingTask TaskName="CheckReleasePackage" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Build/CheckReleasePackage.cs" />
+    </Task>
+  </UsingTask>
+
+  <!--
+    The rules (Build/CheckReleasePackage.cs) also hold: only the own FileProvider (cacheDir/share/) may hand out URI
+    grants, and the Health Connect activity for VIEW_PERMISSION_USAGE is exported, so it must be guarded by
+    START_VIEW_PERMISSION_USAGE (only the system may start it); without one, Android 14+ shows no permission dialog.
+  -->
+  <Target Name="CheckReleaseManifest" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <_MergedManifest>$(ProjectDir)$(IntermediateOutputPath)android/AndroidManifest.xml</_MergedManifest>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(_MergedManifest)')" Text="Release manifest check: merged manifest not found at $(_MergedManifest)." />
+    <CheckReleasePackage ManifestFile="$(_MergedManifest)"
+                         Package="$(ApplicationId)"
+                         VersionName="$(ApplicationDisplayVersion)"
+                         VersionCode="$(ApplicationVersion)"
+                         MinSdk="$(ReleaseMinSdk)"
+                         TargetSdk="$(ReleaseTargetSdk)"
+                         AllowedPermissions="@(ReleaseAllowedPermission)"
+                         ShareProvider="$(ApplicationId).share" />
+    <OnError ExecuteTargets="_RemoveUncheckedBundle" Condition="'$(AndroidPackageFormat)' == 'aab'" />
+  </Target>
+
+  <!--
+    Release check of the store bundle as it leaves the build: its manifest as bundletool reads it, no signature, native
+    libraries aligned for 16 KB pages, an assembly store for every ABI, no DevTools, and neither a commit id of this
+    repository nor the folder of the build (followed by a separator or a closing quote) in any entry or compressed
+    assembly. The bundle signed with the debug key is always removed: uploaded first, it would
+    make the debug key the upload key of the app. A failed check removes the bundle and the APK made from it, so nothing
+    unchecked is left in the output.
+  -->
+  <Target Name="CheckReleaseBundle" AfterTargets="Build" DependsOnTargets="CheckReleaseManifest;CheckThirdPartyNoticesRan"
+          Condition="'$(Configuration)' == 'Release' and '$(AndroidPackageFormat)' == 'aab' and '$(RuntimeIdentifier)' == ''">
+    <PropertyGroup>
+      <_ReleaseCheckDirectory>$(ProjectDir)$(IntermediateOutputPath)release-check/</_ReleaseCheckDirectory>
+      <_ReleaseBundle>$([System.IO.Path]::Combine($(MSBuildProjectDirectory), $(OutDir)))$(ApplicationId).aab</_ReleaseBundle>
+      <_ReleaseBuildRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../..'))</_ReleaseBuildRoot>
+    </PropertyGroup>
+    <Delete Files="$(OutDir)$(ApplicationId)-Signed.aab" />
+    <Error Condition="!Exists('$(_ReleaseBundle)')" Text="Release bundle check: $(_ReleaseBundle) not found." />
+    <MakeDir Directories="$(_ReleaseCheckDirectory)" />
+    <Exec Command="git rev-list --all &gt; &quot;$(_ReleaseCheckDirectory)commits.txt&quot;" WorkingDirectory="$(MSBuildProjectDirectory)"
+          ContinueOnError="true" StandardOutputImportance="low">
+      <Output TaskParameter="ExitCode" PropertyName="_GitExitCode" />
+    </Exec>
+    <Error Condition="'$(_GitExitCode)' != '0'"
+           Text="Release bundle check: git rev-list failed; the check needs the git history to look for commit ids." />
+    <Exec Command="&quot;$(JavaToolPath)/java&quot; -Xmx256m -jar &quot;$(AndroidBundleToolJarPath)&quot; dump manifest --bundle=&quot;$(_ReleaseBundle)&quot; &gt; &quot;$(_ReleaseCheckDirectory)manifest.xml&quot;"
+          StandardOutputImportance="low" />
+    <CheckReleasePackage ManifestFile="$(_ReleaseCheckDirectory)manifest.xml"
+                         PackageFile="$(_ReleaseBundle)"
+                         Package="$(ApplicationId)"
+                         VersionName="$(ApplicationDisplayVersion)"
+                         VersionCode="$(ApplicationVersion)"
+                         MinSdk="$(ReleaseMinSdk)"
+                         TargetSdk="$(ReleaseTargetSdk)"
+                         AllowedPermissions="@(ReleaseAllowedPermission)"
+                         ShareProvider="$(ApplicationId).share"
+                         ExpectedAbis="arm64-v8a;x86_64"
+                         ForbiddenTexts="$(_ReleaseBuildRoot)/;$(_ReleaseBuildRoot)&quot;"
+                         CommitsFile="$(_ReleaseCheckDirectory)commits.txt" />
+    <GetFileHash Files="$(_ReleaseBundle)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_ReleaseBundleHash" />
+    </GetFileHash>
+    <Message Importance="high" Text="Unsigned store bundle: $(_ReleaseBundle) SHA-256 $(_ReleaseBundleHash)" />
+    <OnError ExecuteTargets="_RemoveUncheckedBundle" />
+  </Target>
+
+  <ItemGroup>
+    <_StoreBundleOutput Include="$(OutDir)$(ApplicationId).aab;$(OutDir)$(ApplicationId)-Signed.aab;$(OutDir)$(ApplicationId)-Signed.apk" />
+  </ItemGroup>
+
+  <!--
+    The checks of the store bundle run only in the build for all ABIs; with -r a bundle would leave the build unchecked.
+    .NET for Android sets _ComputeFilesToPublishForRuntimeIdentifiers in its own builds per ABI, which must not stop here.
+    It runs at the first step of the build: .NET for Android resolves the packages before BeforeBuild.
+  -->
+  <Target Name="_RefuseBundleForOneRuntime" BeforeTargets="_CheckForInvalidConfigurationAndPlatform;BeforeBuild"
+          Condition="'$(Configuration)' == 'Release' and '$(AndroidPackageFormat)' == 'aab' and '$(RuntimeIdentifier)' != '' and '$(_ComputeFilesToPublishForRuntimeIdentifiers)' != 'true'">
+    <Error Text="The store bundle is built for all ABIs; build it without -r so that its checks run." />
+  </Target>
+
+  <!-- A bundle from an earlier build must not pass for the result of this one, should this build fail before its check. -->
+  <Target Name="_RemoveEarlierBundle" BeforeTargets="BeforeBuild"
+          Condition="'$(Configuration)' == 'Release' and '$(AndroidPackageFormat)' == 'aab' and '$(RuntimeIdentifier)' == ''">
+    <Delete Files="@(_StoreBundleOutput)" />
+  </Target>
+
+  <Target Name="_RemoveUncheckedBundle">
+    <Delete Files="@(_StoreBundleOutput)" />
+    <Message Importance="high" Text="Removed the store bundle and the APK made from it until the release checks pass." />
+  </Target>
+
+  <!--
+    Release check: THIRD_PARTY_NOTICES.md must list every package and runtime pack the app ships, with the licence the
+    package declares and the notice it carries (third_party/notices). A version that differs from its row (another SDK
+    or workload patch) fails only the store bundle and warns in every other Release build. The runtime packs are only known in the build of
+    each runtime identifier, so the check runs there and leaves a stamp; the build of the app then requires a stamp for
+    every runtime identifier, so a check that never ran cannot pass unnoticed.
+  -->
+  <ItemGroup>
+    <Compile Remove="Build\**" />
+    <!-- The licence file of the .NET for Android packs: MIT. -->
+    <ThirdPartyKnownLicenseFile Include="ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b|MIT" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <_ThirdPartyStampDirectory>$(MSBuildProjectDirectory)/$(BaseIntermediateOutputPath)$(Configuration)/third-party-notices/</_ThirdPartyStampDirectory>
+  </PropertyGroup>
+
+  <UsingTask TaskName="CheckThirdPartyNotices" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Build/CheckThirdPartyNotices.cs" />
+    </Task>
+  </UsingTask>
+
+  <!--
+    After ResolveFrameworkReferences: it resolves the runtime packs itself and needs ResolvePackageAssets first, so both
+    lists are complete then. Asking for it from after ResolvePackageAssets made a cycle when it was the one that called
+    ResolvePackageAssets (a build with -r). The check sees the runtime packs before _CLRUseLocalRuntimePacks, which only
+    changes them for a locally built runtime.
+  -->
+  <Target Name="CheckThirdPartyNotices" AfterTargets="ResolveFrameworkReferences"
+          Condition="'$(Configuration)' == 'Release' and '$(RuntimeIdentifier)' != ''">
+    <Error Condition="'@(RuntimeCopyLocalItems)' == '' or '@(ResolvedRuntimePack)' == ''"
+           Text="Third-party notices: the build of $(RuntimeIdentifier) resolved no packages or no runtime packs, so there is nothing to check." />
+    <ItemGroup>
+      <_ThirdPartyPackage Include="@(RuntimeCopyLocalItems->'%(NuGetPackageId)|%(NuGetPackageVersion)|')" />
+      <_ThirdPartyPackage Include="@(ResolvedRuntimePack->'%(NuGetPackageId)|%(NuGetPackageVersion)|%(PackageDirectory)')" />
+    </ItemGroup>
+    <CheckThirdPartyNotices NoticesFile="$(MSBuildProjectDirectory)/../../THIRD_PARTY_NOTICES.md"
+                            NoticesDirectory="$(MSBuildProjectDirectory)/../../third_party/notices"
+                            Packages="@(_ThirdPartyPackage)"
+                            PackageRoot="$(NuGetPackageRoot)"
+                            KnownLicenseFiles="@(ThirdPartyKnownLicenseFile)"
+                            StrictVersions="$([System.String]::Equals('$(AndroidPackageFormat)', 'aab'))"
+                            StampFile="$(_ThirdPartyStampDirectory)$(RuntimeIdentifier).stamp" />
+  </Target>
+
+  <Target Name="ResetThirdPartyNoticeStamps" BeforeTargets="BeforeBuild"
+          Condition="'$(Configuration)' == 'Release' and '$(RuntimeIdentifier)' == ''">
+    <RemoveDir Directories="$(_ThirdPartyStampDirectory)" />
+  </Target>
+
+  <Target Name="CheckThirdPartyNoticesRan" AfterTargets="Build"
+          Condition="'$(Configuration)' == 'Release' and '$(RuntimeIdentifier)' == ''">
+    <ItemGroup>
+      <_ThirdPartyRid Include="$(RuntimeIdentifiers)" />
+      <_MissingThirdPartyStamp Include="@(_ThirdPartyRid)" Condition="!Exists('$(_ThirdPartyStampDirectory)%(Identity).stamp')" />
+    </ItemGroup>
+    <Error Condition="'@(_MissingThirdPartyStamp)' != ''"
+           Text="Third-party notices: the check did not run for @(_MissingThirdPartyStamp)." />
+    <OnError ExecuteTargets="_RemoveUncheckedBundle" Condition="'$(AndroidPackageFormat)' == 'aab'" />
+  </Target>
+
+</Project>

@@ -1,0 +1,108 @@
+@inject IAppSettingsService Settings
+@inject CultureService CultureState
+
+@{
+    var preferences = Settings.Current.Preferences;
+}
+
+<div class="list-group">
+    <div class="list-row list-row--stack">
+        <span class="field__label" id="lang-label">@L["Settings_Language"]</span>
+        @* One radio group: the main languages first, below them the machine-translated ones under a quiet title that
+           belongs to them (open, never folded). Each language is named in its own language. *@
+        <div class="lang-choice" role="radiogroup" aria-labelledby="lang-label">
+            <div class="segmented" style="--segment-min: 10rem">
+                @foreach (var culture in UiCultures.Primary)
+                {
+                    @LanguageButton(culture)
+                }
+            </div>
+            <div class="lang-choice__more" role="group" aria-labelledby="lang-more-label">
+                <span class="lang-choice__title" id="lang-more-label">@MoreTitle()</span>
+                <div class="segmented" style="--segment-min: 22rem">
+                    @foreach (var culture in UiCultures.MachineTranslated)
+                    {
+                        @LanguageButton(culture)
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="list-row list-row--stack">
+        <span class="field__label" id="theme-label">@L["Settings_Theme"]</span>
+        <div class="segmented" style="--segment-min: 13.5rem" role="radiogroup" aria-labelledby="theme-label">
+            @foreach (var theme in Enum.GetValues<ThemeChoice>())
+            {
+                var selected = preferences.Theme == theme;
+                <button type="button" class="choice" role="radio" aria-checked="@selected.ToString().ToLowerInvariant()"
+                        @onclick="() => SetThemeAsync(theme)">
+                    <span>@L[$"Theme_{theme}"]</span>
+                    @if (theme == AppPreferences.RecommendedTheme)
+                    {
+                        <span class="badge">@L["Common_Recommended"]</span>
+                    }
+                </button>
+            }
+        </div>
+    </div>
+
+    <label class="list-row toggle-row toggle-row--split">
+        <span>@L["Settings_LargeText"]</span>
+        <input type="checkbox" role="switch" checked="@preferences.LargeText" @key="SaveFailures"
+               @onchange="e => SetLargeTextAsync((bool)e.Value!)" />
+    </label>
+</div>
+
+@code {
+    private RenderFragment LanguageButton(string culture) => __builder =>
+    {
+        var selected = CultureState.Current.Name == culture;
+        <button type="button" class="choice" role="radio" aria-checked="@selected.ToString().ToLowerInvariant()"
+                @onclick="() => SetCultureAsync(culture)">
+            @LanguageName(L[UiCultures.LanguageKey(culture)].Value)
+        </button>
+    };
+
+    /// <summary>
+    /// "Bosanski / Hrvatski / Srpski" may wrap inside its pill, only after a slash: each name keeps its slash
+    /// (no-break space before it), the space after a slash is the only break.
+    /// </summary>
+    private static RenderFragment LanguageName(string name) => __builder =>
+    {
+        var parts = name.Split(" / ");
+        <span class="lang-choice__name">
+            @for (var i = 0; i < parts.Length; i++)
+            {
+                if (i > 0)
+                {
+                    @(" ")
+                }
+                <span class="lang-choice__part">@(i < parts.Length - 1 ? parts[i] + "\u00A0/" : parts[i])</span>
+            }
+        </span>
+    };
+
+    /// <summary>"Weitere Sprachen · maschinell übersetzt": each part keeps together, the line wraps only at the dot.</summary>
+    private RenderFragment MoreTitle() => __builder =>
+    {
+        var parts = L["Settings_LanguagesMore"].Value.Split(" · ");
+        for (var i = 0; i < parts.Length; i++)
+        {
+            if (i > 0)
+            {
+                @(" · ")
+            }
+            <span class="lang-choice__part">@parts[i]</span>
+        }
+    };
+
+    private Task SetCultureAsync(string culture) =>
+        TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { Culture = culture }));
+
+    private Task SetThemeAsync(ThemeChoice theme) =>
+        TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { Theme = theme }));
+
+    private Task SetLargeTextAsync(bool largeText) =>
+        TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { LargeText = largeText }));
+}

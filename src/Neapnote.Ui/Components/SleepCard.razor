@@ -1,0 +1,63 @@
+@inherits CheckInCardBase<SleepPayload>
+@using Neapnote.Core.Entries
+@using Neapnote.Core.Health
+@using Neapnote.Ui.Health
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    <EmojiScale Label="@L["Sleep_Quality"]" Value="Payload.Quality"
+                ValueChanged="v => Update(Payload with { Quality = v })" />
+    @if (Level >= DetailLevel.Standard)
+    {
+        <ScaleSlider Label="@L["Sleep_DurationMinutes"]" Value="Payload.DurationMinutes" Min="0" Max="@MaxMinutes"
+                     Step="15" Format="FormatDuration"
+                     ValueChanged="v => Update(Payload with { DurationMinutes = v })" />
+    }
+    @if (Level >= DetailLevel.Detailed)
+    {
+        <NumberField Label="@L["Sleep_Awakenings"]" Help="@Field("awakenings").HelpKey" Value="Payload.Awakenings"
+                     Min="ValueRanges.Awakenings.Min" Max="ValueRanges.Awakenings.Max" FirstValue="1"
+                     ValueChanged="v => Update(Payload with { Awakenings = v })" />
+    }
+    <HealthReadout Day="Day" Origin="d => d.Sleep?.Origin">
+        <Value>@HealthText.Span(context.Sleep!.Asleep, L)</Value>
+        <Details>
+            @if (Level >= DetailLevel.Standard)
+            {
+                var sleep = context.Sleep!;
+                if (sleep.HasStages)
+                {
+                    @* Each stage stays in one piece when the line wraps. *@
+                    var stages = HealthText.Stages(sleep.Stages, L);
+                    <p class="health-readout__detail">
+                        @for (var i = 0; i < stages.Count; i++)
+                        {
+                            @(i > 0 ? " · " : null)<span class="health-readout__part">@stages[i]</span>
+                        }
+                    </p>
+                }
+
+                var minutes = Minutes(sleep.Asleep);
+                if (Payload.DurationMinutes is null && minutes is > 0 and <= MaxMinutes)
+                {
+                    <button type="button" class="button button--ghost health-readout__take"
+                            @onclick="() => Update(Payload with { DurationMinutes = minutes })">@L["Sleep_TakeOverDuration"]</button>
+                }
+            }
+        </Details>
+    </HealthReadout>
+</ModuleCard>
+
+@code {
+    private const int MaxMinutes = 14 * 60;
+
+    protected override ModuleId Module => ModuleId.Sleep;
+
+    private static FieldDefinition Field(string key) => ModuleCatalog.Get(ModuleId.Sleep).FindField(key)!;
+
+    private static int Minutes(TimeSpan span) => (int)Math.Round(span.TotalMinutes);
+
+    private string FormatDuration(int minutes) =>
+        minutes % 60 == 0
+            ? L["Duration_Hours", minutes / 60].Value
+            : L["Duration_HoursMinutes", minutes / 60, minutes % 60].Value;
+}

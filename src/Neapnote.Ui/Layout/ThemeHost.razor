@@ -1,0 +1,87 @@
+@using System.Diagnostics
+@using Microsoft.Extensions.Logging
+@using Neapnote.Ui.Theme
+@inject CultureService Culture
+@inject IAppSettingsService Settings
+@inject WallpaperImageStore Pictures
+@inject ShellAppearance Appearance
+@inject ILogger<ThemeHost> Logger
+
+@code {
+    private int _pictureVersion;
+    private int _appliedPicture = -1;
+    private bool _hasPicture;
+    private bool _subscribed;
+
+    protected override void OnInitialized()
+    {
+        Pictures.Changed += OnPictureChanged;
+        _subscribed = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var preferences = Settings.Current.Preferences;
+        var lang = Culture.Current.Name;
+        var started = Stopwatch.GetTimestamp();
+        try
+        {
+            // The look first, the picture after: decrypting it must not keep the page in the wrong theme. On the start
+            // StartupGate has already set these values, then nothing is sent.
+            await Appearance.ApplyAsync(AppearanceValues.From(preferences, lang, _hasPicture));
+            var applied = Stopwatch.GetTimestamp();
+
+            // Loaded also while a gradient is chosen: the settings show it as a thumbnail, and it is back with one tap.
+            var picture = await LoadPictureAsync();
+            var pictureKey = picture is null ? 0 : _pictureVersion + 1;
+            var first = _appliedPicture < 0;
+            if (pictureKey != _appliedPicture)
+            {
+                await Appearance.SetPictureAsync(picture);
+                _appliedPicture = pictureKey;
+                _hasPicture = picture is not null;
+            }
+
+            // "Own picture" switches on only once the picture is there (and off when it went away).
+            await Appearance.ApplyAsync(AppearanceValues.From(preferences, lang, _hasPicture));
+            await Appearance.SetPictureDimAsync(preferences.WallpaperDim);
+            if (first)
+            {
+                AppearanceLog.FirstApplied(Logger, Ms(started, applied), Ms(applied, Stopwatch.GetTimestamp()));
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; nothing left to style.
+        }
+    }
+
+    private static long Ms(long from, long to) => (long)Stopwatch.GetElapsedTime(from, to).TotalMilliseconds;
+
+    private async Task<byte[]?> LoadPictureAsync()
+    {
+        try
+        {
+            return await Pictures.GetAsync();
+        }
+        catch (Exception ex)
+        {
+            WallpaperLog.LoadFailed(Logger, ex.GetType().Name);
+            return null;
+        }
+    }
+
+    private void OnPictureChanged()
+    {
+        Interlocked.Increment(ref _pictureVersion);
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (_subscribed)
+        {
+            Pictures.Changed -= OnPictureChanged;
+        }
+    }
+}

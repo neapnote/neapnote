@@ -1,0 +1,46 @@
+@* A single choice from a fixed list. Nothing is chosen at first; a tap on the chosen option keeps it and only
+   Reset clears, like the yes/no field. *@
+<div class="choice-field">
+    <span class="choice-field__label" id="@_id">@Label</span>
+    <div class="choice-field__controls">
+        <div class="segmented choice-field__choices" role="radiogroup" aria-labelledby="@_id">
+            @foreach (var option in Options)
+            {
+                var current = option.Id;
+                <button type="button" class="choice" role="radio" aria-checked="@(Value == current ? "true" : "false")"
+                        data-help="@option.HelpKey" @onclick="() => SetAsync(current)">@L[option.LabelKey]</button>
+            }
+        </div>
+        <button type="button" class="icon-button" disabled="@(Value is null)" aria-label="@L["Common_Reset"]"
+                @onclick="() => SetAsync(null)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+    </div>
+</div>
+
+@code {
+    private readonly string _id = "choice-" + Guid.NewGuid().ToString("N");
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<string?> ValueChanged { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<CatalogItem> Options { get; set; } = [];
+
+    private Task SetAsync(string? value)
+    {
+        if (value == Value)
+        {
+            return Task.CompletedTask;
+        }
+
+        Value = value;
+        return ValueChanged.InvokeAsync(value);
+    }
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Neapnote.Core\Neapnote.Core.csproj" />
+    <ProjectReference Include="..\Neapnote.Data\Neapnote.Data.csproj" />
+    <ProjectReference Include="..\Neapnote.DevTools\Neapnote.DevTools.csproj" />
+    <ProjectReference Include="..\Neapnote.Ui\Neapnote.Ui.csproj" />
+  </ItemGroup>
+
+</Project>

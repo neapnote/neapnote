@@ -1,0 +1,146 @@
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Health
+@using Neapnote.Core.Platform
+@using Neapnote.Ui.Health
+@inject HealthDayService Days
+@inject HealthSyncCoordinator Sync
+@inject IHealthDataSource Source
+@inject ILogger<HealthReadout> Logger
+@* The values Health Connect has for the day, under a card's own input: read only, quiet, and absent
+   without data. While a long sync runs and the day has nothing yet, the same place says that values are being read,
+   or, while every day value is computed again, that they are being prepared; after a longer wait that this can take
+   a while. *@
+
+@if (_day is { } day && Origin(day) is { } origin)
+{
+    <div class="health-readout">
+        <p class="health-readout__line">
+            <span class="health-readout__source">@L["Health_ReadoutSource", Source.GetSourceName(origin) ?? L["Health_UnknownApp"].Value]</span>
+            <span class="health-readout__value">@Value(day)</span>
+        </p>
+        @Details?.Invoke(day)
+    </div>
+}
+else if (_reading)
+{
+    <p class="health-readout health-readout--reading" role="status">
+        <span class="health-readout__spinner" aria-hidden="true"></span>@HealthWaitText.For(L, Sync.IsPreparing, _long)
+    </p>
+}
+
+@code {
+    private HealthDay? _day;
+    private DateOnly? _loadedDay;
+    private bool _reading;
+    private bool _long;
+    private int _run;
+    private bool _disposed;
+
+    [Parameter, EditorRequired]
+    public DateOnly Day { get; set; }
+
+    /// <summary>The source of what the card shows, or <c>null</c> when the day has none of it (nothing is shown).</summary>
+    [Parameter, EditorRequired]
+    public Func<HealthDay, string?> Origin { get; set; } = _ => null;
+
+    [Parameter, EditorRequired]
+    public RenderFragment<HealthDay> Value { get; set; } = _ => _ => { };
+
+    /// <summary>Further lines and actions below the value.</summary>
+    [Parameter]
+    public RenderFragment<HealthDay>? Details { get; set; }
+
+    /// <summary>
+    /// How long a sync must run before the hint shows: a usual sync takes about a second and should not flash it.
+    /// </summary>
+    [Parameter]
+    public TimeSpan HintDelay { get; set; } = TimeSpan.FromSeconds(1.5);
+
+    /// <summary>How long a sync must run before the hint adds that it can take a while.</summary>
+    [Parameter]
+    public TimeSpan LongHintDelay { get; set; } = HealthWaitText.LongAfter;
+
+    protected override void OnInitialized()
+    {
+        Sync.Started += OnSyncStarted;
+        Sync.Completed += OnSyncCompleted;
+        if (Sync.IsRunning)
+        {
+            StartHints();
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_loadedDay != Day)
+        {
+            _loadedDay = Day;
+            await LoadAsync();
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        var day = Day;
+        try
+        {
+            var loaded = await Days.GetDayAsync(day);
+            if (day == Day && !_disposed)
+            {
+                _day = loaded;
+            }
+        }
+        catch (Exception ex)
+        {
+            // Nothing to show is the quiet answer; only the type is logged.
+            HealthReadoutLog.LoadFailed(Logger, ex.GetType().Name);
+        }
+    }
+
+    private void OnSyncStarted() => _ = InvokeAsync(StartHints);
+
+    private void StartHints()
+    {
+        var run = ++_run;
+        _long = false;
+        _ = ShowHintLaterAsync(run);
+        _ = MarkLongLaterAsync(run);
+    }
+
+    private void OnSyncCompleted() => _ = InvokeAsync(async () =>
+    {
+        _run++;
+        _reading = false;
+        _long = false;
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    private async Task ShowHintLaterAsync(int run)
+    {
+        await Task.Delay(HintDelay);
+        if (!_disposed && run == _run && Sync.IsRunning)
+        {
+            _reading = true;
+            StateHasChanged();
+        }
+    }
+
+    private async Task MarkLongLaterAsync(int run)
+    {
+        await Task.Delay(LongHintDelay);
+        if (!_disposed && run == _run && Sync.IsRunning)
+        {
+            _long = true;
+            StateHasChanged();
+        }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        _disposed = true;
+        Sync.Started -= OnSyncStarted;
+        Sync.Completed -= OnSyncCompleted;
+        base.Dispose(disposing);
+    }
+}

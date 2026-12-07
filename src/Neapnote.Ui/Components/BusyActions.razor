@@ -1,0 +1,31 @@
+@* Buttons that give way to a wait line while their action runs (deleting the read values): the buttons stay in the
+   layout, invisible and unreachable (inert), so nothing below moves; the line stands where they were. After
+   LongAfter it adds that it can take a while. data-busy makes the system back button stay
+   (BackNavigation). The status line is always there, so screen readers hear when it fills. *@
+<div class="busy-actions@(Busy ? " busy-actions--busy" : "")" data-busy="@(Busy ? "" : null)">
+    <div class="busy-actions__buttons @ButtonsClass" inert="@Busy">
+        @ChildContent
+    </div>
+    <WaitLine Active="Busy" Text="@Text" LongAfter="LongAfter" Class="busy-actions__wait" />
+</div>
+
+@code {
+    /// <summary>Whether the action runs; the buttons give way to the wait line.</summary>
+    [Parameter]
+    public bool Busy { get; set; }
+
+    /// <summary>What happens, e.g. "Deleting the values."</summary>
+    [Parameter]
+    public string Text { get; set; } = "";
+
+    /// <summary>After this long the line adds "This can take a while."</summary>
+    [Parameter]
+    public TimeSpan LongAfter { get; set; } = HealthWaitText.LongAfter;
+
+    /// <summary>The class that lays out the buttons (as without this wrapper).</summary>
+    [Parameter]
+    public string? ButtonsClass { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

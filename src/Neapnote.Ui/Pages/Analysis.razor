@@ -1,0 +1,108 @@
+@page "/analysis"
+@using System.Diagnostics
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Analysis
+@using Neapnote.Core.Entries
+@using Neapnote.Core.Platform
+@using Neapnote.Ui.Analysis
+@inject AnalysisService Service
+@inject CrashService Crashes
+@inject CrashText CrashTexts
+@inject IClock Clock
+@inject IAppSettingsService Settings
+@inject ILogger<Analysis> Logger
+
+<PageTitle>@L["Nav_Analysis"]</PageTitle>
+
+<main class="page">
+    <h1 id="analysis-title" tabindex="-1">@L["Nav_Analysis"]</h1>
+
+    <div class="analysis-disclaimer" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.6v.2" /></svg>
+        <p>@L["Analysis_Disclaimer"]</p>
+    </div>
+    <a class="button button--quiet analysis-method-link" href="analysis/method">
+        @L["AnalysisMethod_Title"]
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+    </a>
+
+    @if (_failed)
+    {
+        <p class="field-error" role="alert">@L["Analysis_LoadFailed"]</p>
+        <button type="button" class="button" @onclick="LoadAsync">@L["Analysis_Retry"]</button>
+    }
+    else if (_run is { } run)
+    {
+        <AnalysisView Run="run" Text="TextFor()" Reviews="_reviews" />
+    }
+    else
+    {
+        <WaitLine Active="true" Text="@L["Analysis_Loading"]" ShowAfter="ShowWaitAfter" Class="analysis-wait" />
+    }
+    <BackToTop HeadingId="analysis-title" />
+</main>
+
+@code {
+    /// <summary>A quick answer shows no spinner.</summary>
+    public static readonly TimeSpan ShowWaitAfter = TimeSpan.FromMilliseconds(500);
+
+    private AnalysisRun? _run;
+    private IReadOnlyList<CrashReviewItem> _reviews = [];
+    private bool _failed;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _failed = false;
+        _run = null;
+        var start = Stopwatch.GetTimestamp();
+        try
+        {
+            // All crashes are one shared load (CrashService); the review only needs their rows.
+            var runTask = Service.RunAsync();
+            var crashesTask = Crashes.GetAllAsync();
+            await Task.WhenAll(runTask, crashesTask);
+            var run = await runTask;
+            Log(run, (long)Stopwatch.GetElapsedTime(start).TotalMilliseconds);
+            _reviews = ReviewItems(run.Result.CrashReviews, (await crashesTask).Crashes);
+            _run = run;
+        }
+        catch (Exception ex)
+        {
+            AnalysisLog.Failed(Logger, ex.GetType().Name);
+            _failed = true;
+        }
+    }
+
+    private void Log(AnalysisRun run, long elapsedMs)
+    {
+        if (run.FromCache)
+        {
+            AnalysisLog.CacheHit(Logger, elapsedMs);
+            return;
+        }
+
+        var stats = run.Stats;
+        AnalysisLog.Loaded(Logger, stats.Entries, run.SkippedEntries, stats.HealthDays, stats.LoadMs);
+        AnalysisLog.Computed(Logger, stats.Features, stats.Hypotheses, stats.FeaturesMs, stats.StatisticsMs);
+        AnalysisLog.Reviewed(Logger, stats.ReviewCrashes, stats.ReviewMs);
+    }
+
+    /// <summary>Each review with the crashes that began on its day; a day without a readable crash is left out.</summary>
+    private IReadOnlyList<CrashReviewItem> ReviewItems(IReadOnlyList<CrashReview> reviews, IReadOnlyList<Entry> crashes)
+    {
+        var (now, zone) = (Clock.UtcNow, Clock.LocalTimeZone);
+        var byDay = crashes
+            .Select(c => (Crash: c, Span: CrashSpans.Of(CrashService.PayloadOf(c), now, zone)))
+            .OrderBy(c => CrashService.PayloadOf(c.Crash).StartUtc)
+            .ToLookup(c => c.Span.FirstDay);
+        return reviews
+            .Where(r => byDay[r.StartDay].Any())
+            .Select(r => new CrashReviewItem(r, byDay[r.StartDay].Select(c => CrashTexts.DatedRow(c.Crash)).ToList(),
+                byDay[r.StartDay].Any(c => c.Span.Running)))
+            .ToList();
+    }
+
+    private AnalysisText TextFor() => new(L, UiCulture, Settings.Current);
+}

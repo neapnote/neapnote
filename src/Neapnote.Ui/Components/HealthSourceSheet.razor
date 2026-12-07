@@ -1,0 +1,121 @@
+@inject IJSRuntime Js
+@* Source choice for one Health Connect kind: "automatic" or one of the apps that wrote data.
+   Render it only while it should be open; it opens itself and reports OnClosed when it goes away. *@
+<dialog class="sheet" @ref="_dialog" aria-labelledby="@_titleId" @onclick="CloseAsync" @onclose="NotifyClosedAsync">
+    <div class="sheet__body" @onclick:stopPropagation>
+        <h2 id="@_titleId">@L["Health_SourceTitle", Title]</h2>
+        <div class="list-group" role="radiogroup" aria-labelledby="@_titleId">
+            <button type="button" class="list-row" role="radio" aria-checked="@Bool(Selected is null)"
+                    @onclick="() => ChooseAsync(null)">
+                <span>
+                    <span class="choice-title">@L["Health_Automatic"]</span>
+                    <span class="choice-note">@L["Health_SourceAutomaticNote"]</span>
+                </span>
+            </button>
+            @foreach (var source in Sources)
+            {
+                <button type="button" class="list-row" role="radio" aria-checked="@Bool(Selected == source.Origin)"
+                        @onclick="() => ChooseAsync(source.Origin)">
+                    <span>
+                        <span class="choice-title" translate="no">@source.Name</span>
+                        <span class="choice-note">@(source.Days == 1 ? L["Health_SourceDaysOne"] : L["Health_SourceDays", source.Days])</span>
+                    </span>
+                </button>
+            }
+        </div>
+        <p class="choice-note">@L["Health_SourceChangeNote"]</p>
+        <button type="button" class="button button--text" @onclick="CloseAsync">@L["Common_Close"]</button>
+    </div>
+</dialog>
+
+@code {
+    private readonly string _titleId = "sheet-" + Guid.NewGuid().ToString("N");
+    private ElementReference _dialog;
+    private IJSObjectReference? _module;
+    private bool _closing;
+
+    /// <summary>The kind's display name.</summary>
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<HealthSourceOption> Sources { get; set; } = [];
+
+    /// <summary>The chosen origin; <c>null</c> is "automatic".</summary>
+    [Parameter]
+    public string? Selected { get; set; }
+
+    [Parameter]
+    public EventCallback<string?> OnChosen { get; set; }
+
+    [Parameter]
+    public EventCallback OnClosed { get; set; }
+
+    private static string Bool(bool value) => value ? "true" : "false";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/dialog.js");
+            await _module.InvokeVoidAsync("open", _dialog);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; nothing left to show.
+        }
+    }
+
+    private async Task ChooseAsync(string? origin)
+    {
+        await OnChosen.InvokeAsync(origin);
+        await CloseAsync();
+    }
+
+    private async Task CloseAsync()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("close", _dialog);
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+
+        await NotifyClosedAsync();
+    }
+
+    /// <summary>Closing through <c>close()</c> also raises the browser's close event; the parent hears about it once.</summary>
+    private async Task NotifyClosedAsync()
+    {
+        if (_closing)
+        {
+            return;
+        }
+
+        _closing = true;
+        await OnClosed.InvokeAsync();
+    }
+
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+    }
+}

@@ -1,0 +1,88 @@
+<section>
+<h2 id="summary">At a glance</h2>
+<p>neapnote has no server, no account, no ads and no tracking. The app has no permission to access the internet. What you enter stays on your device, its content encrypted. Whoever develops neapnote receives none of your data.</p>
+</section>
+<section>
+<h2 id="data">What data neapnote processes</h2>
+<ul>
+<li>Your entries in the modules you have turned on, including your own options and notes</li>
+<li>Your settings, for example language, modules and the time of the reminder</li>
+<li>Your own background image, if you choose one</li>
+<li>Only if you turn it on: values from Health Connect (see below)</li>
+</ul>
+</section>
+<section>
+<h2 id="storage">Where the data is kept and how it is protected</h2>
+<p>The data is kept in a database in the app's private storage, which other apps cannot access. The content of your entries, the values from Health Connect and the values of your settings are encrypted (AES-GCM). The key is protected by Android's key store (Android Keystore).</p>
+<p>Not encrypted is the information the app needs to keep things in order: the day, the name of the module, points in time and internal identifiers, and for values from Health Connect also the kind of value and the app it came from. From this it is possible to tell on which days you filled in which module, for example a crash, but not what you entered. The time of the reminder and the chosen language are not encrypted either, so that the reminder and the start screen work without decryption. This information, too, is kept only in the app's private storage.</p>
+<p>neapnote does not take part in Android's cloud backup or in the transfer to a new device. To move to a new device, use the app's own backup.</p>
+</section>
+<section>
+<h2 id="health-connect">Health Connect</h2>
+<p>Health Connect is a part of Android where apps and devices store health and fitness values. neapnote reads from it only if you turn it on in the settings and allow access, only the kinds you allow, and only for modules you use. neapnote reads heart values while “Read heart values” is on. It is preselected, and you can turn it off.</p>
+<p>Values are read when you open the app, when you return to the app after at least 30 minutes and when you tap, never in the background. The first time, it reads the last 30 days, after that the changes. Values that have been read stay stored until you delete them. neapnote never writes anything to Health Connect and does not read free text such as titles or notes.</p>
+<table>
+<thead>
+<tr><th>Data</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr data-kinds="sleepSession"><td>Sleep (duration and stages)</td><td>neapnote reads sleep sessions to show sleep duration and stages on the “Sleep” card, in the history and in the analysis alongside your entries.</td></tr>
+<tr data-kinds="steps wheelchairPushes exerciseSession distance elevationGained floorsClimbed activeCaloriesBurned"><td>Steps, wheelchair pushes, workouts, distance, elevation gained, floors climbed, active calories</td><td>neapnote reads these values to show your activity in the history, steps and active minutes also on the “Movement” card, and to place them alongside your entries in the analysis.</td></tr>
+<tr data-kinds="heartRate restingHeartRate heartRateVariabilityRmssd"><td>Heart rate, resting heart rate, heart rate variability</td><td>neapnote reads these values to show them in the history and in the analysis alongside your entries and crashes.</td></tr>
+<tr data-kinds="nutrition"><td>Nutrition (energy eaten only)</td><td>neapnote reads this value to show it in the history and in the analysis alongside your entries.</td></tr>
+<tr data-kinds="hydration"><td>Hydration</td><td>neapnote reads this value to show it on the “Fluids &amp; salt” card, in the history and in the analysis.</td></tr>
+</tbody>
+</table>
+<p>The use of values from Health Connect complies with the Health Connect policies, including the Limited Use requirements.</p>
+<p>You can withdraw access at any time in neapnote or in Health Connect. “Switch off and delete values” removes the values that have been read from neapnote's database. Your entries remain.</p>
+</section>
+<section>
+<h2 id="leaving">When data leaves the device</h2>
+<p>Only when you start it:</p>
+<ul>
+<li><strong>Backup:</strong> a file encrypted with your passphrase. It contains your entries and settings and, if there are any, the values from Health Connect (all daily values, individual measurements of the last 12 months). Where you save it or with whom you share it is up to you.</li>
+<li><strong>Report (print, PDF) and table (CSV):</strong> not encrypted, because they are meant to be readable for you or your doctor. They can contain daily values from Health Connect. When printing and with “Save as PDF”, Android's print service holds the job until it is finished.</li>
+</ul>
+<p>As soon as you save or share a file, the rules of the place or app you choose apply to it. What you later delete in neapnote remains in files you saved or shared before.</p>
+</section>
+<section>
+<h2 id="copies">Copies in the app and deleting</h2>
+<p>In some cases neapnote keeps additional copies in the app's private storage:</p>
+<ul>
+<li><strong>Safety copy before restoring a backup:</strong> Before a backup replaces your data or is merged with it, neapnote saves the previous state of the database, encrypted just like the database itself. It also contains entries you delete afterwards. There is at most one such copy. It is deleted when you start the app 7 days after the restore, at the next restore of a backup, and when you delete the values from Health Connect.</li>
+<li><strong>Archive after a key error:</strong> If neapnote can no longer decrypt the database and you choose “Start over…”, the old database is set aside. It is encrypted with a key the app no longer has. At most three such archives are kept. At the next “Start over…” the oldest one is deleted. There is no time limit.</li>
+<li><strong>Unreadable settings:</strong> If neapnote can no longer read a setting and you reset it to its default, the old value is kept, encrypted. At most three such values are kept. The next time, the oldest one is deleted.</li>
+<li><strong>Shared files:</strong> When you share a backup, a report as a PDF or a table as a CSV file, the file stays briefly in the app's storage so that the app you chose can read it. It is deleted at the next start of neapnote or the next share.</li>
+<li><strong>Log:</strong> neapnote keeps a log of what happens technically. It contains only identifiers, counts, durations and types of errors, no health data. It is overwritten continuously and never grows beyond 768 KiB.</li>
+</ul>
+<p>When you delete an entry or values, neapnote removes them from the database file. Remnants can stay on the storage chip for a while until it overwrites that spot. They are protected by Android's encryption. A deleted entry can remain in the database journal until the next start of the app, its content encrypted.</p>
+<p>Uninstalling or “Clear app data” removes everything above from the app's storage. For remnants on the storage chip, the same applies as for deleting. Files you exported (backups, reports, CSV) stay where you saved them.</p>
+</section>
+<section>
+<h2 id="permissions">Permissions</h2>
+<ul>
+<li><strong>Notifications:</strong> for the daily reminder, if you turn it on. It is scheduled on the device and contains no health data.</li>
+<li><strong>Run at startup:</strong> so that the reminder is scheduled again after the device restarts.</li>
+<li><strong>Health Connect:</strong> reading the kinds above, only with your permission.</li>
+</ul>
+<p>neapnote has no permission for the internet, location, contacts, camera or microphone.</p>
+<p>If you tap an address in the app, your browser or your mail app opens it; neapnote itself sends nothing.</p>
+</section>
+<section>
+<h2 id="responsibility">Your responsibility</h2>
+<p>You are responsible for your own entries and backups. If the device or the app data is lost, entries can only be restored from a backup and its passphrase. Anyone using your unlocked device can open neapnote. The app has no lock of its own.</p>
+</section>
+<section>
+<h2 id="google-play">Google Play</h2>
+<p>When you install or update neapnote through Google Play, Google processes data under its own rules. neapnote has no influence on this.</p>
+</section>
+<section>
+<h2 id="rights">Your rights and contact</h2>
+<p>No data reaches neapnote from the app. So there is nothing to give information about or to delete. You can do that yourself in the app at any time.</p>
+<p>If you write to neapnote@proton.me, your address and your message are used only to reply. Please do not send any health data. For such a message you have the right of access, rectification and erasure, and you can lodge a complaint with the Austrian Data Protection Authority.</p>
+<p>Information about the controller: neapnote.github.io/disclosure</p>
+</section>
+<section>
+<h2 id="changes">Changes</h2>
+<p>A new version comes with an update of the app. Last updated: 6 December 2026</p>
+</section>

@@ -1,0 +1,68 @@
+@using Neapnote.Core.Analysis
+@* The hidden features at the bottom of /analysis, folded like a details row: why they are missing, and one
+   "Show" per feature (as on /settings/tags). Stored keys without a current feature stay here; keys without a name are
+   numbered and come last, so every line and label reads differently. *@
+<section class="hidden-features" aria-label="@Title">
+    <button type="button" class="button button--quiet hidden-features__toggle" aria-expanded="@(_open ? "true" : "false")"
+            aria-controls="@_bodyId" @ref="_toggle" @onclick="() => _open = !_open">
+        <span>@Title</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </button>
+    @if (_open)
+    {
+        <div class="hidden-features__body" id="@_bodyId">
+            <p>@L["Analysis_HiddenFeaturesText"]</p>
+            <ul>
+                @foreach (var line in Lines)
+                {
+                    <li @key="line.Key">
+                        <span>@Text.ListName(line.Name)</span>
+                        <button type="button" class="button button--text" aria-label="@Text.ShowLabel(line.Name)"
+                                @onclick="() => OnShow.InvokeAsync(line.Key)">@L["Analysis_Show"]</button>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+</section>
+
+@code {
+    private readonly string _bodyId = "hidden-features-" + Guid.NewGuid().ToString("N");
+    private ElementReference _toggle;
+    private bool _open;
+
+    /// <summary>The stored keys (<see cref="Neapnote.Core.Settings.AppPreferences.HiddenAnalysisFeatures"/>).</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<string> Keys { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback<string> OnShow { get; set; }
+
+    private string Title => L["Analysis_HiddenFeatures", Keys.Count].Value;
+
+    /// <summary>Named features by name; the ones without a name after them, numbered in key order.</summary>
+    internal IReadOnlyList<(string Key, string Name)> Lines
+    {
+        get
+        {
+            var named = Keys.Select(k => (Key: k, Name: Text.InlineName(k))).ToList();
+            var compare = StringComparer.Create(Text.Culture, ignoreCase: true);
+            return named.Where(n => n.Name is not null).Select(n => (n.Key, Name: n.Name!)).OrderBy(n => n.Name, compare)
+                .ThenBy(n => n.Key, StringComparer.Ordinal)
+                .Concat(named.Where(n => n.Name is null).OrderBy(n => n.Key, StringComparer.Ordinal)
+                    .Select((n, i) => (n.Key, Name: Text.UnnamedInline(i + 1))))
+                .ToList();
+        }
+    }
+
+    /// <summary>"Show hidden features" on the empty state: opens the list and moves the focus (and the view) to it.</summary>
+    public async Task OpenAsync()
+    {
+        _open = true;
+        StateHasChanged();
+        await FocusSafely.FocusAsync(_toggle);
+    }
+}

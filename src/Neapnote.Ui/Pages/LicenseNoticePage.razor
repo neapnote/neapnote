@@ -1,0 +1,40 @@
+@page "/settings/about/licenses/{Name}"
+@using Neapnote.Ui.Legal
+@* One long licence text: the licence of the app or the notice of a component, unchanged in its words but reflowed to
+   the width of the screen. Only names from the list of notices are looked up; any other name shows a short line. *@
+
+<PageTitle>@(Title ?? L["About_Licenses"])</PageTitle>
+
+<main class="page licenses">
+    <a class="button button--quiet" href="settings/about/licenses">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    @if (Text is null)
+    {
+        <h1>@L["About_Licenses"]</h1>
+        <p class="licenses__unknown">@L["Licenses_UnknownNotice"]</p>
+    }
+    else
+    {
+        <h1 lang="en">@Title</h1>
+        <p class="muted licenses__source">@Source</p>
+        <pre class="licenses__notice" lang="en">@Text</pre>
+    }
+</main>
+
+@code {
+    /// <summary>The name of the notice, or <see cref="ThirdPartyNotices.AppLicense"/> for the licence of the app.</summary>
+    [Parameter]
+    public string Name { get; set; } = "";
+
+    private string? Text => ThirdPartyNotices.Text(Name);
+
+    private bool IsApp => Name == ThirdPartyNotices.AppLicense;
+
+    private string? Title => IsApp
+        ? L["App_Name"]
+        : ThirdPartyNotices.Notices.Where(n => n.Name == Name).Select(n => n.Title).FirstOrDefault();
+
+    private string Source => IsApp ? L["Licenses_AppLicenseName"] : $"{Name}.txt";
+}

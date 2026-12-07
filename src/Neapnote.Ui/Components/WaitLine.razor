@@ -1,0 +1,87 @@
+@* A wait line for something that can take time: it appears after ShowAfter, so a quick
+   answer never flickers, and after LongAfter adds that it can take a while. The status element is always there, so
+   screen readers hear when it fills. The spinner turns only without prefers-reduced-motion (app.css). *@
+<p class="@Class" role="status">
+    @if (_visible)
+    {
+        <span class="health-readout__spinner" aria-hidden="true"></span><span>@(_long ? $"{Text} {L["Health_TakesAWhile"]}" : Text)</span>
+    }
+</p>
+
+@code {
+    private bool _visible;
+    private bool _long;
+    private bool _wasActive;
+    private CancellationTokenSource? _wait;
+
+    /// <summary>Whether something is being waited for.</summary>
+    [Parameter]
+    public bool Active { get; set; }
+
+    /// <summary>What happens, e.g. "Your entries are being analysed …".</summary>
+    [Parameter]
+    public string Text { get; set; } = "";
+
+    /// <summary>The line stays empty this long; zero shows it at once.</summary>
+    [Parameter]
+    public TimeSpan ShowAfter { get; set; } = TimeSpan.Zero;
+
+    /// <summary>After this long (from the start) the line adds "This can take a while."</summary>
+    [Parameter]
+    public TimeSpan LongAfter { get; set; } = HealthWaitText.LongAfter;
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Active == _wasActive)
+        {
+            return;
+        }
+
+        _wasActive = Active;
+        _wait?.Cancel();
+        _wait?.Dispose();
+        _wait = null;
+        _long = false;
+        _visible = Active && ShowAfter <= TimeSpan.Zero;
+        if (Active)
+        {
+            var wait = _wait = new CancellationTokenSource();
+            if (!_visible)
+            {
+                After(ShowAfter, wait.Token, () => _visible = true);
+            }
+
+            After(LongAfter, wait.Token, () => _long = true);
+        }
+    }
+
+    private void After(TimeSpan delay, CancellationToken token, Action change) =>
+        _ = Task.Delay(delay, token).ContinueWith(t =>
+        {
+            if (!t.IsCanceled)
+            {
+                _ = InvokeAsync(() =>
+                {
+                    if (!token.IsCancellationRequested)
+                    {
+                        change();
+                        StateHasChanged();
+                    }
+                });
+            }
+        }, TaskScheduler.Default);
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _wait?.Cancel();
+            _wait?.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
+}

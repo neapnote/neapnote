@@ -1,0 +1,51 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@using Neapnote.Ui.Charts
+@using Neapnote.Ui.History
+@* Charts of the report, one block each: a margin column with the title and the figures (recorded
+   days, lowest, highest, mean; ReportFormat), the chart as wide as the sheet allows. The chart's own head (a button in
+   the app) is hidden by report.css; its summary sentence stays for screen readers. *@
+@foreach (var series in Series)
+{
+    var title = ReportFormat.Title(L[series.LabelKey].Value, series, L);
+    <div class="report-block report-row">
+        <div class="report-row__side">
+            <p class="report-row__title">@NoBreak(title)</p>
+            @if (series.Stats is { } stats)
+            {
+                <dl>
+                    <dt>@L["History_FactRecorded"]</dt>
+                    <dd>@L["History_FactRecordedValue", stats.Recorded, stats.Days]</dd>
+                    <dt>@L["History_FactLowest"]</dt>
+                    <dd>@ReportFormat.Value(stats.Min, series.Unit, Culture, L)</dd>
+                    <dt>@L["History_FactHighest"]</dt>
+                    <dd>@ReportFormat.Value(stats.Max, series.Unit, Culture, L)</dd>
+                    <dt>@L["History_FactAverage"]</dt>
+                    <dd>@ReportFormat.Mean(stats.Mean, series.Unit, Culture, L)</dd>
+                </dl>
+            }
+        </div>
+        @if (series is { Kind: SeriesKind.Line, Axis: not null })
+        {
+            <LineChart Series="series" Title="@title" Summary="@HistoryText.Summary(series, Culture, L)" Bands="Bands" Culture="Culture" />
+        }
+        else
+        {
+            <BarChart Series="series" Title="@title" Summary="@HistoryText.Summary(series, Culture, L)" Bands="Bands" Culture="Culture" />
+        }
+    </div>
+}
+
+@code {
+    /// <summary>"(0–10)" never breaks at its dash: word joiners on both sides.</summary>
+    private static string NoBreak(string title) => title.Replace("–", "\u2060–\u2060", StringComparison.Ordinal);
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ChartSeries> Series { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyList<ChartBand> Bands { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+}

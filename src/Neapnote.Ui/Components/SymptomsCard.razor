@@ -1,0 +1,93 @@
+@inherits CheckInCardBase<SymptomsPayload>
+@using Neapnote.Core.CheckIn
+@using Neapnote.Core.Entries
+@inject IAppSettingsService Settings
+@inject TagFavorites Favorites
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    @{
+        var options = Options();
+        var favorites = _favoriteIds.Where(options.ContainsKey).Select(id => options[id]).ToList();
+        var others = options.Values.Where(o => !o.Hidden && !_favoriteIds.Contains(o.Id)).ToList();
+        var hidden = options.Values.Where(o => o.Hidden).ToList();
+        var items = Payload.Items ?? [];
+    }
+    <TagPicker Label="@L["Symptoms_Items"]" AddLabel="@L["AddOwn_Symptom"]" Favorites="favorites" Others="others" HiddenOptions="hidden"
+               Selected="items.Select(i => i.TagId).ToList()" CollapseKey="@($"{Module}.{FieldKey}")"
+               OnToggle="ToggleAsync" OnRestore="RestoreAsync" CreateTag="CreateTagAsync" />
+
+    @foreach (var item in items)
+    {
+        var current = item;
+        var name = options.TryGetValue(current.TagId, out var option) ? option.Label : "";
+        var label = L["Symptoms_IntensityFor", name].Value;
+        <SelectedItem Name="@name" OnRemove="() => ToggleAsync(current.TagId)">
+            @if (Level == DetailLevel.Minimal)
+            {
+                <IntensityButtons Label="@label" Value="current.Intensity"
+                                  ValueChanged="v => SetIntensity(current.TagId, v)" />
+            }
+            else
+            {
+                <ScaleSlider Label="@label" Clearable="false" Value="current.Intensity" Min="Intensity.Range.Min" Max="Intensity.Range.Max"
+                             ValueChanged="v => SetIntensity(current.TagId, v)" />
+            }
+        </SelectedItem>
+    }
+</ModuleCard>
+
+@code {
+    private const string FieldKey = "items";
+
+    private IReadOnlyList<string> _favoriteIds = [];
+
+    protected override ModuleId Module => ModuleId.Symptoms;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        await Settings.EnsureLoadedAsync();
+        var visible = Options().Values.Where(o => !o.Hidden).Select(o => o.Id).ToList();
+        var order = await Favorites.LoadAsync(Day, Module, FieldKey, visible);
+        _favoriteIds = order.Favorites;
+    }
+
+    private Dictionary<string, TagOption> Options() =>
+        TagOptions.Build(Settings.Current, L, Module, FieldKey, ModuleCatalog.SymptomTags);
+
+    /// <summary>Shows a hidden tag again and selects it, as when it is newly created.</summary>
+    private async Task RestoreAsync(string id)
+    {
+        if (!await TrySaveAsync(() => Settings.SetTagHiddenAsync(Module, FieldKey, id, false)))
+        {
+            return;
+        }
+
+        if (!(Payload.Items ?? []).Any(i => i.TagId == id))
+        {
+            await ToggleAsync(id);
+        }
+    }
+
+    private Task ToggleAsync(string id)
+    {
+        var items = (Payload.Items ?? []).ToList();
+        if (items.RemoveAll(i => i.TagId == id) == 0)
+        {
+            items.Add(new SymptomItem { TagId = id });
+        }
+
+        Update(Payload with { Items = items });
+        return Task.CompletedTask;
+    }
+
+    private void SetIntensity(string id, int? value) =>
+        Update(Payload with
+        {
+            Items = (Payload.Items ?? []).Select(i => i.TagId == id ? i with { Intensity = value } : i).ToList(),
+        });
+
+    private Task<AddCustomTagResult> CreateTagAsync(string label, string? description) =>
+        Settings.AddCustomTagAsync(
+            Module, FieldKey, label, TagOptions.CatalogLabels(L, ModuleCatalog.SymptomTags), description);
+}

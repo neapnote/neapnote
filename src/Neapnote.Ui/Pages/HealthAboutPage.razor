@@ -1,0 +1,81 @@
+@page "/settings/health/about"
+@* "How Health Connect works", for people without technical background: Health Connect is part of
+   Android, neither neapnote's nor the devices'. A small diagram shows the way of the values (device → the device's
+   app → Health Connect → neapnote), then what it needs, what neapnote does, why values can be missing and how to
+   switch off. Worded for any device; Garmin is only an example. *@
+
+<PageTitle>@L["Health_AboutLink"]</PageTitle>
+
+<main class="page health-about">
+    <a class="button button--quiet" href="settings/health">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["Health_AboutLink"]</h1>
+    <p>@L["HealthAbout_Intro"]</p>
+
+    <ol class="health-flow" aria-label="@L["HealthAbout_FlowLabel"]">
+        <li class="health-flow__node">
+            <span class="health-flow__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="3" /><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3M12 10v2l1.5 1" /></svg>
+            </span>
+            <div>
+                <p class="health-flow__title">@L["HealthAbout_Device"]</p>
+                <p class="health-flow__text">@L["HealthAbout_DeviceDesc"]</p>
+            </div>
+        </li>
+        <li class="health-flow__group">
+            <span class="health-flow__phone">@L["HealthAbout_Phone"]</span>
+            <ol class="health-flow health-flow--phone">
+                <li class="health-flow__node">
+                    <span class="health-flow__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M8 13l2.5-3 2.5 4 3-5" /></svg>
+                    </span>
+                    <div>
+                        <p class="health-flow__title">@L["HealthAbout_DeviceApp"]</p>
+                        <p class="health-flow__text">@L["HealthAbout_DeviceAppDesc"]</p>
+                    </div>
+                </li>
+                <li class="health-flow__node health-flow__node--hc">
+                    <span class="health-flow__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z" /></svg>
+                    </span>
+                    <div>
+                        <p class="health-flow__title"><span translate="no">@L["Health_Title"]</span> <span class="badge">@L["HealthAbout_PartOfAndroid"]</span></p>
+                        <p class="health-flow__text">@L["HealthAbout_HcDesc"]</p>
+                    </div>
+                </li>
+                <li class="health-flow__node">
+                    <span class="health-flow__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z" /><path d="M9 11h6M9 15h4" /></svg>
+                    </span>
+                    <div>
+                        <p class="health-flow__title" translate="no">@L["App_Name"]</p>
+                        <p class="health-flow__text">@L["HealthAbout_AppDesc"]</p>
+                    </div>
+                </li>
+            </ol>
+        </li>
+    </ol>
+
+    <h2>@L["HealthAbout_NeedsTitle"]</h2>
+    <ul>
+        <li>@L["HealthAbout_Needs1"]</li>
+        <li>@L["HealthAbout_Needs2"]</li>
+        <li>@L["HealthAbout_Needs3"]</li>
+        <li>@L["HealthAbout_Needs4"]</li>
+    </ul>
+
+    <h2>@L["HealthAbout_UseTitle"]</h2>
+    <ul>
+        <li>@L["HealthAbout_Use1"]</li>
+        <li>@L["HealthAbout_Use2"]</li>
+        <li>@L["HealthAbout_Use3"]</li>
+    </ul>
+
+    <h2>@L["HealthAbout_MissingTitle"]</h2>
+    <p>@L["HealthAbout_MissingText"]</p>
+
+    <h2>@L["HealthAbout_OffTitle"]</h2>
+    <p>@L["HealthAbout_OffText"]</p>
+</main>

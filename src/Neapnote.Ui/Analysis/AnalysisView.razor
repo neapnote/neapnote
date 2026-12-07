@@ -1,0 +1,214 @@
+@using Neapnote.Core.Analysis
+@using Neapnote.Core.Settings
+@inject IAppSettingsService Settings
+@* What one analysis run shows below the disclaimer: the quiet lines (crash module off, unreadable
+   entries), then locked, empty or the hints, then the crash review, then the hidden features. Built results
+   are enough to render it, so it is tested without the engine. Hiding filters only what is shown: it is stored at once
+   and never runs the analysis again. *@
+@if (!Run.CrashModuleEnabled)
+{
+    <p class="analysis-note">@L["Analysis_CrashModuleOff"]</p>
+}
+
+@if (Run.SkippedEntries > 0)
+{
+    <p class="analysis-note" role="status">
+        @(Run.SkippedEntries == 1 ? L["Analysis_UnreadableOne"] : L["Analysis_UnreadableOther", Run.SkippedEntries])
+    </p>
+}
+
+@if (!Progress.Unlocked)
+{
+    <section class="card analysis-lock" aria-labelledby="analysis-lock-title">
+        <h2 id="analysis-lock-title">@L["Analysis_LockedIntro"]</h2>
+        @if (Progress.DaysMissing > 0)
+        {
+            <p class="analysis-lock__label">@L["Analysis_DaysProgress", Progress.RecordedDays, AnalysisRules.UnlockRecordedDays]</p>
+            <div class="progress" role="progressbar" aria-label="@L["Analysis_DaysLabel"]" aria-valuemin="0"
+                 aria-valuemax="@AnalysisRules.UnlockRecordedDays" aria-valuenow="@Progress.RecordedDays">
+                <span style="width: @(Progress.RecordedDays * 100 / AnalysisRules.UnlockRecordedDays)%"></span>
+            </div>
+            <p class="analysis-lock__explain">@L["Analysis_DaysExplained"]</p>
+        }
+        else
+        {
+            <p class="analysis-lock__done">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <span>@L["Analysis_DaysReached", Progress.RecordedDays]</span>
+            </p>
+        }
+        @if (Progress.CrashesMissing > 0)
+        {
+            <p class="analysis-lock__crashes">@CrashLine</p>
+        }
+    </section>
+}
+else if (Run.Result.Hints.Count == 0)
+{
+    <section class="card analysis-empty">
+        <p class="analysis-empty__title">@L["Analysis_EmptyTitle"]</p>
+        <p class="muted">@L["Analysis_EmptyText"]</p>
+        <p class="muted">@L["Analysis_FrequentFeatures"]</p>
+    </section>
+}
+else
+{
+    var hints = Run.Result.Hints;
+    var visible = AnalysisVisibility.Hints(hints, Hidden);
+    var cards = 0;
+    @foreach (var hint in hints)
+    {
+        if (visible.Contains(hint))
+        {
+            if (!_more && cards == OpenHints)
+            {
+                break;
+            }
+
+            cards++;
+            <AnalysisHintCard @key="hint.Key" Hint="hint" Text="Text" UsableDays="Run.Result.UsableDays"
+                              OnHide="key => HideFromHintAsync(hint, key)" FocusRequest="@(_focusCard == hint.Key ? _focusRequest : 0)" />
+        }
+        else if (_undo.FirstOrDefault(u => u.Anchor == hint.Key) is { } undo)
+        {
+            <HiddenUndoLine @key="undo" Text="@UndoText(undo)" Focus="true" OnUndo="() => UndoAsync(undo)" />
+        }
+    }
+
+    @if (visible.Count == 0)
+    {
+        <section class="card analysis-empty">
+            <p class="analysis-empty__title">@L["Analysis_AllHiddenTitle"]</p>
+            <p class="muted">@(hints.Count == 1 ? L["Analysis_AllHiddenTextOne"] : L["Analysis_AllHiddenTextOther", hints.Count])</p>
+            <button type="button" class="button button--secondary" @onclick="ShowHiddenListAsync">@L["Analysis_ShowHiddenFeatures"]</button>
+        </section>
+    }
+    else
+    {
+        @if (visible.Count > OpenHints && !_more)
+        {
+            <button type="button" class="button button--secondary analysis-more" aria-expanded="false"
+                    @onclick="() => _more = true">@L["Analysis_MoreHints", visible.Count - OpenHints]</button>
+        }
+
+        <p class="analysis-footnote">@L["Analysis_FrequentFeatures"]</p>
+    }
+}
+
+@if (Reviews.Count > 0)
+{
+    <CrashReviewSection Items="Reviews" Text="Text" Hidden="Hidden" OnToggle="t => SetElsewhereAsync(t.Key, t.Hide)" />
+}
+
+@if (HiddenKeys.Count > 0)
+{
+    <AnalysisHiddenFeatures @ref="_hiddenList" Keys="HiddenKeys" Text="Text" OnShow="key => SetElsewhereAsync(key, false)" />
+}
+
+@code {
+    /// <summary>Hints shown before "More hints (n)".</summary>
+    public const int OpenHints = 3;
+
+    private bool _more;
+
+    /// <summary>The undo lines of this visit, each in the place of the card it was hidden from; gone with the page.</summary>
+    private readonly List<UndoLine> _undo = [];
+    private AnalysisHiddenFeatures? _hiddenList;
+
+    /// <summary>The card that takes the focus when it is shown again after "Undo"; a new request number each time.</summary>
+    private string? _focusCard;
+    private int _focusRequest;
+
+    [Parameter, EditorRequired]
+    public AnalysisRun Run { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+
+    /// <summary>The crash days with their review, latest first; also while hints are locked.</summary>
+    [Parameter]
+    public IReadOnlyList<CrashReviewItem> Reviews { get; set; } = [];
+
+    private AnalysisProgress Progress => Run.Result.Progress;
+
+    private IReadOnlyList<string> HiddenKeys => Settings.Current.Preferences.HiddenAnalysisFeatures ?? [];
+
+    private IReadOnlySet<string> Hidden => Settings.Current.Preferences.HiddenFeatureSet;
+
+    private string UndoText(UndoLine undo)
+    {
+        var name = Text.ListName(Text.InlineName(undo.Key) ?? L["AnalysisName_UnnamedEntry"].Value);
+        return undo.Others switch
+        {
+            0 => L["Analysis_HiddenOne", name].Value,
+            1 => L["Analysis_HiddenWithOthersOne", name].Value,
+            var n => L["Analysis_HiddenWithOthersOther", name, n].Value,
+        };
+    }
+
+    /// <summary>Hides a feature from its card: stored at once, the undo line takes the card's place and gets the focus.</summary>
+    private async Task HideFromHintAsync(AnalysisHint hint, string key)
+    {
+        var others = AnalysisVisibility.Hints(Run.Result.Hints, Hidden).Count(h => h != hint && AnalysisVisibility.Touches(h, key));
+        // The line focuses itself when it appears, after the save; until then the page still shows the card.
+        _undo.Add(new UndoLine(key, hint.Key, others));
+        _focusCard = null;
+        await SetHiddenAsync(key, true);
+    }
+
+    /// <summary>Shows the feature again and puts the focus back on its card.</summary>
+    private async Task UndoAsync(UndoLine undo)
+    {
+        // The card focuses itself once it is rendered again; it stays away while the other half of its pair is hidden.
+        _focusCard = undo.Anchor;
+        _focusRequest++;
+        await SetHiddenAsync(undo.Key, false);
+    }
+
+    private async Task SetHiddenAsync(string key, bool hide)
+    {
+        if (!hide)
+        {
+            _undo.RemoveAll(u => u.Key == key);
+        }
+
+        await TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with
+        {
+            HiddenAnalysisFeatures = AnalysisVisibility.Normalize(hide
+                ? [.. p.HiddenAnalysisFeatures ?? [], key]
+                : (p.HiddenAnalysisFeatures ?? []).Where(k => k != key)),
+        }));
+    }
+
+    /// <summary>From the review or the list: a card shown again here must not take the focus of an earlier undo.</summary>
+    private Task SetElsewhereAsync(string key, bool hide)
+    {
+        _focusCard = null;
+        return SetHiddenAsync(key, hide);
+    }
+
+    private async Task ShowHiddenListAsync()
+    {
+        if (_hiddenList is not null)
+        {
+            await _hiddenList.OpenAsync();
+        }
+    }
+
+    /// <summary>One undo line: the hidden key, the card it replaces and the other hints that went with it.</summary>
+    private sealed class UndoLine(string key, string anchor, int others)
+    {
+        public string Key { get; } = key;
+
+        public string Anchor { get; } = anchor;
+
+        public int Others { get; } = others;
+    }
+
+    private string CrashLine => Progress.Crashes switch
+    {
+        0 => L["Analysis_CrashesNone", AnalysisRules.UnlockCrashes].Value,
+        1 => L["Analysis_CrashesOne", AnalysisRules.UnlockCrashes].Value,
+        var n => L["Analysis_CrashesOther", n, AnalysisRules.UnlockCrashes].Value,
+    };
+}

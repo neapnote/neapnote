@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" package="app.neapnote" android:versionCode="1" android:versionName="1.0.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+  <!--
+        No <uses-permission> for INTERNET or ACCESS_NETWORK_STATE: the app makes no network access.
+        The Debug build adds INTERNET itself (hot reload); the Release build must not have it, see the CheckReleaseManifest target.
+        Backup: nothing leaves the device through Auto Backup or Device Transfer; backups run only via .neapbak.
+    -->
+  <!-- Daily reminder, both on the allowlist of CheckReleaseManifest. Android forgets alarms on a restart. -->
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <!--
+        Health Connect, read only: one permission per kind; the app asks only for the kinds of enabled
+        modules (plus heart while that switch is on). All on the allowlist of CheckReleaseManifest; no WRITE_*, no
+        READ_HEALTH_DATA_HISTORY, no READ_HEALTH_DATA_IN_BACKGROUND.
+    -->
+  <uses-permission android:name="android.permission.health.READ_SLEEP" />
+  <uses-permission android:name="android.permission.health.READ_STEPS" />
+  <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+  <uses-permission android:name="android.permission.health.READ_DISTANCE" />
+  <uses-permission android:name="android.permission.health.READ_ELEVATION_GAINED" />
+  <uses-permission android:name="android.permission.health.READ_FLOORS_CLIMBED" />
+  <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
+  <uses-permission android:name="android.permission.health.READ_WHEELCHAIR_PUSHES" />
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+  <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE_VARIABILITY" />
+  <uses-permission android:name="android.permission.health.READ_NUTRITION" />
+  <uses-permission android:name="android.permission.health.READ_HYDRATION" />
+  <!--
+        Names of the apps that wrote the data (source choice): apps with a Health Connect connection declare one of
+        these (from Android 14 the permission-usage activity, before that the rationale action), which makes them
+        visible without QUERY_ALL_PACKAGES.
+    -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+      <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+    </intent>
+    <intent>
+      <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+    </intent>
+  </queries>
+  <permission android:name="app.neapnote.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature" />
+  <uses-permission android:name="app.neapnote.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+  <application android:name="crc647b2b561a0f935c4e.MainApplication" android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/data_extraction_rules" android:extractNativeLibs="true" android:fullBackupContent="@xml/full_backup_content" android:icon="@mipmap/neapnote" android:label="neapnote" android:roundIcon="@mipmap/neapnote_round" android:supportsRtl="true" android:usesCleartextTraffic="false">
+    <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+    <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+    <!--
+            Sharing: the own FileProvider serves only cacheDir/share/ (share_paths.xml). The provider of
+            MAUI Essentials would serve the whole cache and external storage; the app does not use it, so it is removed.
+            CheckReleaseManifest fails the build if it comes back.
+        -->
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="app.neapnote.share" android:exported="false" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/share_paths" />
+    </provider>
+    <!--
+            Android 14+ shows the Health Connect permission dialog only when this alias exists; the system opens it from
+            the dialog ("privacy policy"). Only the system may start it (START_VIEW_PERMISSION_USAGE); CheckReleaseManifest
+            fails the build without that guard.
+        -->
+    <activity android:name="crc6468b6408a11370c2f.WebAuthenticatorIntermediateActivity" android:configChanges="orientation|screenSize" android:exported="false" />
+    <receiver android:name="crc64e53d2f592022988e.ConnectivityBroadcastReceiver" android:enabled="true" android:exported="false" android:label="Essentials Connectivity Broadcast Receiver" />
+    <activity android:name="crc64ba438d8f48cf7e75.IntermediateActivity" android:configChanges="orientation|screenSize" android:exported="false" />
+    <receiver android:name="crc640a8d9a12ddbf2cf2.BatteryBroadcastReceiver" android:enabled="true" android:exported="false" android:label="Essentials Battery Broadcast Receiver" />
+    <receiver android:name="crc640a8d9a12ddbf2cf2.EnergySaverBroadcastReceiver" android:enabled="true" android:exported="false" android:label="Essentials Energy Saver Broadcast Receiver" />
+    <activity android:name="app.neapnote.MainActivity" android:configChanges="density|keyboard|keyboardHidden|layoutDirection|locale|orientation|smallestScreenSize|screenLayout|screenSize|uiMode" android:exported="true" android:launchMode="singleTask" android:theme="@style/Maui.SplashTheme">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <activity-alias android:name="app.neapnote.ViewPermissionUsageActivity" android:exported="true" android:permission="android.permission.START_VIEW_PERMISSION_USAGE" android:targetActivity="app.neapnote.MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+      </intent-filter>
+    </activity-alias>
+    <receiver android:name="app.neapnote.ReminderAlarmReceiver" android:exported="false" />
+    <receiver android:name="app.neapnote.ReminderRescheduleReceiver" android:enabled="false" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+        <action android:name="android.intent.action.TIME_SET" />
+      </intent-filter>
+    </receiver>
+    <provider android:name="mono.MonoRuntimeProvider" android:authorities="app.neapnote.mono.MonoRuntimeProvider.__mono_init__" android:exported="false" android:initOrder="1999999999" />
+    <provider android:name="androidx.startup.InitializationProvider" android:authorities="app.neapnote.androidx-startup" android:exported="false" tools:node="merge">
+      <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup" />
+      <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup" />
+      <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup" />
+    </provider>
+    <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" android:directBootAware="false" android:enabled="true" android:exported="true" android:permission="android.permission.DUMP">
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+      </intent-filter>
+    </receiver>
+    <uses-library android:name="androidx.window.extensions" android:required="false" />
+    <uses-library android:name="androidx.window.sidecar" android:required="false" />
+  </application>
+</manifest>

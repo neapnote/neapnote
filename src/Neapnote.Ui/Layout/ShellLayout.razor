@@ -1,0 +1,102 @@
+@using Microsoft.Extensions.Logging
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject IAppSettingsService Settings
+@inject NavigationManager Navigation
+@inject CrashState Crash
+@inject ILogger<ShellLayout> Logger
+
+<ThemeHost />
+<HapticsHost />
+<RangeGestureHost />
+<HelpHost />
+
+@if (_loadFailed)
+{
+    <SettingsUnreadableNotice OnRetry="LoadAsync" />
+}
+else if (Settings.Current.Preferences.OnboardingCompleted && !Settings.Current.Preferences.DisclaimerAccepted)
+{
+    <main class="page consent-gate">
+        <h1>@L["Consent_GateTitle"]</h1>
+        <p>@L["Consent_GateText"]</p>
+        <p>@L["Onboarding_DisclaimerText"]</p>
+        <button type="button" class="button button--primary" @onclick="AcceptAsync">@L["Consent_GateAccept"]</button>
+        @if (_saveFailed)
+        {
+            <p class="field-error" role="alert">@L["Consent_SaveFailed"]</p>
+        }
+    </main>
+}
+else if (Settings.Current.Preferences.OnboardingCompleted)
+{
+    <div class="shell">
+        <div class="shell__content">
+            <CrashBanner />
+            @Body
+        </div>
+        <BottomNav />
+    </div>
+    <CrashEditorHost />
+    <TourHost />
+}
+
+@code {
+    private bool _loadFailed;
+    private bool _saveFailed;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+        Settings.Changed += OnSettingsChanged;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            await Settings.EnsureLoadedAsync();
+            _loadFailed = false;
+        }
+        catch (Exception ex)
+        {
+            ConsentLog.SettingsLoadFailed(Logger, ex.GetType().Name);
+            _loadFailed = true;
+            return;
+        }
+
+        if (!Settings.Current.Preferences.OnboardingCompleted)
+        {
+            Navigation.NavigateTo("onboarding", replace: true);
+            return;
+        }
+
+        await Crash.RefreshAsync();
+    }
+
+    // The optional severity question after ending a crash goes away with the next navigation.
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => Crash.DismissPrompt();
+
+    private void OnSettingsChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private async Task AcceptAsync()
+    {
+        _saveFailed = false;
+        try
+        {
+            await Settings.AcceptDisclaimerAsync();
+        }
+        catch (Exception ex)
+        {
+            ConsentLog.SaveFailed(Logger, ex.GetType().Name);
+            _saveFailed = true;
+        }
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+        Settings.Changed -= OnSettingsChanged;
+    }
+}

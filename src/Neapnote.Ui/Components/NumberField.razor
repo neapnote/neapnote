@@ -1,0 +1,58 @@
+@* A whole number with minus/plus buttons; shows – until it is used. *@
+<div class="number-field">
+    <span class="number-field__label" id="@_id" data-help="@Help">@Label</span>
+    <div class="number-field__controls" role="group" aria-labelledby="@_id">
+        <button type="button" class="icon-button" disabled="@(Value is null || Value <= Min)"
+                aria-label="@L["Number_Decrease", Label]" data-haptic="tick" @onclick="DecreaseAsync">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+        </button>
+        <output class="number-field__value @(Value is null ? "number-field__value--unset" : null)">@(Value is { } v ? v.ToString(UiCulture) : "–")</output>
+        <button type="button" class="icon-button" disabled="@(Value >= Max)"
+                aria-label="@L["Number_Increase", Label]" data-haptic="tick" @onclick="IncreaseAsync">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+        <button type="button" class="icon-button" disabled="@(Value is null)" aria-label="@L["Common_Reset"]"
+                @onclick="ResetAsync">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+    </div>
+</div>
+
+@code {
+    private readonly string _id = "number-" + Guid.NewGuid().ToString("N");
+
+    [Parameter]
+    public int? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<int?> ValueChanged { get; set; }
+
+    /// <summary>Help key of the field; a long press on the label explains it.</summary>
+    [Parameter]
+    public string? Help { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    [Parameter]
+    public int Min { get; set; }
+
+    [Parameter]
+    public int Max { get; set; } = 100;
+
+    /// <summary>What the first "+" sets while nothing is recorded; defaults to <see cref="Min"/>.</summary>
+    [Parameter]
+    public int? FirstValue { get; set; }
+
+    private Task IncreaseAsync() => SetAsync(Value is { } v ? Math.Min(v + 1, Max) : FirstValue ?? Min);
+
+    private Task DecreaseAsync() => SetAsync(Value is { } v ? Math.Max(v - 1, Min) : null);
+
+    private Task ResetAsync() => SetAsync(null);
+
+    private Task SetAsync(int? value)
+    {
+        Value = value;
+        return ValueChanged.InvokeAsync(value);
+    }
+}

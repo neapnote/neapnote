@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    Development tools shared by the DevHost and the Debug build of the app: sample data (seed) and its page.
+    Never part of a Release build of the app (see Neapnote.App.csproj).
+  -->
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.14" />
+    <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Neapnote.Core\Neapnote.Core.csproj" />
+    <ProjectReference Include="..\Neapnote.Data\Neapnote.Data.csproj" />
+    <ProjectReference Include="..\Neapnote.Ui\Neapnote.Ui.csproj" />
+  </ItemGroup>
+
+</Project>

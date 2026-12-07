@@ -1,0 +1,76 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@using Neapnote.Core.Report
+@using Neapnote.Ui.Analysis
+@inject CrashText CrashTexts
+@* The cover of the report: title, period, the figures, the month calendars as in the app ("overall"
+   only with the well-being module, else neutral days with the crash bar), the crashes of the period and the disclaimer. No hint on the cover. One block: it
+   fills the first sheet; for a long period it may go on to the next one between months, before the crash list,
+   between crashes and before the disclaimer. *@
+@{
+    var figures = Data.Figures;
+    var crashes = Data.Window.SpansIn(Data.From, Data.To, Data.Now, Data.Zone);
+}
+<section class="report-block report-cover" aria-labelledby="report-title" data-split-items=".report-month, .report-cover__crashes, .report-crashes > li, .report-disclaimer">
+    <header class="report-cover__head">
+        <h1 class="report-cover__title" id="report-title">@L["Report_Title"]</h1>
+        <p class="report-cover__period">@L["Report_Period", ReportDates.MonthDay(Data.From, Culture), ReportDates.Long(Data.To, Culture), figures.Days]</p>
+        <p class="report-cover__made">@L["Report_Made", ReportDates.Long(Data.To, Culture)]</p>
+    </header>
+
+    <dl class="report-figures">
+        <div><dt>@L["Report_FigureRecorded", figures.Days]</dt><dd>@figures.RecordedDays</dd></div>
+        <div><dt>@L["Report_FigureCrashes"]</dt><dd>@figures.Crashes</dd></div>
+        <div><dt>@L["Report_FigureCrashDays"]</dt><dd>@figures.CrashDays</dd></div>
+        @if (figures.MeanOverall is { } mean)
+        {
+            <div><dt>@L["Report_FigureMeanOverall"]</dt><dd>@ReportFormat.Mean(mean, Culture)</dd></div>
+        }
+        @if (figures.PainDays is { } pain)
+        {
+            <div><dt>@L["Report_FigurePainDays"]</dt><dd>@pain</dd></div>
+        }
+    </dl>
+
+    @{
+        var withValues = Data.Request.Modules.Contains(ModuleId.Energy);
+    }
+    <section class="report-cover__part" aria-labelledby="report-calendar">
+        <h2 class="report-section report-section--small" id="report-calendar">@L[withValues ? "Report_Calendar" : "Report_CalendarCrashes"]</h2>
+        <ReportCalendar Data="Data" Culture="Culture" WithValues="withValues" />
+    </section>
+
+    <section class="report-cover__part report-cover__crashes" aria-labelledby="report-crashes">
+        <h2 class="report-section report-section--small" id="report-crashes">@L["Report_Crashes"]</h2>
+        @if (crashes.Count == 0)
+        {
+            <p class="report-muted">@L["Report_NoCrashes"]</p>
+        }
+        else
+        {
+            <ul class="report-crashes">
+                @foreach (var crash in crashes)
+                {
+                    <li>@CrashTexts.DatedRow(crash.Crash)</li>
+                }
+            </ul>
+        }
+    </section>
+
+    @if (Data.SkippedEntries > 0)
+    {
+        <p class="report-muted">@(Data.SkippedEntries == 1 ? L["Report_UnreadableOne"] : L["Report_UnreadableOther", Data.SkippedEntries])</p>
+    }
+    <p class="report-disclaimer">@L["Report_Disclaimer"]</p>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public ReportData Data { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+}

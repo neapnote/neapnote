@@ -1,0 +1,77 @@
+@page "/settings/privacy"
+@page "/settings/health/privacy"
+@layout BareLayout
+@using Neapnote.Ui.Legal
+@inject NavigationManager Navigation
+@inject IJSRuntime Js
+@* The full privacy policy, offline. Health Connect opens it from its permission dialog through the activity alias,
+   possibly before the disclaimer was accepted, so it lies outside ShellLayout like /restore. Under the Health Connect
+   route it starts at the Health Connect section and leads back there; otherwise it leads back to "About". The text
+   exists in German and English; every other language shows the English text with a line saying so. *@
+<PageTitle>@L["Privacy_Title"]</PageTitle>
+
+<main class="page legal">
+    <a class="button button--quiet" href="@(FromHealth ? "settings/health" : "settings/about")">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["Privacy_Title"]</h1>
+    @if (!LegalText.IsOwnLanguage(UiCulture))
+    {
+        <p class="legal__language">@L["Privacy_EnglishOnly"]</p>
+    }
+    <LinkedSentence Key="Privacy_Web" Address="@ProjectAddresses.Privacy(UiCulture)" Class="muted legal__web" />
+    <div class="legal__text" lang="@(LegalText.IsOwnLanguage(UiCulture) ? null : "en")">
+        @LegalText.Privacy(LegalText.Language(UiCulture))
+    </div>
+</main>
+
+@code {
+    private bool _jump;
+
+    private bool FromHealth =>
+        Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("settings/health/", StringComparison.Ordinal);
+
+    protected override void OnInitialized()
+    {
+        _jump = FromHealth;
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    /// <summary>
+    /// Health Connect may open the page while it is already shown, under the other route or the same one. Both routes
+    /// are this component without parameters, so the router does not render it again: it does so itself, for the back
+    /// link and the jump.
+    /// </summary>
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e) =>
+        _ = InvokeAsync(() =>
+        {
+            _jump = FromHealth;
+            StateHasChanged();
+        });
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_jump)
+        {
+            return;
+        }
+
+        _jump = false;
+        try
+        {
+            await using var module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/legal.js");
+            await module.InvokeVoidAsync("showSection", "health-connect");
+        }
+        catch (JSDisconnectedException)
+        {
+            // The page was left before it could scroll; nothing to do.
+        }
+        catch (InvalidOperationException)
+        {
+            // Prerendering has no browser yet; the page then simply starts at the top.
+        }
+    }
+
+    protected override void Dispose(bool disposing) => Navigation.LocationChanged -= OnLocationChanged;
+}

@@ -1,0 +1,68 @@
+@using System.Globalization
+@using Neapnote.Core.CheckIn
+@using Neapnote.Core.Platform
+@inject IClock Clock
+<section class="card" aria-labelledby="@_id">
+    <div class="card__header">
+        <h2 class="card__title" id="@_id" data-help="@ModuleCatalog.Get(Module).HelpKey">@L[ModuleCatalog.Get(Module).LabelKey]</h2>
+        @if (CanCopy)
+        {
+            @* No whitespace around the label: tests and screen readers read it as one text. *@
+            <button type="button" class="button button--ghost" @onclick="OnCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>@CopyLabel()</button>
+        }
+    </div>
+
+    @ChildContent
+
+    @* The crash card saves through its own flow and has no autosave state, so it keeps no room for one. *@
+    @if (Module != ModuleId.Crash)
+    {
+        <p class="card__status @(State == AutosaveState.Failed ? "card__status--error" : null)" aria-live="polite">
+            @switch (State)
+            {
+                case AutosaveState.Pending or AutosaveState.Saving:
+                    @L["Autosave_Saving"]
+                    break;
+                case AutosaveState.Saved:
+                    @L["Autosave_Saved"]
+                    break;
+                case AutosaveState.Failed:
+                    @L["Autosave_Failed"]
+                    <button type="button" class="button button--text" @onclick="OnRetry">@L["Autosave_Retry"]</button>
+                    break;
+            }
+        </p>
+    }
+</section>
+
+@code {
+    private readonly string _id = "card-" + Guid.NewGuid().ToString("N");
+
+    [Parameter, EditorRequired]
+    public ModuleId Module { get; set; }
+
+    [Parameter]
+    public AutosaveState State { get; set; }
+
+    /// <summary>The day the card is for; when it is not today, the copy button names the day it copies from.</summary>
+    [Parameter]
+    public DateOnly? Day { get; set; }
+
+    [Parameter]
+    public bool CanCopy { get; set; }
+
+    [Parameter]
+    public EventCallback OnCopy { get; set; }
+
+    [Parameter]
+    public EventCallback OnRetry { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>"Same as yesterday" on today; when filling in an earlier day, "yesterday" would mislead, so the date is named.</summary>
+    private string CopyLabel() =>
+        Day is { } day && day != Clock.Today()
+            ? L["Today_SameAsDay", day.AddDays(-1).ToString("m", UiCulture)].Value
+            : L["Today_SameAsYesterday"].Value;
+}

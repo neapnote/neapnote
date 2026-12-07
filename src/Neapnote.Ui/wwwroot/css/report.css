@@ -1,0 +1,676 @@
+/*
+ * The report. Loaded only by the report document (preview, print, PDF), after app.css.
+ * A fixed light look, whatever the app theme: .report sets the light values of the colour tokens itself, so the shared
+ * components (charts, marker rows, hint cards, reviews, body map) draw in light without being changed. Sizes in mm/pt:
+ * this is paper. The sheets (A4 boxes, header, footer, page numbers) come from the page script; without it
+ * the report is one long A4-wide column.
+ */
+@page {
+    size: A4;
+    margin: 0;
+}
+
+/*
+ * Static cuts of Atkinson Hyperlegible Next, for the report only: the app's variable font ends up as
+ * Type 3 glyphs in the PDF, the static cuts as embedded TrueType. Regular and Bold; other weights fall to the nearest.
+ */
+@font-face {
+    font-family: "Atkinson Hyperlegible Next Report";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("../fonts/atkinson-report-regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Next Report";
+    font-style: normal;
+    font-weight: 700;
+    font-display: block;
+    src: url("../fonts/atkinson-report-bold.woff2") format("woff2");
+}
+
+.report {
+    color-scheme: light;
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-raised: #eceef3;
+    --color-border: #d3d8e1;
+    --color-text: #171a21;
+    --color-text-muted: #4b5262;
+    --color-accent: #0f766e;
+    --color-on-accent: #ffffff;
+    --color-accent-soft: rgb(15 118 110 / 0.12);
+    --color-intensity: #c8541d;
+    --color-crash: #8c3a94;
+    --color-level-1: #dfe5fd;
+    --color-level-2: #c6d6ea;
+    --color-level-3: #b0c7d2;
+    --color-level-4: #9ab8b9;
+    --color-level-5: #86a79e;
+    --color-on-level: #171a21;
+    --color-divider: #e3e6ec;
+    --report-rule: #d3d8e1;
+    --report-faint: #aab1bf;
+    --report-panel: #f3f4f7;
+    --report-side: 34mm;
+
+    box-sizing: border-box;
+    width: 210mm;
+    margin: 0 auto;
+    padding: 13mm 16mm;
+    background: var(--color-bg);
+    color: var(--color-text);
+    /* No app font behind it: a character the report font lacks (e.g. the zero width joiner in emoji sequences) goes
+       straight to a system font, without a request the report WebView would block (seen on the test device). */
+    font-family: "Atkinson Hyperlegible Next Report", system-ui, sans-serif;
+    font-size: 10pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    display: flex;
+    flex-direction: column;
+    gap: 3mm;
+}
+
+.report h1,
+.report h2,
+.report h3,
+.report p {
+    margin: 0;
+    letter-spacing: 0;
+}
+
+.report-muted {
+    color: var(--color-text-muted);
+    font-size: 8.5pt;
+}
+
+/* Section headings: a line in the accent, as on the cover. */
+.report-section {
+    font-size: 14pt;
+    font-weight: 700;
+    padding-bottom: 1.5mm;
+    border-bottom: 0.6mm solid var(--color-accent);
+}
+
+.report-section--small {
+    font-size: 11pt;
+    margin-bottom: 2.5mm;
+}
+
+.report-intro {
+    margin-top: 2mm;
+    font-size: 9.5pt;
+    max-width: 165mm;
+}
+
+.report-intro + .report-intro {
+    margin-top: 1.2mm;
+}
+
+.report-block--head + .report-block {
+    margin-top: -1mm;
+}
+
+/* Cover */
+.report-cover {
+    display: flex;
+    flex-direction: column;
+    gap: 6mm;
+}
+
+.report-cover__title {
+    font-size: 24pt;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.report-cover__period {
+    margin-top: 2mm;
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.report-cover__made {
+    margin-top: 1mm;
+    font-size: 9pt;
+    color: var(--color-text-muted);
+}
+
+.report-figures {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3mm;
+    margin: 0;
+}
+
+.report-figures > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding-top: 2mm;
+    border-top: 0.8mm solid var(--color-accent);
+}
+
+.report-figures dd {
+    margin: 0;
+    font-size: 19pt;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-figures dt {
+    font-size: 8.5pt;
+    color: var(--color-text-muted);
+}
+
+.report-months {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm 8mm;
+}
+
+.report-month {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0.9mm;
+    table-layout: fixed;
+    font-size: 7pt;
+    color: var(--color-text-muted);
+}
+
+.report-month caption {
+    text-align: left;
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: var(--color-text);
+    padding-left: 0.9mm;
+}
+
+.report-month th {
+    font-weight: 600;
+}
+
+.report-month td {
+    padding: 0;
+}
+
+.report-day {
+    position: relative;
+    display: block;
+    height: 6.2mm;
+    line-height: 5.8mm;
+    border-radius: 1.2mm;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-on-level);
+}
+
+.report-day--none {
+    border: 0.25mm dashed var(--report-faint);
+}
+
+/* Without the well-being module: a neutral tile, neither a value nor "no value". */
+.report-day--plain {
+    background: var(--color-surface-raised);
+}
+
+.report-day--out {
+    color: var(--report-faint);
+}
+
+.report-day--crash::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1mm;
+    border-radius: 0 0 1.2mm 1.2mm;
+    background: var(--color-crash);
+}
+
+.report-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5mm 4mm;
+    margin-top: 2.5mm;
+    font-size: 8pt;
+    color: var(--color-text-muted);
+}
+
+.report-legend__scale {
+    display: inline-flex;
+    align-items: center;
+    gap: 1mm;
+}
+
+.report-legend i {
+    display: inline-block;
+    width: 4mm;
+    height: 4mm;
+    border-radius: 1mm;
+}
+
+.report-legend__none::before {
+    content: "";
+    display: inline-block;
+    width: 4mm;
+    height: 4mm;
+    margin-right: 1mm;
+    vertical-align: -0.8mm;
+    border: 0.25mm dashed var(--report-faint);
+    border-radius: 1mm;
+}
+
+.report-legend__crash::before {
+    content: "";
+    display: inline-block;
+    width: 6mm;
+    height: 1mm;
+    margin-right: 1mm;
+    vertical-align: 0.4mm;
+    background: var(--color-crash);
+}
+
+.report-crashes {
+    display: grid;
+    gap: 1.2mm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.report-crashes li {
+    padding: 1.2mm 2.5mm;
+    border-left: 1mm solid var(--color-crash);
+    background: color-mix(in srgb, var(--color-crash) 6%, var(--color-bg));
+    font-variant-numeric: tabular-nums;
+}
+
+.report-disclaimer {
+    padding: 3mm 4mm;
+    border-radius: 2mm;
+    background: var(--report-panel);
+    font-size: 9.5pt;
+}
+
+/* Charts: a margin column with title and figures, the chart as wide as the sheet allows. */
+.report-module {
+    margin: 2mm 0 0;
+    font-size: 12pt;
+    font-weight: 700;
+}
+
+.report-health {
+    font-size: 9pt;
+    color: var(--color-text-muted);
+}
+
+.report-row,
+.report .markers__row {
+    display: grid;
+    grid-template-columns: var(--report-side) minmax(0, 1fr);
+    column-gap: 5mm;
+    align-items: start;
+}
+
+.report-row {
+    padding-top: 1.5mm;
+    border-top: 0.25mm solid var(--color-divider);
+}
+
+.report-row__side {
+    padding-top: 0.5mm;
+    font-size: 8pt;
+    color: var(--color-text-muted);
+}
+
+.report-row__title {
+    margin-bottom: 1mm;
+    color: var(--color-text);
+    font-size: 9pt;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.report-row__side dl {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: 2.5mm;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-row__side dd {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.report .chart {
+    padding: 0;
+}
+
+.report .chart + .chart {
+    border-top: 0;
+}
+
+/* The chart head is a button in the app; the margin column carries the title here. */
+.report .chart__head {
+    display: none;
+}
+
+.report .chart__plot {
+    height: 19mm;
+}
+
+/* Finding 1: report-only ink and band, so lines keep 3:1 inside the crash band on paper (measured in the draft). */
+.report .chart,
+.report .markers {
+    --chart-ink: color-mix(in oklab, var(--color-level-5) 60%, var(--color-text));
+    --chart-band: color-mix(in srgb, var(--color-crash) 14%, transparent);
+    --chart-hole: var(--color-bg);
+}
+
+.report .markers {
+    padding: 0;
+}
+
+.report .markers__row {
+    margin-top: 1mm;
+}
+
+.report .markers__label,
+.report .markers__hint {
+    display: none;
+}
+
+.report .markers__stripbox {
+    width: 100%;
+    margin: 0;
+}
+
+/* Adjustment 4: in print a "no" stays a hollow ring also over 30 days (the app keeps its smaller dot). */
+.report .markers__strip--dense .markers__dot,
+.report .markers__strip--dense .markers__dot--ring {
+    stroke-width: 5;
+}
+
+.report .markers__strip--dense .markers__dot--hole {
+    stroke-width: 2.2;
+}
+
+/* Pain: body map and table, together. */
+.report-pain {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 62mm;
+    gap: 6mm;
+    align-items: start;
+    padding-top: 2mm;
+    border-top: 0.25mm solid var(--color-divider);
+}
+
+.report-pain .body-map svg {
+    max-height: 105mm;
+}
+
+.report-pain__note {
+    margin-top: 3mm;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-table th,
+.report-table td {
+    padding: 1mm 2mm;
+    text-align: left;
+    border-bottom: 0.25mm solid var(--report-rule);
+}
+
+.report-table thead th {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.report-table tbody th {
+    font-weight: 400;
+}
+
+/* Hints and reviews: the app's cards, quiet on paper. */
+.report .hint {
+    margin: 0;
+    padding: 3mm 4mm;
+    border: 0.3mm solid var(--report-rule);
+    border-radius: 2mm;
+    box-shadow: none;
+}
+
+.report .hint__head {
+    margin-bottom: 2mm;
+}
+
+.report .hint__observation {
+    margin-bottom: 2mm;
+}
+
+.report-footnote {
+    margin-top: 3mm;
+}
+
+.report-review {
+    display: grid;
+    grid-template-columns: var(--report-side) minmax(0, 1fr);
+    column-gap: 5mm;
+    padding-top: 3mm;
+    border-top: 0.3mm solid var(--report-rule);
+}
+
+.report-review__date {
+    font-size: 9.5pt;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.report-review__date p + p {
+    margin-top: 1.5mm;
+}
+
+.report .review {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.report .review__head {
+    margin-bottom: 1.5mm;
+    font-size: 9pt;
+}
+
+.report-review-legend .daydots {
+    margin: 0 0.8mm 0 2mm;
+    vertical-align: -0.6mm;
+}
+
+.report-review-legend__band,
+.report-review-legend__mean,
+.report-review-legend__dot {
+    display: inline-block;
+    margin: 0 0.8mm 0 2mm;
+}
+
+.report-review-legend__band {
+    width: 8mm;
+    height: 1.6mm;
+    border-radius: 1mm;
+    vertical-align: 0.2mm;
+    background: var(--color-border);
+}
+
+.report-review-legend__mean {
+    width: 0.5mm;
+    height: 3mm;
+    vertical-align: -0.4mm;
+    background: var(--color-text-muted);
+}
+
+.report-review-legend__dot {
+    width: 2.6mm;
+    height: 2.6mm;
+    border-radius: 50%;
+    vertical-align: -0.3mm;
+    background: var(--color-crash);
+}
+
+/* Appendix: notes, compact, the date on the left. */
+.report-notes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.report-notes li {
+    display: grid;
+    grid-template-columns: var(--report-side) minmax(0, 1fr);
+    column-gap: 5mm;
+    padding: 1.2mm 0;
+    border-top: 0.25mm solid var(--color-divider);
+}
+
+.report-notes__date {
+    font-size: 9.5pt;
+    font-weight: 700;
+}
+
+.report-notes__kind {
+    color: var(--color-text-muted);
+}
+
+.report-notes__text p {
+    overflow-wrap: anywhere;
+}
+
+.report-notes__text p + p {
+    margin-top: 1mm;
+}
+
+/*
+ * The sheets (reportpages.js): fixed A4 boxes with header, body and footer. On screen they stand on a grey ground with a
+ * gap; in print each sheet is one page.
+ */
+.report-document,
+.report-document body {
+    margin: 0;
+    background: #6b7180;
+}
+
+/*
+ * The shared components size in rem; on paper that rem is smaller than in the app. The document itself names the report
+ * font too: otherwise the app's body font (app.css) is fetched for <html> and <body>, which hold no text of their own,
+ * and the Android WebView of the report would have to block it (fixed list of five files).
+ */
+html.report-document {
+    font-size: 11px;
+}
+
+html.report-document,
+.report-document body {
+    font-family: "Atkinson Hyperlegible Next Report", system-ui, sans-serif;
+}
+
+.report.report--paged {
+    width: 210mm;
+    padding: 8mm 0;
+    background: transparent;
+    gap: 8mm;
+}
+
+.report-sheet {
+    box-sizing: border-box;
+    width: 210mm;
+    height: 297mm;
+    padding: 13mm 16mm 10mm;
+    background: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.report-sheet__head {
+    margin-bottom: 4mm;
+    padding-bottom: 2mm;
+    border-bottom: 0.3mm solid var(--report-rule);
+    font-size: 8pt;
+    color: var(--color-text-muted);
+}
+
+.report-sheet__body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 3mm;
+}
+
+.report-sheet__foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 6mm;
+    margin-top: 3mm;
+    padding-top: 2.5mm;
+    border-top: 0.3mm solid var(--report-rule);
+    font-size: 7.5pt;
+    color: var(--color-text-muted);
+}
+
+.report-sheet__number {
+    flex: none;
+}
+
+@media print {
+    .report-document,
+    .report-document body {
+        background: #ffffff;
+    }
+
+    .report.report--paged {
+        padding: 0;
+        gap: 0;
+    }
+
+    .report-sheet {
+        break-after: page;
+    }
+
+    .report-sheet:last-child {
+        break-after: auto;
+    }
+}
+
+/* The first block of a sheet needs no rule above it: the sheet's header has one. */
+.report-sheet__body > .report-row:first-child,
+.report-sheet__body > .report-review:first-child,
+.report-sheet__body > .report-pain:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+/* A section that begins further down a sheet keeps some air above its heading. */
+.report-sheet__body > .report-block--head:not(:first-child) .report-section {
+    margin-top: 4mm;
+}
+
+.report-sheet__body > .report-block--continued:first-child .report-notes > li:first-child {
+    border-top: 0;
+}

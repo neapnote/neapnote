@@ -1,0 +1,61 @@
+@inherits CheckInCardBase<MedicationPayload>
+@using Neapnote.Core.Entries
+@inject IAppSettingsService Settings
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    @{
+        var items = Payload.Items ?? [];
+        var names = Names;
+    }
+    @if (names.Count == 0 && items.Count == 0)
+    {
+        <p class="muted">@L["Medication_Empty"]</p>
+    }
+    <TagField Module="Module" FieldKey="@FieldKey" Day="Day" Label="@L["Medication_Items"]"
+              Selected="items.Select(i => i.TagId).ToList()" AddLabel="@L["AddOwn_Medication"]" OnToggle="ToggleAsync" />
+    @if (Level >= DetailLevel.Standard)
+    {
+        @foreach (var item in items)
+        {
+            var current = item;
+            var name = names.TryGetValue(current.TagId, out var option) ? option.Label : "";
+            <SelectedItem Name="@name" OnRemove="() => ToggleAsync(current.TagId)">
+                <TextField Label="@L["Medication_DoseNote"]" Placeholder="@L["Medication_DoseNotePlaceholder"]"
+                           MaxLength="TextLimits.DoseNote" Value="@current.DoseNote"
+                           ValueChanged="v => SetDoseNote(current.TagId, v)" OnBlur="FlushAsync" />
+            </SelectedItem>
+        }
+    }
+</ModuleCard>
+
+@code {
+    private const string FieldKey = "items";
+
+    private static readonly TimeSpan TextDelay = TimeSpan.FromMilliseconds(1500);
+
+    protected override ModuleId Module => ModuleId.Medication;
+
+    protected override TimeSpan? AutosaveDelay => TextDelay;
+
+    protected override Task OnInitializedAsync() => Task.WhenAll(base.OnInitializedAsync(), Settings.EnsureLoadedAsync());
+
+    private Dictionary<string, TagOption> Names => TagOptions.Build(Settings.Current, L, Module, FieldKey, []);
+
+    private Task ToggleAsync(string id)
+    {
+        var items = (Payload.Items ?? []).ToList();
+        if (items.RemoveAll(i => i.TagId == id) == 0)
+        {
+            items.Add(new MedicationItem { TagId = id });
+        }
+
+        Update(Payload with { Items = items });
+        return Task.CompletedTask;
+    }
+
+    private void SetDoseNote(string id, string? note) =>
+        Update(Payload with
+        {
+            Items = (Payload.Items ?? []).Select(i => i.TagId == id ? i with { DoseNote = note } : i).ToList(),
+        });
+}

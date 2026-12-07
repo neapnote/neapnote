@@ -1,0 +1,64 @@
+@using System.Globalization
+@* The values behind the charts as a table, newest day first. A gap is a dash, never 0; days with a crash are marked in
+   words. Rendered only when opened (the caller decides), so a closed card costs nothing. *@
+<div class="values">
+    <table class="values__table">
+        <caption class="values__caption">@Caption</caption>
+        <thead>
+            <tr>
+                <th scope="col">@DayHeader</th>
+                @foreach (var column in Columns)
+                {
+                    <th scope="col">@column.Header</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @for (var index = Days - 1; index >= 0; index--)
+            {
+                var day = From.AddDays(index);
+                var crash = CrashDays.Contains(day);
+                <tr class="@(crash ? "values__row--crash" : null)">
+                    <th scope="row">
+                        @ChartDates.Day(day, Culture)
+                        @if (crash)
+                        {
+                            <span class="values__crash">@CrashText</span>
+                        }
+                    </th>
+                    @foreach (var column in Columns)
+                    {
+                        <td>@column.Cells[index]</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Caption { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string DayHeader { get; set; } = "";
+
+    /// <summary>The word that marks a crash day (for example "Crash").</summary>
+    [Parameter, EditorRequired]
+    public string CrashText { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public DateOnly From { get; set; }
+
+    [Parameter, EditorRequired]
+    public int Days { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<TableColumn> Columns { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlySet<DateOnly> CrashDays { get; set; } = new HashSet<DateOnly>();
+
+    [Parameter]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+}

@@ -1,0 +1,93 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@* Yes/no and occurrence rows: one strip per tag or field, a dot on each day it applies. A hollow dot is an answer of
+   "no" (over 30 days a smaller dot, a ring would not fit a 3 px slot). From 5 rows on, only the 4 most frequent show and the rest sits behind a button (the state lasts for the
+   visit only). The report shows every row (ShowAll) and may put a side column before each strip (RowSide). *@
+@{
+    var collapsed = Rows.Count >= CollapseFrom && !_expanded && !ShowAll;
+    var visible = collapsed ? Rows.Take(ShownWhenCollapsed).ToList() : Rows;
+    var width = ChartGeometry.Number(ChartGeometry.Width(Days));
+}
+<div class="markers">
+    @foreach (var row in visible)
+    {
+        <div class="markers__row" data-ruler-label="@row.Label" data-ruler-marks="@MarksOf(row)" data-ruler-yesno="@(row.YesNo ? "1" : null)"
+             data-ruler-notes="@NotesOf(row)">
+            @RowSide?.Invoke(row)
+            <span class="markers__label" data-help="@row.Help">@row.Label</span>
+            <div class="markers__stripbox" data-ruler-plot>
+            <svg class="markers__strip @(Days > 30 ? "markers__strip--dense" : null)" viewBox="0 0 @width @ChartGeometry.Number(ChartGeometry.Height)" preserveAspectRatio="none"
+                 role="img" aria-label="@row.Summary">
+                @foreach (var band in Bands)
+                {
+                    <rect class="chart__band" x="@ChartGeometry.Number(band.X)" y="0" width="@ChartGeometry.Number(band.Width)" height="@ChartGeometry.Number(ChartGeometry.Height)" />
+                }
+                <path class="markers__dot" d="@ChartGeometry.MarkerPath(row.Marks, Mark.Yes)" />
+                <path class="markers__dot markers__dot--ring" d="@ChartGeometry.MarkerPath(row.Marks, Mark.No)" />
+                <path class="markers__dot markers__dot--hole" d="@ChartGeometry.MarkerPath(row.Marks, Mark.No)" />
+            </svg>
+            <div class="ruler" hidden aria-hidden="true"></div>
+            </div>
+        </div>
+    }
+    @if (Rows.Count >= CollapseFrom && !ShowAll)
+    {
+        <button type="button" class="button button--quiet markers__more" aria-expanded="@(_expanded ? "true" : "false")"
+                @onclick="() => _expanded = !_expanded">@(_expanded ? LessText : string.Format(UiCulture, MoreText, Rows.Count - ShownWhenCollapsed))</button>
+    }
+    @if (visible.Count > 0)
+    {
+        var hint = visible.Any(r => r.Marks.Contains(Mark.No)) ? HollowHint : DotHint;
+        @if (hint is not null)
+        {
+            <p class="muted markers__hint">@hint</p>
+        }
+    }
+</div>
+
+@code {
+    public const int CollapseFrom = 5;
+    public const int ShownWhenCollapsed = 4;
+
+    private bool _expanded;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<MarkerRowView> Rows { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public int Days { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<ChartBand> Bands { get; set; } = [];
+
+    /// <summary>Every row, without "More (n)" (the report, where nothing can be tapped).</summary>
+    [Parameter]
+    public bool ShowAll { get; set; }
+
+    /// <summary>Rendered first in each row, before the label (the report's margin column).</summary>
+    [Parameter]
+    public RenderFragment<MarkerRowView>? RowSide { get; set; }
+
+    /// <summary>"More ({0})": the format of the button that shows the hidden rows.</summary>
+    [Parameter]
+    public string MoreText { get; set; } = "{0}";
+
+    [Parameter]
+    public string LessText { get; set; } = "";
+
+    /// <summary>Explains the hollow dot; shown instead of <see cref="DotHint"/> while a hollow dot is on screen.</summary>
+    [Parameter]
+    public string? HollowHint { get; set; }
+
+    /// <summary>Explains the plain dot ("a day with an entry"); shown under the rows.</summary>
+    [Parameter]
+    public string? DotHint { get; set; }
+
+    // One character per day for the day ruler: 0 none, 1 yes, 2 no.
+    private static string MarksOf(MarkerRowView row) => string.Concat(row.Marks.Select(m => (char)('0' + (int)m)));
+
+    // Read by the day ruler only on touch; rows without any text carry none.
+    private static string? NotesOf(MarkerRowView row) => row.Notes is { } notes && notes.Any(n => !string.IsNullOrEmpty(n))
+        ? System.Text.Json.JsonSerializer.Serialize(notes.Select(n => n ?? ""))
+        : null;
+}

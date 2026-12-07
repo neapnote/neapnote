@@ -1,0 +1,101 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@using Neapnote.Core.Report
+@using Neapnote.Ui.Charts
+@inject IAppSettingsService Settings
+@* The charts of one module in the report: the same charts as the history (ReportSeriesRows,
+   MarkerRows), each with a margin column on the left. Each chart is a block of its own; the module heading stays with
+   the first one. The marker
+   rows show all rows and may break between rows. The values from Health Connect follow under their quiet line; the
+   pain module ends with the body map and its table, kept together. *@
+@{
+    var definition = ModuleCatalog.Get(Data.Module);
+    var rows = MarkerViews().ToList();
+}
+<div class="report-block report-block--head">
+    <h3 class="report-module">@L[definition.LabelKey]</h3>
+</div>
+
+<ReportSeriesRows Series="Data.Series" Bands="Bands" Culture="Culture" />
+
+@if (rows.Count > 0)
+{
+    <div class="report-block report-markers" data-split-items=".markers__row">
+        <MarkerRows Rows="rows" Days="Days" Bands="Bands" ShowAll="true" RowSide="Side" />
+    </div>
+}
+
+@if (Data.Health.Count > 0)
+{
+    <div class="report-block report-block--head">
+        <p class="report-health">@L["History_HealthSection"]</p>
+    </div>
+    <ReportSeriesRows Series="Data.Health" Bands="Bands" Culture="Culture" />
+}
+
+@if (Pain is { Count: > 0 })
+{
+    <ReportPain Regions="Pain" Culture="Culture" />
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public ModuleSeries Data { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public int Days { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<ChartBand> Bands { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+
+    /// <summary>The pain regions of the period: only for the pain module, drawn after its charts.</summary>
+    [Parameter]
+    public IReadOnlyList<PainRegionSummary>? Pain { get; set; }
+
+    private readonly Dictionary<string, Dictionary<string, TagOption>> _options = [];
+
+    /// <summary>The margin column of a marker row: its name and "yes on 12, no on 40 days" or "on 9 of 90 days".</summary>
+    private RenderFragment<MarkerRowView> Side => row => __builder =>
+    {
+        var yes = row.Marks.Count(m => m == Mark.Yes);
+        var no = row.Marks.Count(m => m == Mark.No);
+        <div class="report-row__side">
+            <p class="report-row__title">@row.Label</p>
+            <p>@(no > 0 ? L["Report_MarkerYesNo", yes, no] : L["Report_MarkerCount", yes, row.Marks.Count])</p>
+        </div>
+    };
+
+    // The same names as the history: hidden tags keep their name, an unknown id gets a neutral text.
+    private IEnumerable<MarkerRowView> MarkerViews()
+    {
+        foreach (var row in Data.Markers.Where(r => r.Module != ModuleId.Note))
+        {
+            var label = row.TagId is null ? FieldLabel(row) : Tag(row)?.Label ?? L["History_UnknownTag"].Value;
+            var yes = row.Marks.Count(m => m == Mark.Yes);
+            var no = row.Marks.Count(m => m == Mark.No);
+            var summary = no > 0
+                ? L["History_MarkerSummaryYesNo", label, yes, no, row.Days].Value
+                : L["History_MarkerSummary", label, yes, row.Days].Value;
+            yield return new MarkerRowView(label, row.Marks, summary, YesNo: row.TagId is null);
+        }
+    }
+
+    private string FieldLabel(MarkerRow row) =>
+        L[$"{row.Module}_{char.ToUpperInvariant(row.FieldKey[0])}{row.FieldKey[1..]}"].Value;
+
+    private TagOption? Tag(MarkerRow row)
+    {
+        var key = $"{row.Module}.{row.FieldKey}";
+        if (!_options.TryGetValue(key, out var options))
+        {
+            var catalog = ModuleCatalog.Get(row.Module).Fields.SelectMany(f => f.SubFields.Prepend(f))
+                .FirstOrDefault(f => f.Key == row.FieldKey)?.Options ?? [];
+            _options[key] = options = TagOptions.Build(Settings.Current, L, row.Module, row.FieldKey, catalog);
+        }
+
+        return options.GetValueOrDefault(row.TagId!);
+    }
+}

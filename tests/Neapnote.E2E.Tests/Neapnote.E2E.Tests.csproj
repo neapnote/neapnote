@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Browser tests against the DevHost (Playwright, headless Chromium, touch emulation). They start their own DevHost
+    with an empty data folder and run only with NEAPNOTE_E2E=1; otherwise they are skipped (they need a lot of memory).
+    Browsers: Playwright's Chromium in ~/.cache/ms-playwright (pwsh bin/Debug/net10.0/playwright.ps1 install chromium).
+  -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.49.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only for the build order: the tests start the DevHost from its own output folder. -->
+    <ProjectReference Include="..\..\src\Neapnote.DevHost\Neapnote.DevHost.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

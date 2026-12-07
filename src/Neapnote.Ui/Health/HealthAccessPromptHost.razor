@@ -1,0 +1,127 @@
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Platform
+@inject HealthSyncCoordinator Sync
+@inject HealthSettingsStore Store
+@inject IHealthDataSource Source
+@inject NavigationManager Navigation
+@inject Neapnote.Ui.Tour.TourState Tour
+@inject IAppSettingsService Settings
+@inject ILogger<HealthAccessPromptHost> Logger
+@* On "Today" after the start, and after coming back to the app from a longer pause: names the state "Health Connect
+   on, but no access", never next to a running tour or the restore note. Allowing asks Android right away; if Android does not ask any more, the
+   Health Connect page takes over with its way into Health Connect. *@
+
+@if (_prompt is { } prompt)
+{
+    <HealthAccessSheet Lost="prompt.Lost" IsLast="prompt.IsLast" OnAllow="AllowAsync" OnSwitchOff="SwitchOffAsync"
+                       OnClosed="Closed" />
+}
+
+@code {
+    private HealthAccessPromptInfo? _prompt;
+    private bool _toHealthPage;
+
+    /// <summary>Set while another note has the stage (the restore note); the sheet then waits for a later visit.</summary>
+    [Parameter]
+    public bool Suppressed { get; set; }
+
+    protected override void OnInitialized() => Sync.AccessPromptRearmed += OnRearmed;
+
+    /// <summary>After the first interactive render only: a prerender (DevHost) must not use up the one question.</summary>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await CheckAsync();
+        }
+    }
+
+    private void OnRearmed() => _ = InvokeAsync(CheckAsync);
+
+    private async Task CheckAsync()
+    {
+        if (_prompt is not null || Suppressed || Tour.IsRunning)
+        {
+            return;
+        }
+
+        await Settings.EnsureLoadedAsync();
+        _prompt = await Sync.TakeAccessPromptAsync();
+        if (_prompt is not null)
+        {
+            StateHasChanged();
+        }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Sync.AccessPromptRearmed -= OnRearmed;
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private async Task AllowAsync()
+    {
+        try
+        {
+            var granted = await Source.GetGrantedKindsAsync();
+            var missing = (await Sync.WantedKindsAsync()).Where(k => !granted.Contains(k)).ToHashSet();
+            if (missing.Count == 0)
+            {
+                _toHealthPage = true;
+                return;
+            }
+
+            var after = await Source.RequestPermissionsAsync(missing);
+            if (!missing.Overlaps(after))
+            {
+                _toHealthPage = true;
+                return;
+            }
+
+        }
+        catch (Exception ex)
+        {
+            HealthPageLog.RequestFailed(Logger, ex.GetType().Name);
+            _toHealthPage = true;
+            return;
+        }
+
+        // The access is granted; a failure to clear the prompt state changes nothing about that.
+        try
+        {
+            await Store.ResetAccessPromptAsync();
+        }
+        catch (Exception ex)
+        {
+            HealthPageLog.SaveFailed(Logger, ex.GetType().Name);
+        }
+
+        _ = Sync.RunAsync();
+    }
+
+    private async Task SwitchOffAsync()
+    {
+        try
+        {
+            await Store.SaveAsync(await Store.LoadAsync() with { Enabled = false });
+            await Store.ResetAccessPromptAsync();
+        }
+        catch (Exception ex)
+        {
+            HealthPageLog.SaveFailed(Logger, ex.GetType().Name);
+        }
+    }
+
+    private void Closed()
+    {
+        _prompt = null;
+        if (_toHealthPage)
+        {
+            Navigation.NavigateTo("settings/health");
+        }
+    }
+}

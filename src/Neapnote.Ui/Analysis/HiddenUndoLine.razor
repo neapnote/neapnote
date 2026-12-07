@@ -1,0 +1,30 @@
+@* The quiet line in the place of a hidden hint card. It takes the focus itself when it first appears in the
+   page: the save renders in between, so only the line knows when its button exists. *@
+<div class="hidden-undo" role="status">
+    <p>@Text</p>
+    <button type="button" class="button button--text" @ref="_button" @onclick="OnUndo">@L["Analysis_Undo"]</button>
+</div>
+
+@code {
+    private ElementReference _button;
+    private bool _focused;
+
+    [Parameter, EditorRequired]
+    public string Text { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback OnUndo { get; set; }
+
+    /// <summary>Takes the focus once, when it first renders (a line made by hiding, not one shown again later).</summary>
+    [Parameter]
+    public bool Focus { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Focus && !_focused)
+        {
+            _focused = true;
+            await FocusSafely.FocusAsync(_button);
+        }
+    }
+}

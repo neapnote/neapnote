@@ -1,0 +1,335 @@
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Backup
+@using Neapnote.Core.Platform
+@inject IBackupService Backup
+@inject PendingSaves Pending
+@inject IFileShareService Files
+@inject IClipboardService Clipboard
+@inject WallpaperImageStore Pictures
+@inject IClock Clock
+@inject IHapticsService Haptics
+@inject IAppSettingsService AppSettings
+@inject ILogger<BackupExport> Logger
+@* Export flow: passphrase, warning, waiting state, then save or share. The passphrase and the
+   finished file live only in this component's state and are dropped when it goes away. *@
+
+@switch (_step)
+{
+    case Step.Passphrase:
+        <section class="backup-step" aria-labelledby="backup-pass-title">
+            <div class="group-header group-header--inline">
+                <h2 class="group-title" id="backup-pass-title" data-help="BackupHelp_Passphrase">@L["Backup_PassphraseTitle"]</h2>
+                <InfoButton Target="BackupHelp_Passphrase" />
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="@L["Backup_PassphraseKind"]">
+                <button type="button" class="choice" role="radio" aria-checked="@Bool(_useSuggestion)" @onclick="() => SetMode(suggestion: true)">@L["Backup_UseSuggestion"]</button>
+                <button type="button" class="choice" role="radio" aria-checked="@Bool(!_useSuggestion)" @onclick="() => SetMode(suggestion: false)">@L["Backup_UseOwn"]</button>
+            </div>
+
+            @if (_useSuggestion)
+            {
+                <div class="card backup-suggestion">
+                    <p class="backup-suggestion__words" translate="no">@_suggestion</p>
+                    <p class="muted">@L["Backup_SuggestionHint"]</p>
+                    <div class="backup-actions">
+                        <button type="button" class="button button--ghost" @onclick="NewSuggestion">@L["Backup_NewSuggestion"]</button>
+                        @if (Clipboard.IsSupported)
+                        {
+                            <button type="button" class="button button--ghost backup-copy" @onclick="CopyAsync">@L["Backup_Copy"]</button>
+                        }
+                    </div>
+                    @if (Clipboard.IsSupported)
+                    {
+                        <p class="muted backup-note" role="status">@L[_copyState switch { CopyState.Copied => "Backup_Copied", CopyState.Failed => "Backup_CopyFailed", _ => "Backup_CopyNote" }]</p>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="card backup-own">
+                    <label class="field__label" for="backup-pass">@L["Backup_Passphrase"]</label>
+                    <PassphraseField Id="backup-pass" @bind-Value="_own" @bind-Value:after="Unconfirm" Show="_show"
+                                     Autocomplete="new-password" DescribedBy="backup-pass-help" />
+                    <p class="muted backup-note" id="backup-pass-help">@L["Backup_PassphraseMinLength", PassphraseRules.MinLength]</p>
+
+                    <label class="field__label" for="backup-pass-repeat">@L["Backup_PassphraseRepeat"]</label>
+                    <PassphraseField Id="backup-pass-repeat" @bind-Value="_repeat" @bind-Value:after="Unconfirm" Show="_show"
+                                     Autocomplete="new-password" Invalid="Mismatch" />
+                    @if (Mismatch)
+                    {
+                        <p class="field-error" role="alert">@L["Backup_PassphraseMismatch"]</p>
+                    }
+
+                    <button type="button" class="button button--text backup-show" aria-pressed="@Bool(_show)" data-haptic="off"
+                            @onclick="() => _show = !_show">@L[_show ? "Backup_Hide" : "Backup_Show"]</button>
+
+                    @{ var strength = PassphraseRules.Evaluate(_own); }
+                    <div class="backup-strength" data-strength="@strength.ToString().ToLowerInvariant()">
+                        <div class="progress backup-strength__bar" aria-hidden="true"><span style="width: @StrengthPercent(strength)%"></span></div>
+                        <p class="backup-strength__text">@L["Backup_Strength", L[$"BackupStrength_{strength}"].Value]</p>
+                    </div>
+                </div>
+            }
+        </section>
+
+        <section class="card backup-warning" aria-labelledby="backup-warning-title">
+            <h2 class="card__title" id="backup-warning-title">@L["Backup_WarningTitle"]</h2>
+            <p>@L["Backup_WarningText"]</p>
+            <label class="toggle-row">
+                <input type="checkbox" checked="@_confirmed" @onchange="e => _confirmed = (bool)e.Value!" />
+                <span>@L["Backup_WarningAccept"]</span>
+            </label>
+        </section>
+
+        @if (_wallpaperBytes is { } bytes)
+        {
+            <label class="card toggle-row toggle-row--split backup-wallpaper">
+                <span>
+                    <span class="choice-title">@L["Backup_IncludeWallpaper"]</span>
+                    <span class="choice-note">@L["Backup_IncludeWallpaperNote", Math.Max(1, (int)Math.Round(bytes / 1024d))]</span>
+                </span>
+                <input type="checkbox" role="switch" checked="@_includeWallpaper" @onchange="e => _includeWallpaper = (bool)e.Value!" />
+            </label>
+        }
+
+        <div class="backup-actions">
+            <button type="button" class="button button--primary backup-create" disabled="@(!CanCreate)" @onclick="CreateAsync">@L["Backup_Create"]</button>
+        </div>
+        break;
+
+    case Step.Working:
+        <div class="backup-working" role="status">
+            <div class="startup-spinner" aria-hidden="true"></div>
+            <p>@L["Backup_Working"]</p>
+        </div>
+        break;
+
+    case Step.Result when _result is { } result:
+        <section class="card backup-result" aria-labelledby="backup-result-title">
+            <h2 class="card__title" id="backup-result-title">@L["Backup_ResultTitle"]</h2>
+            <p>@L["Backup_ResultEntries", result.EntryCount]</p>
+            @if (result.RawTrimmed)
+            {
+                <p class="muted backup-raw-cut">@(result.RawFromDay is { } from
+                    ? L["Backup_RawFrom", from.ToString("d", UiCulture)]
+                    : L["Backup_RawNone"])</p>
+            }
+            @if (result.SkippedCount > 0)
+            {
+                <p class="field-error--box backup-incomplete" role="alert">@L["Backup_ResultIncomplete", result.SkippedCount]</p>
+            }
+            <p class="muted">@L["Backup_ResultHint"]</p>
+            <div class="backup-actions">
+                <button type="button" class="button button--primary backup-save" disabled="@_handing" @onclick="SaveAsync">@L["Backup_Save"]</button>
+                <button type="button" class="button button--secondary backup-share" disabled="@_handing" @onclick="ShareAsync">@L["Backup_Share"]</button>
+            </div>
+            @if (_handOff is { } message)
+            {
+                <p class="@(_handOffFailed ? "field-error" : "muted")" role="@(_handOffFailed ? "alert" : "status")">@L[message]</p>
+            }
+        </section>
+        <div class="backup-actions">
+            <button type="button" class="button button--secondary backup-done" @onclick="CloseAsync">@L["Common_Done"]</button>
+        </div>
+        break;
+
+    case Step.Failed:
+        <p class="field-error--box backup-error" role="alert">@L[_failure == BackupFailure.TooLarge ? "Backup_ErrorTooLarge" : "Backup_ErrorFailed"]</p>
+        <div class="backup-actions">
+            <button type="button" class="button button--primary backup-retry" @onclick="() => _step = Step.Passphrase">@L["Backup_TryAgain"]</button>
+            <button type="button" class="button button--secondary" @onclick="CloseAsync">@L["Common_Back"]</button>
+        </div>
+        break;
+}
+
+@code {
+    private enum Step { Passphrase, Working, Result, Failed }
+
+    private enum CopyState { None, Copied, Failed }
+
+    [Parameter] public EventCallback OnClosed { get; set; }
+
+    private Step _step;
+    private bool _useSuggestion = true;
+    private string _suggestion = PassphraseGenerator.Generate();
+    private string _own = "";
+    private string _repeat = "";
+    private bool _show;
+    private bool _confirmed;
+    private CopyState _copyState;
+    private int? _wallpaperBytes;
+    private bool _includeWallpaper;
+    private BackupExportResult? _result;
+    private BackupFailure? _failure;
+    private bool _handing;
+    private string? _handOff;
+    private bool _handOffFailed;
+
+    private bool Mismatch => _repeat.Length > 0 && !string.Equals(_own, _repeat, StringComparison.Ordinal);
+
+    private string Passphrase => _useSuggestion ? _suggestion : _own;
+
+    private bool CanCreate =>
+        _confirmed
+        && PassphraseRules.IsAcceptable(Passphrase)
+        && (_useSuggestion || string.Equals(_own, _repeat, StringComparison.Ordinal));
+
+    private static string Bool(bool value) => value ? "true" : "false";
+
+    private static int StrengthPercent(PassphraseStrength strength) => (int)strength * 25;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _wallpaperBytes = (await Pictures.GetAsync())?.Length;
+        }
+        catch (Exception ex)
+        {
+            // An unreadable picture cannot go into the backup; the option stays hidden.
+            BackupLog.WallpaperUnreadable(Logger, ex.GetType().Name);
+            _wallpaperBytes = null;
+        }
+    }
+
+    // The confirmation is about one passphrase: a different one has to be confirmed again.
+    private void SetMode(bool suggestion)
+    {
+        if (_useSuggestion != suggestion)
+        {
+            _useSuggestion = suggestion;
+            _confirmed = false;
+        }
+    }
+
+    private void Unconfirm() => _confirmed = false;
+
+    private void NewSuggestion()
+    {
+        _suggestion = PassphraseGenerator.Generate();
+        _copyState = CopyState.None;
+        _confirmed = false;
+    }
+
+    private async Task CopyAsync()
+    {
+        try
+        {
+            _copyState = await Clipboard.CopySensitiveAsync(_suggestion) ? CopyState.Copied : CopyState.Failed;
+        }
+        catch (Exception ex)
+        {
+            BackupLog.CopyFailed(Logger, ex.GetType().Name);
+            _copyState = CopyState.Failed;
+        }
+    }
+
+    // After the wait and after a successful save the person gets a confirmation; action buttons stay quiet otherwise
+    // (haptics). The switch in the advanced settings can turn it off.
+    private void Confirm()
+    {
+        if (AppSettings.Current.Preferences.HapticsEnabled)
+        {
+            Haptics.Perform(HapticKind.Confirm);
+        }
+    }
+
+    private async Task CreateAsync()
+    {
+        if (!CanCreate)
+        {
+            return;
+        }
+
+        _step = Step.Working;
+        _failure = null;
+        StateHasChanged();
+        try
+        {
+            // A change that still waits for its pause belongs into the file.
+            await Pending.FlushAllAsync();
+            _result = await Backup.ExportAsync(Passphrase, _includeWallpaper && _wallpaperBytes is not null);
+            _step = Step.Result;
+            Confirm();
+        }
+        catch (Exception ex)
+        {
+            _failure = (ex as BackupException)?.Failure;
+            BackupLog.ExportFailed(Logger, ex.GetType().Name, _failure?.ToString() ?? "none");
+            _step = Step.Failed;
+        }
+    }
+
+    private Task SaveAsync() => HandOffAsync(async (name, file) =>
+    {
+        if (await Files.SaveAsync(name, file))
+        {
+            Confirm();
+            return "Backup_Saved";
+        }
+
+        return null;
+    }, "Backup_SaveFailed", ex => BackupLog.SaveFailed(Logger, ex));
+
+    private Task ShareAsync() => HandOffAsync(async (name, file) =>
+    {
+        await Files.ShareAsync(name, file);
+        return null;
+    }, "Backup_ShareFailed", ex => BackupLog.ShareFailed(Logger, ex));
+
+    private async Task HandOffAsync(Func<string, byte[], Task<string?>> action, string failedKey, Action<string> log)
+    {
+        if (_result is null)
+        {
+            return;
+        }
+
+        _handing = true;
+        _handOff = null;
+        _handOffFailed = false;
+        try
+        {
+            var message = await action(ShareGuard.FileNameFor(Clock.Today()), _result.File);
+            if (message is not null)
+            {
+                _handOff = message;
+            }
+        }
+        catch (Exception ex)
+        {
+            log(ex.GetType().Name);
+            _handOff = failedKey;
+            _handOffFailed = true;
+        }
+        finally
+        {
+            _handing = false;
+        }
+    }
+
+    private Task CloseAsync()
+    {
+        Forget();
+        return OnClosed.InvokeAsync();
+    }
+
+    private void Forget()
+    {
+        _own = _repeat = _suggestion = "";
+        if (_result is not null)
+        {
+            Array.Clear(_result.File);
+            _result = null;
+        }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Forget();
+        }
+
+        base.Dispose(disposing);
+    }
+}

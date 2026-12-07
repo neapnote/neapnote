@@ -1,0 +1,22 @@
+@inject CrashState State
+@* Shows the crash editor while one is requested, on any screen. *@
+@if (State.Editor is { } request)
+{
+    <CrashEditor @key="request" Request="request" />
+}
+
+@code {
+    protected override void OnInitialized() => State.Changed += OnChanged;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            State.Changed -= OnChanged;
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+}

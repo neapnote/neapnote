@@ -1,0 +1,228 @@
+@inject TourState State
+@inject NavigationManager Navigation
+@inject IJSRuntime Js
+@* The running tour. A modal dialog makes the screen below inert, so nothing can be entered by accident, and the system
+   back button and Escape close it like any sheet. The ring and the card are placed by tour.js. *@
+<dialog class="tour" @ref="_dialog" aria-labelledby="@_titleId" @onclose="State.End">
+    @if (State.Current is { } step)
+    {
+        <div class="tour__ring" aria-hidden="true"></div>
+        <div class="tour__card">
+            <div class="tour__progress" aria-hidden="true">
+                @for (var i = 0; i < State.StepCount; i++)
+                {
+                    <span class="@SegmentClass(i)"></span>
+                }
+            </div>
+            <p class="muted tour__count">@L["Tour_Step", State.StepIndex + 1, State.StepCount]</p>
+            <div class="tour__text" aria-live="polite">
+                <h2 id="@_titleId">@L[step.TitleKey]</h2>
+                <p>@L[step.TextKey]</p>
+            </div>
+            <div class="tour__actions">
+                <button type="button" class="button button--quiet" @onclick="EndAsync">@L["Tour_End"]</button>
+                @if (!State.IsFirst)
+                {
+                    <button type="button" class="button" aria-disabled="@(_changing ? "true" : null)" @onclick="BackAsync">@L["Common_Back"]</button>
+                }
+                <button type="button" class="button button--primary" aria-disabled="@(_changing ? "true" : null)" @onclick="NextAsync">@(State.IsLast ? L["Tour_Done"] : L["Common_Next"])</button>
+            </div>
+        </div>
+    }
+</dialog>
+
+@code {
+    private readonly string _titleId = "tour-" + Guid.NewGuid().ToString("N");
+    private ElementReference _dialog;
+    private IJSObjectReference? _module;
+    private bool _shown;
+
+    // The step the dialog shows now, and whether a change of step is still under way.
+    private TourStep? _showing;
+    private bool _changing;
+    private bool _ending;
+    private bool _starting;
+
+    private const string ModulePath = "./_content/Neapnote.Ui/js/tour.js";
+
+    protected override void OnInitialized()
+    {
+        State.Changed += OnChanged;
+        GoToCurrentScreen();
+    }
+
+    private Task NextAsync() => State.IsLast ? EndAsync() : ChangeAsync(1, State.Next);
+
+    private Task BackAsync() => ChangeAsync(-1, State.Back);
+
+    private string? SegmentClass(int index) =>
+        index < State.StepIndex ? "tour__segment--done" : index == State.StepIndex ? "tour__segment--current" : null;
+
+    /// <summary>Fades the tour out first, so ending is no cut. During a change of step the card is already gone.</summary>
+    private async Task EndAsync()
+    {
+        if (_ending)
+        {
+            return;
+        }
+
+        _ending = true;
+        try
+        {
+            if (!_changing && _module is not null)
+            {
+                await _module.InvokeVoidAsync("fadeOut", _dialog);
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        finally
+        {
+            _ending = false;
+        }
+
+        State.End();
+    }
+
+    /// <summary>
+    /// Fades out first and changes the step behind it, so no half-changed state is ever seen. Fast taps do not add up.
+    /// The card leaves towards where the person is heading.
+    /// </summary>
+    private async Task ChangeAsync(int offset, Action change)
+    {
+        if (_changing || _ending)
+        {
+            return;
+        }
+
+        _changing = true;
+        try
+        {
+            if (_module is not null)
+            {
+                await _module.InvokeVoidAsync("leave", _dialog, State.StaysOnScreen(offset), offset > 0);
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            return;
+        }
+
+        // Ending stays possible during the fade.
+        if (State.IsRunning)
+        {
+            change();
+        }
+    }
+
+    private void OnChanged() => _ = InvokeAsync(async () =>
+    {
+        if (State.IsRunning && !_shown && !_starting)
+        {
+            await BeginAsync();
+        }
+
+        GoToCurrentScreen();
+        StateHasChanged();
+    });
+
+    /// <summary>At the start the curtain closes over the screen as it is before the tour goes to its first screen.</summary>
+    private async Task BeginAsync()
+    {
+        _starting = true;
+        try
+        {
+            _module ??= await Js.InvokeAsync<IJSObjectReference>("import", ModulePath);
+            await _module.InvokeVoidAsync("begin", _dialog);
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        finally
+        {
+            _starting = false;
+        }
+    }
+
+    private void GoToCurrentScreen()
+    {
+        var route = State.Current?.Route;
+        if (route is null)
+        {
+            // Every way out ends on Today; one that never started has nothing to leave.
+            if (_shown)
+            {
+                Go("");
+            }
+
+            return;
+        }
+
+        Go(route);
+    }
+
+    private void Go(string route)
+    {
+        if (Navigation.ToBaseRelativePath(Navigation.Uri) != route)
+        {
+            // Replaced, not added: the steps do not pile up behind the back button.
+            Navigation.NavigateTo(route, replace: true);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // begin() is still closing the curtain; the step is shown once the first screen is there.
+        if (_starting)
+        {
+            return;
+        }
+
+        try
+        {
+            if (State.Current is { } step)
+            {
+                _module ??= await Js.InvokeAsync<IJSObjectReference>("import", ModulePath);
+                _shown = true;
+                if (!ReferenceEquals(_showing, step))
+                {
+                    _showing = step;
+                    await _module.InvokeVoidAsync("show", _dialog, step.Target);
+                    _changing = false;
+                    StateHasChanged();
+                }
+            }
+            else if (_shown)
+            {
+                _shown = false;
+                _showing = null;
+                _changing = false;
+                if (_module is not null)
+                {
+                    await _module.InvokeVoidAsync("hide", _dialog);
+                }
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; nothing left to show.
+        }
+    }
+
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        State.Changed -= OnChanged;
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("hide", _dialog);
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+    }
+}

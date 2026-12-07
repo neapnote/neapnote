@@ -1,0 +1,52 @@
+@inject LinkOpener Opener
+@* A row of "Contact and details" that opens its address: the whole row is the target, the address in the link
+   color, the "opens outside" icon in place of the chevron. Without a host that can open other apps it is the plain
+   row with selectable text. *@
+@if (Opener.IsAvailable)
+{
+    <a class="list-row info-row ext-row @Class" href="@LinkOpener.AddressOf(Address, Mail)" @onclick="() => Tap.OpenAsync(Address, Mail)" @onclick:preventDefault>
+        <span class="ext-row__text">
+            <span class="choice-note">@Label</span>
+            <span class="choice-title info-row__value"><AddressText Address="@Address" /></span>
+            @if (Note is not null)
+            {
+                <span class="choice-note">@Note</span>
+            }
+            <LinkStatus Outcome="Tap.Outcome" />
+        </span>
+        <ExternalIcon />
+        <span class="visually-hidden">@L["Common_OpensOutside"]</span>
+    </a>
+}
+else
+{
+    <div class="list-row info-row @Class">
+        <span class="choice-note">@Label</span>
+        <span class="choice-title info-row__value">@Address</span>
+        @if (Note is not null)
+        {
+            <span class="choice-note">@Note</span>
+        }
+    </div>
+}
+
+@code {
+    private LinkTap? _tap;
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string Address { get; set; } = "";
+
+    [Parameter]
+    public string? Note { get; set; }
+
+    [Parameter]
+    public bool Mail { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    private LinkTap Tap => _tap ??= new LinkTap(Opener);
+}

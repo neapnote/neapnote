@@ -1,0 +1,20 @@
+@using Neapnote.Core.Analysis
+@* The strength of a hint as a text chip with three bars; the word carries the meaning, the bars are decoration. *@
+<span class="strength">
+    <span class="strength__bars" aria-hidden="true">
+        @for (var i = 1; i <= 3; i++)
+        {
+            <i class="@(i <= Level ? "on" : null)"></i>
+        }
+    </span>@Text.Strength(Strength)
+</span>
+
+@code {
+    [Parameter, EditorRequired]
+    public HintStrength Strength { get; set; }
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+
+    private int Level => (int)Strength;
+}

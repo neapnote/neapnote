@@ -1,0 +1,629 @@
+@page "/settings/health"
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Platform
+@using Neapnote.Core.Storage
+@inject IHealthDataSource Source
+@inject HealthSyncCoordinator Sync
+@inject HealthSettingsStore Store
+@inject IHealthSampleRepository Samples
+@inject HealthDayStore Days
+@inject IAppSettingsService Settings
+@inject IClock Clock
+@inject ILogger<HealthConnectPage> Logger
+@inject Neapnote.Core.Backup.IRestoreCopies RestoreCopies
+@inject Neapnote.Core.Storage.IDatabaseCompaction Compaction
+@inject IScreenAwake ScreenAwake
+@* Health Connect: the main switch "Use Health Connect" (off by default) on top, the group "Learn more"
+   (how Health Connect works, how neapnote uses the data) always last. Off, only these two. On, before the first grant an explanation with the permission
+   flow, afterwards the status with "Sync now", the values per kind and the source choice. Switching off asks first
+   (HealthOffSheet). Read only; nothing here writes to Health Connect. *@
+
+<PageTitle>@L["Health_Title"]</PageTitle>
+
+<main class="page health-page">
+    <a class="button button--quiet" href="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["Health_Title"]</h1>
+
+    @if (!Sync.IsSupported)
+    {
+        <p class="muted" role="status">@L["Health_NotAvailable"]</p>
+    }
+    else if (_unreadable)
+    {
+        <p class="muted" role="status">@L["Health_Unreadable"]</p>
+    }
+    else if (_loaded)
+    {
+        <div class="list-group health-switch">
+            <label class="list-row toggle-row toggle-row--split">
+                <span>
+                    <span class="choice-title">@L["Health_Use"]</span>
+                    <span class="choice-note">@L["Health_UseDesc"]</span>
+                </span>
+                @* A new key puts the switch back on when switching off is cancelled. *@
+                <input @key="_switchKey" type="checkbox" role="switch" checked="@_health.Enabled"
+                       @onchange="e => SetEnabledAsync((bool)e.Value!)" />
+            </label>
+            @if (_health.Enabled && Connected && Sync.AccessGivenBack)
+            {
+                @* Switched off and on again before the app was closed: Android still takes the access back. *@
+                <p class="health-switch__note" role="status">@L["Health_RevokePending"]</p>
+            }
+        </div>
+
+        @if (_health.Enabled && !Connected)
+        {
+            @* On without access is never silent: "No access any more" when it was there before (taken back after
+               switching off, or in Android), otherwise "One more step"; "Allow access" sits in the card. *@
+            @if (StepCard)
+            {
+                <section class="health-access" aria-labelledby="health-access-title">
+                    <h2 id="health-access-title">@(LostAccess ? L["Health_LostAccessTitle"] : L["Health_StepTitle"])</h2>
+                    <p>@(LostAccess ? L["Health_LostAccessText"] : L["Health_StepText"])</p>
+                    @AllowActions
+                </section>
+            }
+            @if (!LostAccess)
+            {
+                <p>@L["Health_Intro"]</p>
+            }
+            @if (WantedGroups.Count > 0)
+            {
+                <section class="settings-group" aria-labelledby="health-read-heading">
+                    <h2 class="group-title" id="health-read-heading">@L["Health_ReadTitle"]</h2>
+                    <div class="list-group">
+                        @foreach (var group in WantedGroups)
+                        {
+                            <div class="list-row">
+                                <span>
+                                    <span class="choice-title">@L[$"HealthGroup_{group}"]</span>
+                                    <span class="choice-note">@L[$"HealthGroupDesc_{group}"]</span>
+                                </span>
+                            </div>
+                        }
+                    </div>
+                    <HeartSwitch Enabled="_health.HeartEnabled" OnChanged="SetHeartAsync" />
+                </section>
+            }
+            else
+            {
+                <HeartSwitch Enabled="_health.HeartEnabled" OnChanged="SetHeartAsync" />
+                <p class="muted">@L["Health_NothingToRead"]</p>
+                <a class="button button--secondary" href="settings/modules">@L["Health_ToModules"]</a>
+            }
+
+            <p class="choice-note health-promise">@L["Health_Promise"]</p>
+            @if (!StepCard)
+            {
+                <div class="health-actions">
+                    @AllowActions
+                </div>
+            }
+        }
+        else if (_health.Enabled)
+        {
+            <p class="choice-note" role="status">@LastSyncText</p>
+            <div class="health-actions">
+                @if (Missing.Count > 0)
+                {
+                    <button type="button" class="button button--primary" disabled="@_requesting" @onclick="RequestAsync">@L["Health_AllowNew"]</button>
+                    @if (_denied)
+                    {
+                        <p class="choice-note" role="status">@L["Health_Denied"]</p>
+                    }
+                }
+                <button type="button" class="button button--secondary" disabled="@Sync.IsRunning" aria-busy="@Bool(Sync.IsRunning)"
+                        @onclick="SyncNowAsync">
+                    @(Sync.IsRunning ? L["Health_Syncing"] : L["Health_SyncNow"])
+                </button>
+                @if (_syncFailed)
+                {
+                    <p class="choice-note" role="status">@L["Health_SyncFailed"]</p>
+                }
+            </div>
+            <HealthSyncStatus />
+
+            @if (BySource.Count > 0 || Choices.Count > 0 || Empty.Count > 0 || NoAccess.Count > 0)
+            {
+                <section class="settings-group" aria-labelledby="health-values-heading">
+                    <h2 class="group-title" id="health-values-heading">@L["Health_Values"]</h2>
+                    @* Per app the kinds it delivers, as plain text; only a real choice is a row to tap. *@
+                    @if (BySource.Count > 0)
+                    {
+                        <div class="list-group">
+                            @foreach (var (name, kinds) in BySource)
+                            {
+                                <div class="list-row">
+                                    <span>
+                                        <span class="choice-title" translate="no">@name</span>
+                                        <span class="choice-note">@string.Join(", ", kinds.Select(k => L[$"HealthKind_{k}"].Value))</span>
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    @if (Choices.Count > 0)
+                    {
+                        <div class="list-group">
+                            @foreach (var choice in Choices)
+                            {
+                                <button type="button" class="list-row list-row--button" aria-haspopup="dialog"
+                                        @onclick="() => _sheetKind = choice.Kind">
+                                    <span>
+                                        <span class="choice-title">@L["Health_SourceTitle", L[$"HealthKind_{choice.Kind}"].Value]</span>
+                                        <span class="choice-note">@choice.Note</span>
+                                    </span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                                </button>
+                            }
+                        </div>
+                    }
+                    @if (NoAccess.Count > 0)
+                    {
+                        <p class="choice-note group-hint">@L["Health_NoAccessList", Names(NoAccess)]</p>
+                    }
+                    @* Kinds without values stay folded: a long list of what is missing would only weigh. *@
+                    @if (Empty.Count > 0)
+                    {
+                        <div class="health-empty">
+                            <button type="button" class="button button--quiet markers__more" aria-expanded="@Bool(_emptyOpen)"
+                                    aria-controls="health-empty-body" @onclick="() => _emptyOpen = !_emptyOpen">
+                                @(_emptyOpen ? L["Health_EmptyLess"] : L["Health_EmptyMore", Empty.Count])
+                            </button>
+                            @if (_emptyOpen)
+                            {
+                                <div class="health-empty__body" id="health-empty-body">
+                                    <p class="choice-note">@Names(Empty)</p>
+                                    <p class="choice-note">@L["Health_EmptyNote"]</p>
+                                </div>
+                            }
+                        </div>
+                    }
+                </section>
+            }
+
+            <HeartSwitch Enabled="_health.HeartEnabled" OnChanged="SetHeartAsync" />
+
+            <div class="health-actions">
+                <button type="button" class="button button--secondary" @onclick="OpenHealthConnectAsync">@L["Health_ManageAccess"]</button>
+                @if (_deleted)
+                {
+                    <p class="choice-note" role="status">@L["Health_Deleted"]</p>
+                }
+                else if (_confirmingDelete)
+                {
+                    <div class="card health-delete" role="group" aria-labelledby="health-delete-title">
+                        <h2 id="health-delete-title">@L["Health_DeleteTitle"]</h2>
+                        <p>@L["Health_DeleteText"]</p>
+                        @if (_hasRestoreCopy)
+                        {
+                            <p class="health-delete-copy">@L["Health_DeleteCopyNote"]</p>
+                        }
+                        <BusyActions Busy="_deleting" Text="@L["Health_Deleting"]" ButtonsClass="health-delete__actions">
+                            <button type="button" class="button button--primary" @onclick="() => _confirmingDelete = false">@L["Common_Cancel"]</button>
+                            <button type="button" class="button button--secondary" @onclick="DeleteAsync">@L["Health_DeleteConfirm"]</button>
+                        </BusyActions>
+                    </div>
+                }
+                else
+                {
+                    <button type="button" class="button button--quiet" @onclick="() => _confirmingDelete = true">@L["Health_Delete"]</button>
+                }
+            </div>
+        }
+
+        <HealthLearnMore />
+    }
+
+    @if (_confirmingOff)
+    {
+        <HealthOffSheet OnKeep="() => SwitchOffAsync(deleteValues: false)" OnDelete="() => SwitchOffAsync(deleteValues: true)"
+                        HasRestoreCopy="_hasRestoreCopy" Busy="_deleting" OnClosed="OffSheetClosed" />
+    }
+
+    @if (_sheetKind is { } kind && Choices.FirstOrDefault(c => c.Kind == kind) is { } sheetRow)
+    {
+        <HealthSourceSheet Title="@L[$"HealthKind_{kind}"]" Sources="sheetRow.Sources"
+                           Selected="@_health.PreferredOrigins.GetValueOrDefault(kind)"
+                           OnChosen="origin => ChooseSourceAsync(kind, origin)" OnClosed="() => _sheetKind = null" />
+    }
+</main>
+
+@code {
+    private bool _loaded;
+    private bool _unreadable;
+    private bool _requesting;
+    private bool _denied;
+    private bool _syncFailed;
+    private bool _confirmingDelete;
+
+    /// <summary>The read values are being deleted: wait line, no second start, back does nothing.</summary>
+    private bool _deleting;
+    private bool _deleted;
+    private bool _emptyOpen;
+    private bool _confirmingOff;
+    private int _switchKey;
+    private HealthDataKind? _sheetKind;
+    private HealthSettings _health = HealthSettings.Defaults;
+    private IReadOnlySet<HealthDataKind> _wanted = new HashSet<HealthDataKind>();
+    private IReadOnlySet<HealthDataKind> _granted = new HashSet<HealthDataKind>();
+    private Dictionary<HealthDataKind, IReadOnlyDictionary<string, int>> _originDays = [];
+    private DateTimeOffset? _lastRunUtc;
+
+    /// <summary>Connected means: at least one kind is granted, wanted or not.</summary>
+    private bool Connected => _granted.Count > 0;
+
+    /// <summary>
+    /// On and synced before, but nothing granted any more: Android took the access back (after switching off, or in
+    /// its settings). "Switch off and delete values" resets the sync state, so that path starts fresh.
+    /// </summary>
+    private bool LostAccess => _health.Enabled && !Connected && _lastRunUtc is not null;
+
+    /// <summary>The card on top while on without access, as long as there is something to allow or a refusal to show.</summary>
+    private bool StepCard => _health.Enabled && !Connected && (_wanted.Count > 0 || _denied || LostAccess);
+
+    /// <summary>"Allow access", or after a refusal the way into Health Connect.</summary>
+    private RenderFragment AllowActions => __builder =>
+    {
+        @if (_denied)
+        {
+            <p class="choice-note" role="status">@L["Health_Denied"]</p>
+            <button type="button" class="button button--secondary" @onclick="OpenHealthConnectAsync">@L["Health_OpenHealthConnect"]</button>
+        }
+        else if (_wanted.Count > 0)
+        {
+            <button type="button" class="button button--primary" disabled="@_requesting" @onclick="RequestAsync">@L["Health_Allow"]</button>
+        }
+    };
+
+    private List<HealthDataKind> Missing => HealthKinds.All.Where(k => _wanted.Contains(k) && !_granted.Contains(k)).ToList();
+
+    /// <summary>The groups of enabled modules for the explanation; heart has its own switch.</summary>
+    private List<HealthGroup> WantedGroups => _wanted.Select(k => k.GroupOf()).Where(g => g != HealthGroup.Heart)
+        .Distinct().OrderBy(g => g).ToList();
+
+    private sealed record SourceChoice(HealthDataKind Kind, string Note, IReadOnlyList<HealthSourceOption> Sources);
+
+    private string SourceName(string origin) => Source.GetSourceName(origin) ?? L["Health_UnknownApp"];
+
+    private string Names(IEnumerable<HealthDataKind> kinds) => string.Join(", ", kinds.Select(k => L[$"HealthKind_{k}"].Value));
+
+    private IEnumerable<HealthDataKind> WithData => HealthKinds.All
+        .Where(k => _wanted.Contains(k) && _granted.Contains(k) && _originDays.GetValueOrDefault(k)?.Count > 0);
+
+    /// <summary>For each app the wanted kinds it has data for; the app with the most kinds first.</summary>
+    private List<(string Name, List<HealthDataKind> Kinds)> BySource => WithData
+        .SelectMany(k => _originDays[k].Keys.Select(origin => (Origin: origin, Kind: k)))
+        .GroupBy(p => p.Origin)
+        .Select(g => (Name: SourceName(g.Key), Kinds: g.Select(p => p.Kind).OrderBy(k => k).ToList()))
+        .OrderByDescending(g => g.Kinds.Count).ThenBy(g => g.Name, StringComparer.Create(UiCulture, ignoreCase: false))
+        .ToList();
+
+    /// <summary>Kinds with data from two or more apps: here the source can be chosen.</summary>
+    private List<SourceChoice> Choices => WithData.Where(k => _originDays[k].Count > 1).Select(ToChoice).ToList();
+
+    private List<HealthDataKind> NoAccess => HealthKinds.All.Where(k => _wanted.Contains(k) && !_granted.Contains(k)).ToList();
+
+    private List<HealthDataKind> Empty => HealthKinds.All
+        .Where(k => _wanted.Contains(k) && _granted.Contains(k) && !(_originDays.GetValueOrDefault(k)?.Count > 0))
+        .ToList();
+
+    private SourceChoice ToChoice(HealthDataKind kind)
+    {
+        var days = _originDays[kind];
+        var sources = days.OrderByDescending(p => p.Value).ThenBy(p => p.Key, StringComparer.Ordinal)
+            .Select(p => new HealthSourceOption(p.Key, SourceName(p.Key), p.Value))
+            .ToList();
+        var note = _health.PreferredOrigins.TryGetValue(kind, out var chosen)
+            ? SourceName(chosen)
+            : L["Health_AutomaticFrom", SourceName(HealthSources.Automatic(days)!)].Value;
+        return new SourceChoice(kind, note, sources);
+    }
+
+    private string LastSyncText
+    {
+        get
+        {
+            if (_lastRunUtc is not { } last)
+            {
+                return L["Health_NotSyncedYet"];
+            }
+
+            var when = HealthTime.Describe(last, Clock, L, UiCulture);
+            return L["Health_LastSync", when];
+        }
+    }
+
+    private static string Bool(bool value) => value ? "true" : "false";
+
+    protected override async Task OnInitializedAsync()
+    {
+        Sync.Started += OnSyncStarted;
+        Sync.Completed += OnSyncCompleted;
+        await LoadAsync();
+    }
+
+    // Only the button changes at the start; the values are loaded again once the run is over, so nothing jumps.
+    private void OnSyncStarted() => _ = InvokeAsync(StateHasChanged);
+
+    private void OnSyncCompleted() => _ = InvokeAsync(async () =>
+    {
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    /// <summary>A safety copy of the last restore exists; deleting the values removes it too, and the texts say so.</summary>
+    private bool _hasRestoreCopy;
+
+    private async Task LoadAsync()
+    {
+        if (!Sync.IsSupported)
+        {
+            return;
+        }
+
+        try
+        {
+            _hasRestoreCopy = await RestoreCopies.ExistsAsync();
+        }
+        catch (Exception ex)
+        {
+            HealthPageLog.LoadFailed(Logger, ex.GetType().Name);
+        }
+
+        try
+        {
+            await Settings.EnsureLoadedAsync();
+            _health = await Store.LoadAsync();
+            _wanted = await Sync.WantedKindsAsync();
+            _granted = await Source.GetGrantedKindsAsync();
+            var days = new Dictionary<HealthDataKind, IReadOnlyDictionary<string, int>>();
+            foreach (var kind in HealthKinds.All.Where(k => _wanted.Contains(k) && _granted.Contains(k)))
+            {
+                days[kind] = await Samples.GetOriginDaysAsync(kind);
+            }
+
+            _originDays = days;
+            _lastRunUtc = (await Store.LoadSyncStateAsync()).LastCompleteRunUtc;
+            _unreadable = false;
+        }
+        catch (RecordUnreadableException)
+        {
+            _unreadable = true;
+        }
+        catch (Exception ex)
+        {
+            HealthPageLog.LoadFailed(Logger, ex.GetType().Name);
+        }
+
+        _loaded = true;
+    }
+
+    private async Task RequestAsync()
+    {
+        _requesting = true;
+        try
+        {
+            var asked = Missing.ToHashSet();
+            var granted = await Source.RequestPermissionsAsync(asked);
+            _denied = !asked.Overlaps(granted);
+            if (!_denied)
+            {
+                // The state is clear again: a later loss of the access gets the start sheet anew. A failure there
+                // changes nothing about the granted access.
+                await ResetAccessPromptAsync();
+                _ = Sync.RunAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            HealthPageLog.RequestFailed(Logger, ex.GetType().Name);
+            _denied = true;
+        }
+        finally
+        {
+            _requesting = false;
+        }
+
+        await LoadAsync();
+    }
+
+    private async Task SyncNowAsync()
+    {
+        _syncFailed = false;
+        var report = await Sync.RunAsync();
+        _syncFailed = report is null || report.Outcome == HealthSyncOutcome.Partial;
+        await LoadAsync();
+    }
+
+    /// <summary>
+    /// On: saved at once; with access already granted (from before the update) a sync starts, otherwise the
+    /// explanation with "Allow access" follows. Off: the sheet asks first.
+    /// </summary>
+    private async Task SetEnabledAsync(bool enabled)
+    {
+        if (!enabled)
+        {
+            _confirmingOff = true;
+            return;
+        }
+
+        _deleted = false;
+        await SaveAsync(_health with { Enabled = true });
+        if (!_health.Enabled)
+        {
+            // Not saved: the switch shows the stored state again.
+            _switchKey++;
+        }
+        else if (Connected)
+        {
+            _ = Sync.RunAsync();
+        }
+    }
+
+    /// <summary>
+    /// Switches off; Android takes the access back once the app is closed. Deleting is "Delete read values". If "off"
+    /// cannot be saved, nothing else happens: no values are deleted and the access stays. Keeping then closes the sheet
+    /// and the switch shows "on" again; deleting keeps the sheet open with a message, since the person asked for it.
+    /// </summary>
+    /// <returns>False when the sheet should stay open.</returns>
+    private async Task<bool> SwitchOffAsync(bool deleteValues)
+    {
+        if (_deleting)
+        {
+            return false;
+        }
+
+        // The sheet stays open with its wait line until the values are gone (it cannot be closed meanwhile). Called
+        // from the sheet, not as an event of this page, so the page renders the wait line itself.
+        _deleting = deleteValues;
+        StateHasChanged();
+        try
+        {
+            if (!await SaveAsync(_health with { Enabled = false }))
+            {
+                return !deleteValues;
+            }
+
+            if (deleteValues)
+            {
+                await DeleteValuesAsync();
+            }
+        }
+        finally
+        {
+            _deleting = false;
+        }
+
+        await Sync.GiveBackAccessAsync();
+        await ResetAccessPromptAsync();
+        _emptyOpen = false;
+        _confirmingDelete = false;
+        await LoadAsync();
+        return true;
+    }
+
+    /// <summary>Off is a clear state: switched on again later, the start sheet may ask anew.</summary>
+    private async Task ResetAccessPromptAsync()
+    {
+        try
+        {
+            await Store.ResetAccessPromptAsync();
+        }
+        catch (Exception ex)
+        {
+            HealthPageLog.SaveFailed(Logger, ex.GetType().Name);
+        }
+    }
+
+    /// <summary>Cancelled (or closed after a choice): the switch shows the saved state again.</summary>
+    private void OffSheetClosed()
+    {
+        _confirmingOff = false;
+        _switchKey++;
+    }
+
+    private async Task SetHeartAsync(bool enabled)
+    {
+        await SaveAsync(_health with { HeartEnabled = enabled });
+    }
+
+    private async Task ChooseSourceAsync(HealthDataKind kind, string? origin)
+    {
+        var chosen = _health.PreferredOrigins.ToDictionary(p => p.Key, p => p.Value);
+        if (origin is null)
+        {
+            chosen.Remove(kind);
+        }
+        else
+        {
+            chosen[kind] = origin;
+        }
+
+        await SaveAsync(_health with { PreferredOrigins = chosen });
+        // Every day is computed again with the new source; the run shows that it takes a moment.
+        _ = Sync.RunAsync();
+    }
+
+    /// <returns>False if the settings could not be saved; the page then shows the stored state again.</returns>
+    private async Task<bool> SaveAsync(HealthSettings settings)
+    {
+        var saved = true;
+        try
+        {
+            await Store.SaveAsync(settings);
+        }
+        catch (Exception ex)
+        {
+            HealthPageLog.SaveFailed(Logger, ex.GetType().Name);
+            saved = false;
+        }
+
+        await LoadAsync();
+        return saved;
+    }
+
+    private Task OpenHealthConnectAsync() => Source.OpenSettingsAsync();
+
+    private async Task DeleteAsync()
+    {
+        // A second tap while deleting does nothing (the buttons are inert then, but a tap may come before the render).
+        if (_deleting)
+        {
+            return;
+        }
+
+        _deleting = true;
+        try
+        {
+            _deleted = await DeleteValuesAsync();
+        }
+        finally
+        {
+            _deleting = false;
+        }
+
+        _confirmingDelete = false;
+        await LoadAsync();
+    }
+
+    /// <summary>
+    /// "Delete read values": samples, day values, the sync state and the safety copy of the last restore (it holds the
+    /// values too), then the database file is compacted, all with the sync paused. Returns
+    /// whether it worked.
+    /// </summary>
+    private async Task<bool> DeleteValuesAsync()
+    {
+        // A running sync ends first and none starts while the values go (it would write its old state back); released
+        // also after a failure. Deleting starts no run afterwards.
+        await using var suspension = await Sync.SuspendAsync(syncAfterwards: false);
+        // The screen timeout must not send the app away halfway; released also after a failure.
+        using var awake = ScreenAwake.KeepOn();
+        try
+        {
+            await Samples.DeleteAllAsync();
+            await Days.ClearAsync();
+            // The next sync imports the 30-day window again instead of continuing with old tokens.
+            await Store.ResetSyncStateAsync();
+            await RestoreCopies.DeleteAllAsync();
+            _hasRestoreCopy = false;
+            // Shrinks the file and empties the -wal, so nothing of the values is left in it.
+            await Compaction.CompactAsync();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            HealthPageLog.DeleteFailed(Logger, ex.GetType().Name);
+            return false;
+        }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        Sync.Started -= OnSyncStarted;
+        Sync.Completed -= OnSyncCompleted;
+    }
+}

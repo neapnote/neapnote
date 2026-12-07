@@ -1,0 +1,16 @@
+@inherits CheckInCardBase<CyclePayload>
+@using Neapnote.Core.Entries
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    <YesNoField Label="@L["Cycle_Menstruating"]" Value="Payload.Menstruating"
+                ValueChanged="v => Update(Payload.WithMenstruating(v))" />
+    @if (Level >= DetailLevel.Standard)
+    {
+        <ChoiceField Label="@L["Cycle_Phase"]" Value="@Payload.Phase" Options="CyclePhaseRules.Allowed(Payload.Menstruating)"
+                     ValueChanged="v => Update(Payload with { Phase = v })" />
+    }
+</ModuleCard>
+
+@code {
+    protected override ModuleId Module => ModuleId.Cycle;
+}

@@ -1,0 +1,58 @@
+@using Neapnote.Core.Report
+@using Neapnote.Ui.Analysis
+@inject IAppSettingsService Settings
+@* "Appendix: notes" (only with "include notes"): one line per text, the date on the left and the text
+   beside it; a kind only for "what came before" (with the crash date) and the dose note (with the medication). The list
+   may break between notes, and a note longer than a sheet between its paragraphs (the page script). *@
+<div class="report-block report-block--head report-block--newpage">
+    <h2 class="report-section">@L["Report_Notes"]</h2>
+</div>
+<div class="report-block" data-split-items=".report-notes > li">
+    <ul class="report-notes">
+        @foreach (var note in Notes)
+        {
+            <li>
+                <span class="report-notes__date">@ReportDates.Short(note.Day, Text.Culture)</span>
+                <div class="report-notes__text">
+                    @{
+                        var paragraphs = note.Text.Split('\n');
+                        var kind = Kind(note);
+                    }
+                    @for (var i = 0; i < paragraphs.Length; i++)
+                    {
+                        @* The kind leads the first line, "What came before? (crash Oct 4): …". *@
+                        <p>@if (i == 0 && kind is not null)
+                            {
+                                <span class="report-notes__kind">@L["Report_NoteKind", kind]</span>
+                            }@paragraphs[i]</p>
+                    }
+                </div>
+            </li>
+        }
+    </ul>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ReportNote> Notes { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+
+    private Dictionary<string, TagOption>? _medications;
+
+    private string? Kind(ReportNote note) => note.Kind switch
+    {
+        ReportNoteKind.BeforeCrash => L["Report_NoteBeforeCrash", ReportDates.Short(note.Day, Text.Culture)].Value,
+        ReportNoteKind.DoseNote => L["Report_NoteDose", Medication(note.TagId)].Value,
+        _ => null,
+    };
+
+    // Names from the full list of medications, hidden ones included; an unknown id gets the neutral text.
+    private string Medication(string? id)
+    {
+        _medications ??= TagOptions.Build(Settings.Current, L, ModuleId.Medication, "items",
+            ModuleCatalog.Get(ModuleId.Medication).Fields.First(f => f.Key == "items").Options);
+        return id is not null && _medications.TryGetValue(id, out var option) ? option.Label : L["History_UnknownTag"].Value;
+    }
+}

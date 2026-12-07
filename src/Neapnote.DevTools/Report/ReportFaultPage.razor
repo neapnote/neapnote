@@ -1,0 +1,43 @@
+@page "/dev/report-fault"
+@using Microsoft.Extensions.DependencyInjection
+@using Microsoft.Extensions.Localization
+@using Neapnote.DevTools.Resources
+@inject IServiceProvider Services
+@inject IStringLocalizer<DevStrings> D
+
+<PageTitle>@D["Fault_Title"]</PageTitle>
+
+<main class="page">
+    <a class="button button--quiet" href="dev/seed">@D["Fault_Back"]</a>
+    <h1>@D["Fault_Title"]</h1>
+    <p class="muted">@D["Fault_Intro"]</p>
+
+    <div class="card">
+        @if (_faults is null)
+        {
+            <p role="status">@D["Fault_Unavailable"]</p>
+        }
+        else
+        {
+            <div class="list-group" role="radiogroup" aria-label="@D["Fault_Title"]">
+                @foreach (var fault in Enum.GetValues<ReportFault>())
+                {
+                    var choice = fault;
+                    <label class="list-row toggle-row">
+                        <span>
+                            <span class="choice-title">@D[$"Fault_{choice}"]</span>
+                            <span class="choice-note">@D[$"Fault_{choice}Note"]</span>
+                        </span>
+                        <input type="radio" name="report-fault" checked="@(_faults.Next == choice)" @onchange="() => _faults.Next = choice" />
+                    </label>
+                }
+            </div>
+        }
+    </div>
+</main>
+
+@code {
+    private ReportFaultSwitch? _faults;
+
+    protected override void OnInitialized() => _faults = Services.GetService<ReportFaultSwitch>();
+}

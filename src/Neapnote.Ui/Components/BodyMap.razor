@@ -1,0 +1,254 @@
+@* The pain body map. One body outline; each marked region is that outline clipped to its zone and
+   tinted on the blue-to-red scale. Borders show only where the value changes (and as faint guides between unmarked
+   regions), so a leg with one value reads as one area. An invisible layer of rectangles on top takes the taps, so
+   small regions such as hands get a 48 px target. Press, hold and drag draws a rectangle that selects every region
+   whose center lies in it (bodymap.js). ReadOnly drops all of this (report). *@
+@inject IJSRuntime Js
+<div class="body-map @(View == BodyViews.Both ? "body-map--both" : null)">
+    @foreach (var view in Views())
+    {
+        var ids = $"{_id}-{view}";
+        var outline = $"#{ids}-body";
+        var bodyClip = $"url(#{ids}-clip)";
+        var imageLeft = BodyMapGeometry.SideOnImageLeft(view);
+        var placed = BodyMapGeometry.For(view);
+        var selected = placed.Where(p => SelectedRegionIds.Contains(p.Region.Id)).ToList();
+        <svg class="body-map__view" @ref="_svg" viewBox="0 0 @Number(BodyMapGeometry.Width) @Number(BodyMapGeometry.Height)"
+             role="@(ReadOnly ? "img" : "group")" aria-label="@(ReadOnly && Label is not null ? Label : L[$"BodyMap_{view}"].Value)">
+            <defs>
+                <path id="@($"{ids}-body")" d="@BodyMapGeometry.Outline" />
+                <clipPath id="@($"{ids}-clip")"><use href="@outline" /></clipPath>
+                @* A soft light from the upper left gives the tints a slight sheen. *@
+                <linearGradient id="@($"{ids}-sheen")" x1="0" y1="0" x2="1" y2="0.35">
+                    <stop class="body-map__sheen-light" offset="0" />
+                    <stop class="body-map__sheen-fade" offset="0.42" />
+                    <stop class="body-map__sheen-clear" offset="0.6" />
+                    <stop class="body-map__sheen-shade" offset="1" />
+                </linearGradient>
+                @foreach (var region in placed)
+                {
+                    <clipPath id="@($"{ids}-{region.Region.Id}")"><polygon points="@region.ZonePoints" /></clipPath>
+                }
+                @if (selected.Count > 0)
+                {
+                    <clipPath id="@($"{ids}-selection")">
+                        @foreach (var region in selected)
+                        {
+                            <polygon points="@region.ZonePoints" />
+                        }
+                    </clipPath>
+                }
+            </defs>
+
+            <text class="body-map__side" x="6" y="16" aria-hidden="true">@SideShort(imageLeft)</text>
+            <text class="body-map__side" x="234" y="16" text-anchor="end" aria-hidden="true">@SideShort(Opposite(imageLeft))</text>
+
+            <g aria-hidden="true">
+                <use class="body-map__body" href="@outline" />
+                @foreach (var region in placed)
+                {
+                    var mark = MarkOf(region.Region.Id);
+                    <use class="@RegionClass(mark)" href="@outline" data-region="@region.Region.Id"
+                         clip-path="@($"url(#{ids}-{region.Region.Id})")" style="@(mark is { Level: { } level } ? $"--level: {level}" : null)" />
+                }
+
+                <use class="body-map__sheen" href="@outline" fill="@($"url(#{ids}-sheen)")" />
+
+                <g class="body-map__borders" clip-path="@bodyClip">
+                    @foreach (var edge in BodyMapGeometry.Edges(view))
+                    {
+                        if (BorderClass(edge) is { } borderClass)
+                        {
+                            <line class="@borderClass" x1="@Number(edge.From.X)" y1="@Number(edge.From.Y)"
+                                  x2="@Number(edge.To.X)" y2="@Number(edge.To.Y)" />
+                        }
+                    }
+                </g>
+
+                <g class="body-map__anatomy">
+                    @foreach (var line in BodyMapGeometry.Anatomy(view))
+                    {
+                        <path d="@line" />
+                    }
+                </g>
+                <use class="body-map__contour" href="@outline" />
+
+                @* The selection is outlined as a whole: its borders to unselected regions and the contour within it. *@
+                @if (selected.Count > 0)
+                {
+                    <g class="body-map__selection" clip-path="@bodyClip">
+                        @foreach (var edge in BodyMapGeometry.Edges(view))
+                        {
+                            if (SelectedRegionIds.Contains(edge.RegionA) != SelectedRegionIds.Contains(edge.RegionB))
+                            {
+                                <line x1="@Number(edge.From.X)" y1="@Number(edge.From.Y)" x2="@Number(edge.To.X)" y2="@Number(edge.To.Y)" />
+                            }
+                        }
+                    </g>
+                    <use class="body-map__selection-contour" href="@outline" clip-path="@($"url(#{ids}-selection)")" />
+                }
+            </g>
+
+            @if (!ReadOnly)
+            {
+                <rect class="body-map__lasso" aria-hidden="true" />
+                <g>
+                    @foreach (var region in placed)
+                    {
+                        var id = region.Region.Id;
+                        var mark = MarkOf(id);
+                        <rect class="body-map__hit" x="@Number(region.Hit.X)" y="@Number(region.Hit.Y)"
+                              width="@Number(region.Hit.Width)" height="@Number(region.Hit.Height)"
+                              role="button" tabindex="0" data-region="@id" aria-label="@HitLabel(region.Region, mark)"
+                              aria-pressed="@((mark is not null).ToString().ToLowerInvariant())"
+                              aria-current="@(SelectedRegionIds.Contains(id) ? "true" : null)"
+                              @onclick="() => OnRegionTap.InvokeAsync(id)" @onkeydown="e => OnKeyAsync(e, id)" />
+                    }
+                </g>
+            }
+        </svg>
+    }
+</div>
+
+@code {
+    // Element ids for clip paths must be unique per map, since a page may show several (report).
+    private readonly string _id = "bm-" + Guid.NewGuid().ToString("N");
+
+    /// <summary>Front, Back or Both (side by side, meant for the read-only report).</summary>
+    [Parameter]
+    public BodyViews View { get; set; } = BodyViews.Front;
+
+    /// <summary>Marked regions by id. Regions without a mark are drawn empty.</summary>
+    [Parameter]
+    public IReadOnlyDictionary<string, BodyMapMark> Marks { get; set; } = new Dictionary<string, BodyMapMark>();
+
+    /// <summary>The regions being edited together; they are outlined as one.</summary>
+    [Parameter]
+    public IReadOnlyCollection<string> SelectedRegionIds { get; set; } = [];
+
+    [Parameter]
+    public EventCallback<string> OnRegionTap { get; set; }
+
+    /// <summary>Raised with the regions inside a rectangle drawn by press, hold and drag (none when it caught nothing).</summary>
+    [Parameter]
+    public EventCallback<IReadOnlyList<string>> OnRegionsSelected { get; set; }
+
+    [Parameter]
+    public bool ReadOnly { get; set; }
+
+    /// <summary>Accessible description of a read-only map, e.g. a summary of the marks.</summary>
+    [Parameter]
+    public string? Label { get; set; }
+
+    private ElementReference _svg;
+    private IJSObjectReference? _module;
+    private DotNetObjectReference<BodyMap>? _self;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || ReadOnly)
+        {
+            return;
+        }
+
+        try
+        {
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/bodymap.js");
+            _self = DotNetObjectReference.Create(this);
+            if (_module is not null)
+            {
+                await _module.InvokeVoidAsync("attach", _svg, _self);
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; the map is not shown anymore.
+        }
+    }
+
+    /// <summary>Moves the regions into view above the editor that just opened over the map.</summary>
+    public async Task RevealAsync(IReadOnlyList<string> regionIds)
+    {
+        if (_module is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _module.InvokeVoidAsync("reveal", _svg, regionIds);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; the map is not shown anymore.
+        }
+    }
+
+    /// <summary>Called by bodymap.js with the corners of the drawn rectangle, in map units.</summary>
+    [JSInvokable]
+    public Task OnAreaSelected(double x1, double y1, double x2, double y2)
+    {
+        var area = new MapRect(Math.Min(x1, x2), Math.Min(y1, y2), Math.Abs(x2 - x1), Math.Abs(y2 - y1));
+        var ids = BodyMapGeometry.RegionsIn(View == BodyViews.Back ? BodyViews.Back : BodyViews.Front, area);
+        return ids.Count == 0 ? Task.CompletedTask : OnRegionsSelected.InvokeAsync(ids);
+    }
+
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        try
+        {
+            if (_module is not null)
+            {
+                await _module.InvokeVoidAsync("detach", _svg);
+                await _module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone, and with it the listeners.
+        }
+
+        _self?.Dispose();
+    }
+
+    private static string Number(double value) => BodyMapGeometry.Format(value);
+
+    private static BodySide Opposite(BodySide side) => side == BodySide.Left ? BodySide.Right : BodySide.Left;
+
+    private static string RegionClass(BodyMapMark? mark) => mark switch
+    {
+        null => "body-map__region",
+        { Level: null } => "body-map__region body-map__region--marked body-map__region--unrated",
+        _ => "body-map__region body-map__region--marked",
+    };
+
+    private IEnumerable<BodyViews> Views() => View == BodyViews.Both ? [BodyViews.Front, BodyViews.Back] : [View];
+
+    private BodyMapMark? MarkOf(string id) => Marks.TryGetValue(id, out var mark) ? mark : null;
+
+    private string SideShort(BodySide side) => L[$"BodyMap_Side{side}Short"];
+
+    private string HitLabel(BodyRegion region, BodyMapMark? mark) =>
+        mark?.Description is { Length: > 0 } description
+            ? L["BodyMap_RegionValue", L[region.LabelKey].Value, description]
+            : L[region.LabelKey];
+
+    /// <summary>
+    /// No border inside an area of one value; a fine line where the value changes, dotted next to a region without
+    /// intensity; a faint guide between unmarked regions.
+    /// </summary>
+    private string? BorderClass(ZoneEdge edge)
+    {
+        var (a, b) = (MarkOf(edge.RegionA), MarkOf(edge.RegionB));
+        return (a, b) switch
+        {
+            (null, null) => "body-map__border body-map__border--guide",
+            _ when a is not null && b is not null && a.Level == b.Level => null,
+            _ when a is { Level: null } || b is { Level: null } => "body-map__border body-map__border--unrated",
+            _ => "body-map__border",
+        };
+    }
+
+    private Task OnKeyAsync(KeyboardEventArgs e, string id) =>
+        e.Key is "Enter" or " " ? OnRegionTap.InvokeAsync(id) : Task.CompletedTask;
+}

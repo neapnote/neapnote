@@ -1,0 +1,22 @@
+﻿@using Neapnote.Ui.Theme
+@inject Neapnote.Core.Settings.IAppSettingsService Settings
+@inject Neapnote.Ui.Localization.CultureService Culture
+<!DOCTYPE html>
+<html lang="@Culture.Current.Name" data-theme="@Settings.Current.Preferences.Theme.ToCssValue()" data-font="@Settings.Current.Preferences.Font.ToCssValue()" data-large-text="@Settings.Current.Preferences.LargeText" data-wallpaper="@Settings.Current.Preferences.Wallpaper.ToCssValue()">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <ResourcePreloader />
+    <link rel="stylesheet" href="@Assets["_content/Neapnote.Ui/css/app.css"]" />
+    <ImportMap />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>

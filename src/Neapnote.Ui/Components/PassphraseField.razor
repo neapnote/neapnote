@@ -1,0 +1,63 @@
+@* A passphrase input with a clear button. The button shows only while there is text, and tapping it keeps the
+   focus (and the keyboard) in the field. The passphrase stays in the component state and is never logged. *@
+<div class="passphrase-field">
+    <input @ref="_input" id="@Id" class="text-input passphrase-field__input" type="@(Show ? "text" : "password")"
+           autocomplete="@Autocomplete" autocapitalize="off" autocorrect="off" spellcheck="false" data-haptic="off"
+           value="@Value" @oninput="OnInputAsync" @onkeydown="OnKeyDownAsync"
+           aria-describedby="@DescribedBy" aria-invalid="@(Invalid ? "true" : null)" />
+    @if (Value.Length > 0)
+    {
+        <button type="button" class="icon-button passphrase-field__clear" aria-label="@L["Backup_ClearPassphrase"]"
+                aria-controls="@Id" data-haptic="off" @onpointerdown:preventDefault @onmousedown:preventDefault
+                @onclick="ClearAsync">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+    }
+</div>
+
+@code {
+    private ElementReference _input;
+
+    /// <summary>The id of the input, for the label outside.</summary>
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+
+    [Parameter] public string Value { get; set; } = "";
+
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    /// <summary>Shows the passphrase as plain text.</summary>
+    [Parameter] public bool Show { get; set; }
+
+    [Parameter] public string Autocomplete { get; set; } = "off";
+
+    [Parameter] public string? DescribedBy { get; set; }
+
+    [Parameter] public bool Invalid { get; set; }
+
+    /// <summary>Raised on Enter while the field has text.</summary>
+    [Parameter] public EventCallback OnEnter { get; set; }
+
+    private Task OnInputAsync(ChangeEventArgs e) => ValueChanged.InvokeAsync(e.Value as string ?? "");
+
+    private async Task OnKeyDownAsync(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && Value.Length > 0)
+        {
+            await OnEnter.InvokeAsync();
+        }
+    }
+
+    private async Task ClearAsync()
+    {
+        await ValueChanged.InvokeAsync("");
+        try
+        {
+            // The pointer events keep the focus already; this covers keyboard and assistive input.
+            await _input.FocusAsync();
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or Microsoft.JSInterop.JSException)
+        {
+            // The field is gone (the page moved on); nothing to focus.
+        }
+    }
+}

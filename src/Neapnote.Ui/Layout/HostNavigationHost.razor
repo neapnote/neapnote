@@ -1,0 +1,25 @@
+@inject HostNavigation Requests
+@inject NavigationManager Navigation
+@inject Microsoft.Extensions.Logging.ILogger<HostNavigationHost> Logger
+@* Carries out the navigation requests of the host (HostNavigation); rendered once in StartupGate. *@
+
+@code {
+    protected override void OnInitialized()
+    {
+        Requests.Requested += OnRequested;
+        Go();
+    }
+
+    private void OnRequested() => _ = InvokeAsync(Go);
+
+    private void Go()
+    {
+        if (Requests.Take() is { } route)
+        {
+            HostNavigationLog.Navigating(Logger);
+            Navigation.NavigateTo(route);
+        }
+    }
+
+    protected override void Dispose(bool disposing) => Requests.Requested -= OnRequested;
+}

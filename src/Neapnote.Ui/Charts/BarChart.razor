@@ -1,0 +1,39 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@* An amount per day as thin bars on a zero baseline. A true 0 is a stroke on the baseline; a gap draws nothing.
+   Days are never added up to weeks: that would have to invent the missing days. *@
+@{
+    var max = ChartGeometry.NiceMax(Series.Stats?.Max ?? 0, whole: Series.Unit == SeriesUnit.Number);
+    var bars = ChartGeometry.Bars(Series.Values, max);
+}
+<ChartFrame Title="@Title" Summary="@Summary" Facts="Facts" Help="@Help" Values="Series.Values" Ruler="Ruler" From="Series.From" Days="Series.Days" Ticks="ChartGeometry.Ticks(0, max)"
+            Bands="Bands" Culture="Culture">
+    <path class="chart__bar" d="@bars.Fill" />
+    <path class="chart__bar-zero" d="@bars.Zero" />
+</ChartFrame>
+
+@code {
+    [Parameter, EditorRequired]
+    public ChartSeries Series { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string Summary { get; set; } = "";
+
+    [Parameter]
+    public IReadOnlyList<ChartFact> Facts { get; set; } = [];
+
+    [Parameter]
+    public string? Help { get; set; }
+
+    [Parameter]
+    public ChartRulerInfo? Ruler { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<ChartBand> Bands { get; set; } = [];
+
+    [Parameter]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+}

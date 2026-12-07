@@ -1,0 +1,26 @@
+@* The color scale of the body map, blue (none) to red (very strong). Banded shows mild/moderate/severe at the
+   values the buttons store (3/6/9), otherwise 0 and 10. Decorative: the intensities are also given as text. *@
+<div class="intensity-legend" aria-hidden="true">
+    <div class="intensity-legend__bar"></div>
+    <div class="intensity-legend__labels">
+        @if (Banded)
+        {
+            @foreach (var band in Bands)
+            {
+                <span style="left: @(Intensity.ToValue(band) * 10)%">@L[$"Intensity_{band}"]</span>
+            }
+        }
+        else
+        {
+            <span style="left: 0%">@Intensity.Range.Min</span>
+            <span style="left: 100%">@Intensity.Range.Max</span>
+        }
+    </div>
+</div>
+
+@code {
+    private static readonly IntensityBand[] Bands = [IntensityBand.Mild, IntensityBand.Moderate, IntensityBand.Severe];
+
+    [Parameter]
+    public bool Banded { get; set; }
+}

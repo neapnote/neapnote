@@ -1,0 +1,16 @@
+@* Shown only when a tap could not open the address. *@
+@if (Outcome is LinkOutcome.Copied or LinkOutcome.NotOpened)
+{
+    <span class="link-status" role="status">
+        @L["Common_LinkNoApp"]
+        @if (Outcome == LinkOutcome.Copied)
+        {
+            @(" ")@L["Common_LinkCopied"]
+        }
+    </span>
+}
+
+@code {
+    [Parameter]
+    public LinkOutcome? Outcome { get; set; }
+}

@@ -1,0 +1,39 @@
+# Build output
+bin/
+obj/
+TestResults/
+*.log
+
+# IDE
+.idea/
+.vs/
+*.user
+*.suo
+
+# Secrets and signing material
+.env*
+*.keystore
+*.jks
+
+# User data must never land in the repo
+*.db
+*.db-shm
+*.db-wal
+*.neapbak
+# Test fixtures only (encrypted with a test passphrase, no real data).
+!tests/Neapnote.Data.Tests/Backup/Golden/*.neapbak
+
+# DevHost data (database and unprotected dev key)
+src/Neapnote.DevHost/App_Data/
+
+# Screenshots pasted into the repository root are never committed
+/*.png
+/*.jpg
+/*.jpeg
+
+# Android build output and local SDK settings
+*.apk
+*.aab
+
+# Dev data when the DevHost runs from the repository root
+/App_Data/

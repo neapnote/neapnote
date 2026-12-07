@@ -1,0 +1,72 @@
+@using Neapnote.Core.CheckIn
+@inject IAppSettingsService Settings
+@inject TagFavorites Favorites
+@* The tag picker of one TagSet field with its plumbing: favorites, hidden tags, restoring and creating tags.
+   The card owns the selection and gets the toggles. *@
+<TagPicker Label="@Label" Favorites="_favorites" Others="Others()" HiddenOptions="Hidden()"
+           Selected="Selected" AddLabel="@AddLabel" CollapseKey="@($"{Module}.{FieldKey}")" OnToggle="OnToggle" OnRestore="RestoreAsync" CreateTag="CreateTagAsync" />
+
+@code {
+    private IReadOnlyList<string> _favoriteIds = [];
+    private IReadOnlyList<TagOption> _favorites = [];
+
+    [Parameter, EditorRequired]
+    public ModuleId Module { get; set; }
+
+    [Parameter, EditorRequired]
+    public string FieldKey { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public DateOnly Day { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    /// <summary>The built-in tags of the field; empty for a field with only the person's own tags.</summary>
+    [Parameter]
+    public IReadOnlyList<CatalogItem> Catalog { get; set; } = [];
+
+    /// <summary>Text of the "add own" button; defaults to a general one.</summary>
+    [Parameter]
+    public string? AddLabel { get; set; }
+
+    [Parameter]
+    public IReadOnlyCollection<string> Selected { get; set; } = [];
+
+    /// <summary>Raised with the tag id on a tap, and for a tag that was just created or shown again.</summary>
+    [Parameter]
+    public EventCallback<string> OnToggle { get; set; }
+
+    private Dictionary<string, TagOption> Options() =>
+        TagOptions.Build(Settings.Current, L, Module, FieldKey, Catalog);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Settings.EnsureLoadedAsync();
+        var options = Options();
+        var visible = options.Values.Where(o => !o.Hidden).Select(o => o.Id).ToList();
+        _favoriteIds = (await Favorites.LoadAsync(Day, Module, FieldKey, visible)).Favorites;
+        _favorites = _favoriteIds.Where(options.ContainsKey).Select(id => options[id]).ToList();
+    }
+
+    private List<TagOption> Others() =>
+        Options().Values.Where(o => !o.Hidden && !_favoriteIds.Contains(o.Id)).ToList();
+
+    private List<TagOption> Hidden() => Options().Values.Where(o => o.Hidden).ToList();
+
+    private async Task RestoreAsync(string id)
+    {
+        if (!await TrySaveAsync(() => Settings.SetTagHiddenAsync(Module, FieldKey, id, false)))
+        {
+            return;
+        }
+
+        if (!Selected.Contains(id))
+        {
+            await OnToggle.InvokeAsync(id);
+        }
+    }
+
+    private Task<AddCustomTagResult> CreateTagAsync(string label, string? description) =>
+        Settings.AddCustomTagAsync(Module, FieldKey, label, TagOptions.CatalogLabels(L, Catalog), description);
+}

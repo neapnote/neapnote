@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own FileProvider serves only cacheDir/share/, where an encrypted .neapbak waits for the share dialog. -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

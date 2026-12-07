@@ -1,0 +1,103 @@
+@using System.Globalization
+@using Neapnote.Core.Platform
+@inject CultureService Culture
+@inject IClock Clock
+@* A local date and a clock time with its actions in the header ("Now", and for an optional end "Still running"). An
+   empty optional value shows "Still running" and one button to set it. The date opens the day picker, where one tap
+   decides. A time input that is emptied or incomplete changes nothing: only "Still running" empties the value, and the
+   input shows the value again when it loses focus. The caller turns the value into an instant and may refuse it
+   (Error, shown in a box below, the inputs get an edge). *@
+<div class="datetime-field @(Error is null ? null : "datetime-field--error")" data-haptic="off" role="group" aria-labelledby="@_labelId">
+    <div class="datetime-field__head">
+        <span class="datetime-field__label" id="@_labelId">@Label</span>
+        <div class="datetime-field__actions">
+            @if (OnNow.HasDelegate && (Value is not null || !AllowClear))
+            {
+                <button type="button" class="button button--text" @onclick="OnNow">@L["Common_Now"]</button>
+            }
+            @if (AllowClear && Value is not null)
+            {
+                <button type="button" class="button button--text" @onclick="() => ValueChanged.InvokeAsync(null)">@L["Crash_Ongoing"]</button>
+            }
+        </div>
+    </div>
+    @if (Value is null && AllowClear)
+    {
+        <div class="datetime-field__empty">
+            <span class="muted">@L["Crash_Ongoing"]</span>
+            <button type="button" class="button" @onclick="OnNow">@L["Crash_SetEnd"]</button>
+        </div>
+    }
+    else
+    {
+        <div class="datetime-field__controls" @key="_redraws">
+            <button type="button" class="datetime-field__input datetime-field__date" aria-label="@L["Crash_Date"]" aria-haspopup="dialog"
+                    aria-invalid="@(Error is null ? null : "true")" @onclick="() => _picking = true">@Value?.ToString("d", Culture.Current)</button>
+            <TimeInput Class="datetime-field__input datetime-field__time" AriaLabel="@L["Crash_Time"]" Invalid="Error is not null"
+                       Value="@(Value is { } value ? TimeOnly.FromDateTime(value) : null)" ValueChanged="OnTimeChangedAsync" OnBlur="OnBlur" />
+        </div>
+    }
+    @if (_picking && Value is { } current)
+    {
+        <DayPickerSheet Day="DateOnly.FromDateTime(current)" Max="@(Max?.Invoke() ?? Clock.Today())" OnPicked="OnDatePickedAsync" OnClosed="() => _picking = false" />
+    }
+    @if (Error is not null)
+    {
+        <p class="field-error field-error--box" role="alert">@Error</p>
+    }
+</div>
+
+@code {
+    private readonly string _labelId = "dtf-" + Guid.NewGuid().ToString("N");
+    private int _redraws;
+    private bool _inputEmptied;
+    private bool _picking;
+
+    [Parameter]
+    public DateTime? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<DateTime?> ValueChanged { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    /// <summary>Sets the current time; the caller reads the clock at the tap, not when the field was drawn.</summary>
+    [Parameter]
+    public EventCallback OnNow { get; set; }
+
+    /// <summary>The value is optional: it can be emptied ("Still running") and set again.</summary>
+    [Parameter]
+    public bool AllowClear { get; set; }
+
+    /// <summary>The latest date; read when the day picker opens, so an open sheet offers a day that began meanwhile.</summary>
+    [Parameter]
+    public Func<DateOnly>? Max { get; set; }
+
+    [Parameter]
+    public string? Error { get; set; }
+
+    private void OnBlur()
+    {
+        if (_inputEmptied)
+        {
+            // The value did not change, so only new inputs bring it back on the screen.
+            _inputEmptied = false;
+            _redraws++;
+        }
+    }
+
+    private Task OnDatePickedAsync(DateOnly date) =>
+        Value is { } value ? ValueChanged.InvokeAsync(date.ToDateTime(TimeOnly.FromDateTime(value))) : Task.CompletedTask;
+
+    private Task OnTimeChangedAsync(TimeOnly? time)
+    {
+        if (Value is not { } value || time is not { } chosen)
+        {
+            _inputEmptied = true;
+            return Task.CompletedTask;
+        }
+
+        return ValueChanged.InvokeAsync(value.Date.Add(chosen.ToTimeSpan()));
+    }
+}

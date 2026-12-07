@@ -1,0 +1,16 @@
+@* The two tours as large buttons; used at the end of the onboarding and in the settings. *@
+<div class="tour-choice">
+    <button type="button" class="button tour-choice__option" @onclick="() => OnChosen.InvokeAsync(TourKind.Short)">
+        <span class="choice-title">@L["Tour_Short"]</span>
+        <span class="choice-note">@L["Tour_ShortNote"]</span>
+    </button>
+    <button type="button" class="button tour-choice__option" @onclick="() => OnChosen.InvokeAsync(TourKind.Detailed)">
+        <span class="choice-title">@L["Tour_Detailed"]</span>
+        <span class="choice-note">@L["Tour_DetailedNote"]</span>
+    </button>
+</div>
+
+@code {
+    [Parameter]
+    public EventCallback<TourKind> OnChosen { get; set; }
+}

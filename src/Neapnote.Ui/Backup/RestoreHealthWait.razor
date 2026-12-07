@@ -1,0 +1,70 @@
+@using Neapnote.Core.Health
+@using Neapnote.Ui.Health
+@inject HealthDayStore Days
+@* Inside the notice on Today after a restore with health values: one quiet line while the day values are computed
+   from them (the run starts right after the restore, only with Health Connect switched on). After a while it adds
+   that this can take a while. The user started the restore, so it shows at once. *@
+@if (Days.IsRebuilding)
+{
+    <span class="restore-notice__wait">
+        <span class="health-readout__spinner" aria-hidden="true"></span><span>@HealthWaitText.For(L, preparing: true, _long)</span>
+    </span>
+}
+
+@code {
+    private bool _long;
+    private CancellationTokenSource? _wait;
+
+    protected override void OnInitialized()
+    {
+        Days.RebuildingChanged += OnRebuildingChanged;
+        if (Days.IsRebuilding)
+        {
+            StartWait();
+        }
+    }
+
+    private void OnRebuildingChanged() => _ = InvokeAsync(() =>
+    {
+        if (Days.IsRebuilding)
+        {
+            StartWait();
+        }
+        else
+        {
+            _wait?.Cancel();
+            _long = false;
+        }
+
+        StateHasChanged();
+    });
+
+    private void StartWait()
+    {
+        _wait?.Cancel();
+        var wait = _wait = new CancellationTokenSource();
+        _ = Task.Delay(HealthWaitText.LongAfter, wait.Token).ContinueWith(t =>
+        {
+            if (!t.IsCanceled)
+            {
+                _ = InvokeAsync(() =>
+                {
+                    _long = true;
+                    StateHasChanged();
+                });
+            }
+        }, TaskScheduler.Default);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Days.RebuildingChanged -= OnRebuildingChanged;
+            _wait?.Cancel();
+            _wait?.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
+}

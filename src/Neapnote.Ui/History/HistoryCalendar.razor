@@ -1,0 +1,124 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@using Neapnote.Core.Platform
+@inject IClock Clock
+@inject CultureService Culture
+@* Month calendar of the history. Shade = overall condition, bar at the foot = crash.
+   Every day up to today is a real link to its Today view; later days are empty cells. *@
+@{
+    var culture = Culture.Current;
+    var format = culture.DateTimeFormat;
+    var today = Clock.Today();
+    var calendar = CalendarMonth.Build(Window, Month, format.FirstDayOfWeek, today, Clock.UtcNow, Clock.LocalTimeZone);
+    var previous = CalendarMonth.Previous(calendar.FirstOfMonth);
+    var next = CalendarMonth.Next(calendar.FirstOfMonth, today);
+}
+<section class="cal" data-tour="history-calendar" aria-labelledby="@_titleId">
+    <div class="cal__nav">
+        <button type="button" class="icon-button" disabled="@(previous is null)" aria-label="@L["History_PreviousMonth"]"
+                @onclick="() => MonthChanged.InvokeAsync(previous!.Value)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <h2 class="cal__title" id="@_titleId" aria-live="polite">@calendar.FirstOfMonth.ToString("MMMM yyyy", culture)</h2>
+        <button type="button" class="icon-button" disabled="@(next is null)" aria-label="@L["History_NextMonth"]"
+                @onclick="() => MonthChanged.InvokeAsync(next!.Value)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+    </div>
+
+    <table class="cal__grid">
+        <thead>
+            <tr>
+                @foreach (var weekday in CalendarMonth.WeekDays(format.FirstDayOfWeek))
+                {
+                    <th scope="col" abbr="@format.GetDayName(weekday)">@format.GetShortestDayName(weekday)</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var week in calendar.Weeks)
+            {
+                <tr>
+                    @for (var column = 0; column < week.Count; column++)
+                    {
+                        var cell = week[column];
+                        if (cell is null)
+                        {
+                            <td class="cal__empty"></td>
+                            continue;
+                        }
+
+                        // The crash band goes on in the neighbouring cell. At the end of a row, or next to an empty
+                        // cell (month edge), it is cut like an arrow instead, so it never looks like it ends there.
+                        var openFrom = cell.CrashFromPrevious && (column == 0 || week[column - 1] is null);
+                        var openInto = cell.CrashIntoNext && (column == week.Count - 1 || week[column + 1] is null);
+                        <td>
+                            <a class="cal__day @(cell.Day == today ? "cal__day--today" : null) @(cell.HasCrash ? "cal__day--crash" : null)"
+                               href="@Href(cell.Day, today)" aria-label="@Label(cell, format)" aria-current="@(cell.Day == today ? "date" : null)">
+                                <span class="cal__tile @(cell.Overall is { } level ? $"cal__tile--v{level}" : "cal__tile--none")">
+                                    <span class="cal__number">@cell.Day.Day</span>
+                                </span>
+                                @if (cell.HasCrash)
+                                {
+                                    <span class="cal__crash @(cell.CrashFromPrevious ? "cal__crash--from" : null) @(cell.CrashIntoNext ? "cal__crash--into" : null) @(openFrom ? "cal__crash--open-from" : null) @(openInto ? "cal__crash--open-into" : null) @(cell.CrashRunning ? "cal__crash--running" : null)" aria-hidden="true"></span>
+                                    if (cell.CrashCount > 1)
+                                    {
+                                        <span class="cal__crash-count" aria-hidden="true">@cell.CrashCount</span>
+                                    }
+                                }
+                            </a>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="cal__legend">
+        <span class="cal__legend-title" data-help="HistoryHelp_Calendar">@L["History_Legend"]</span>
+        <div class="cal__scale" data-help="HistoryHelp_Calendar">
+            <span class="cal__swatch cal__tile--none" data-help="HistoryHelp_NoValue">–</span>
+            @for (var level = 1; level <= 5; level++)
+            {
+                <span class="cal__swatch cal__tile--v@(level)">@level</span>
+            }
+            <span class="cal__scale-label cal__scale-label--none" data-help="HistoryHelp_NoValue">@L["History_LegendNone"]</span>
+            <span class="cal__scale-label cal__scale-label--low">@L["EmojiScale_Level1"]</span>
+            <span class="cal__scale-label cal__scale-label--high">@L["EmojiScale_Level5"]</span>
+        </div>
+        <div class="cal__legend-crash" data-help="HistoryHelp_CrashBar"><span class="cal__swatch--crash"></span>@L["History_LegendCrash"]</div>
+    </div>
+</section>
+
+@code {
+    private static int _instances;
+    private readonly string _titleId = $"cal-title-{Interlocked.Increment(ref _instances)}";
+
+    [Parameter, EditorRequired]
+    public HistoryWindow Window { get; set; } = default!;
+
+    /// <summary>The first day of the shown month.</summary>
+    [Parameter, EditorRequired]
+    public DateOnly Month { get; set; }
+
+    [Parameter]
+    public EventCallback<DateOnly> MonthChanged { get; set; }
+
+    /// <summary>Today opens at the root; every other day through <c>?day=</c> (the Today screen).</summary>
+    private static string Href(DateOnly day, DateOnly today) =>
+        day == today ? "./" : $"./?day={CheckInDay.ToQuery(day)}";
+
+    private string Label(CalendarDay cell, DateTimeFormatInfo format)
+    {
+        var date = cell.Day.ToString(format.MonthDayPattern, format);
+        var text = cell.Overall is { } value
+            ? L["History_DayOverall", date, value].Value
+            : L["History_DayNoValue", date].Value;
+        return cell.CrashCount switch
+        {
+            0 => text,
+            1 => $"{text}, {L[cell.CrashRunning ? "History_CrashRunning" : "History_CrashOne"].Value}",
+            _ => $"{text}, {L["History_CrashMany", cell.CrashCount].Value}",
+        };
+    }
+}

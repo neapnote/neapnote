@@ -1,0 +1,82 @@
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Storage
+@inject IStorageRecovery Recovery
+@inject ILogger<SettingsUnreadableNotice> Logger
+
+<main class="page settings-unreadable">
+    @switch (_step)
+    {
+        case Step.Explain:
+            <h1>@L["SettingsError_ResetTitle"]</h1>
+            <p>@L["SettingsError_ResetText"]</p>
+            <div class="settings-unreadable__actions">
+                <button type="button" class="button button--primary" @onclick="Back">@L["SettingsError_Back"]</button>
+                <button type="button" class="button button--secondary" @onclick="() => _step = Step.Confirm">@L["SettingsError_Continue"]</button>
+            </div>
+            break;
+        case Step.Confirm:
+            <h1>@L["SettingsError_ConfirmTitle"]</h1>
+            <p role="alert">@L["SettingsError_ConfirmText"]</p>
+            @if (_failed)
+            {
+                <p role="alert">@L["SettingsError_ResetFailed"]</p>
+            }
+            <div class="settings-unreadable__actions">
+                <button type="button" class="button button--primary" disabled="@_busy" @onclick="Back">@L["SettingsError_Cancel"]</button>
+                <button type="button" class="button button--secondary" disabled="@_busy" @onclick="SetAsideAsync">@L["SettingsError_Confirm"]</button>
+            </div>
+            break;
+        default:
+            <h1>@L["SettingsError_Title"]</h1>
+            <p>@L["SettingsError_Text"]</p>
+            <div class="settings-unreadable__actions">
+                <button type="button" class="button button--primary" @onclick="OnRetry">@L["SettingsError_Retry"]</button>
+                <button type="button" class="button button--secondary" @onclick="() => _step = Step.Explain">@L["SettingsError_Reset"]</button>
+            </div>
+            break;
+    }
+</main>
+
+@code {
+    private enum Step
+    {
+        Notice,
+        Explain,
+        Confirm,
+    }
+
+    private Step _step = Step.Notice;
+    private bool _busy;
+    private bool _failed;
+
+    [Parameter]
+    public EventCallback OnRetry { get; set; }
+
+    private void Back()
+    {
+        _failed = false;
+        _step = Step.Notice;
+    }
+
+    /// <summary>Moves the unreadable settings aside (nothing is deleted) so that their defaults apply, then reloads.</summary>
+    private async Task SetAsideAsync()
+    {
+        _busy = true;
+        _failed = false;
+        try
+        {
+            await Recovery.SetAsideUnreadableSettingsAsync();
+        }
+        catch (Exception ex)
+        {
+            StartupLog.SettingsRecoveryFailed(Logger, ex.GetType().Name);
+            _failed = true;
+            _busy = false;
+            return;
+        }
+
+        _busy = false;
+        _step = Step.Notice;
+        await OnRetry.InvokeAsync();
+    }
+}

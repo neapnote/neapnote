@@ -1,0 +1,105 @@
+@using Neapnote.Core.Entries
+@using Neapnote.Core.Platform
+@inject CrashState State
+@inject CrashText Text
+@inject IClock Clock
+@* Crash card of the Today screen: one tap starts a crash today; earlier days offer to add one. Below it, the crashes
+   that touch the day, each opening the editor. Cards are keyed by day, so Day does not change during their life. *@
+<ModuleCard Module="ModuleId.Crash" Day="Day">
+    @if (_loaded)
+    {
+        if (Day == Clock.Today())
+        {
+            if (State.Running is null)
+            {
+                <button type="button" class="button button--primary crash-start" disabled="@_busy" @onclick="StartAsync">@L["Crash_Start"]</button>
+            }
+        }
+        else
+        {
+            <button type="button" class="button crash-add" @onclick="() => State.OpenNew(Day)">@L["Crash_AddForDay"]</button>
+        }
+
+        if (_error is not null)
+        {
+            <p class="field-error" role="alert">@_error</p>
+        }
+
+        if (_loadFailed)
+        {
+            <p class="field-error" role="alert">@L["CrashError_LoadFailed"]</p>
+        }
+
+        if (_crashes.Count > 0)
+        {
+            <ul class="crash-list">
+                @foreach (var crash in _crashes)
+                {
+                    <li><button type="button" class="crash-row @(CrashService.PayloadOf(crash).EndUtc is null ? "crash-row--running" : null)" @onclick="() => State.OpenEditor(crash.Id, Day)">@Text.Row(crash)</button></li>
+                }
+            </ul>
+        }
+    }
+</ModuleCard>
+
+@code {
+    private IReadOnlyList<Entry> _crashes = [];
+    private bool _loaded;
+    private bool _loadFailed;
+    private bool _busy;
+    private string? _error;
+    private int _version;
+
+    [Parameter, EditorRequired]
+    public DateOnly Day { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        State.Changed += OnStateChanged;
+        await LoadAsync();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            State.Changed -= OnStateChanged;
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void OnStateChanged() => _ = InvokeAsync(async () =>
+    {
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    private async Task LoadAsync()
+    {
+        var version = ++_version;
+        var crashes = await State.GetDayAsync(Day);
+        if (version != _version)
+        {
+            return;
+        }
+
+        // After a failed read the list stays as it was; the next change loads it again.
+        _crashes = crashes ?? _crashes;
+        _loadFailed = crashes is null;
+        _loaded = true;
+    }
+
+    private async Task StartAsync()
+    {
+        if (_busy)
+        {
+            return;
+        }
+
+        _busy = true;
+        var result = await State.StartAsync();
+        _error = result.Result == CrashResult.Saved ? null : Text.Error(result.Result);
+        _busy = false;
+    }
+}

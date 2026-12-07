@@ -1,0 +1,64 @@
+@inherits CheckInCardBase<NutritionPayload>
+@using Neapnote.Core.Entries
+@using Neapnote.Core.Platform
+@inject IClock Clock
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    <TagField Module="Module" FieldKey="tags" Day="Day" Label="@L["Nutrition_Tags"]"
+              Catalog="ModuleCatalog.NutritionTags" Selected="Payload.Tags ?? []" OnToggle="ToggleAsync" />
+    @if (Level >= DetailLevel.Standard)
+    {
+        <NumberField Label="@L["Nutrition_MealCount"]" Help="@Field("mealCount").HelpKey" Value="Payload.MealCount"
+                     Min="ValueRanges.MealCount.Min" Max="ValueRanges.MealCount.Max" FirstValue="1"
+                     ValueChanged="v => Update(Payload with { MealCount = v })" />
+    }
+    @if (Level >= DetailLevel.Detailed)
+    {
+        <TimeField Label="@L["Nutrition_LastMealUtc"]" Value="LastMealLocal" ShowNow="Day == Clock.Today()"
+                   Now="LocalTime.ToLocal(Clock.UtcNow, Clock.LocalTimeZone)" Error="@_timeError"
+                   ValueChanged="SetLastMeal" />
+    }
+</ModuleCard>
+
+@code {
+    private string? _timeError;
+
+    protected override ModuleId Module => ModuleId.Nutrition;
+
+    private static FieldDefinition Field(string key) => ModuleCatalog.Get(ModuleId.Nutrition).FindField(key)!;
+
+    private TimeOnly? LastMealLocal =>
+        Payload.LastMealUtc is { } utc ? LocalTime.ToLocal(utc, Clock.LocalTimeZone) : null;
+
+    private Task ToggleAsync(string id)
+    {
+        var tags = (Payload.Tags ?? []).ToList();
+        if (!tags.Remove(id))
+        {
+            tags.Add(id);
+        }
+
+        Update(Payload with { Tags = tags.Count == 0 ? null : tags });
+        return Task.CompletedTask;
+    }
+
+    private void SetLastMeal(TimeOnly? time)
+    {
+        _timeError = null;
+        if (time is null)
+        {
+            Update(Payload with { LastMealUtc = null });
+            return;
+        }
+
+        // The time is on the day shown; a meal cannot lie ahead of now.
+        var instant = LocalTime.ToUtc(Day, time.Value, Clock.LocalTimeZone);
+        if (instant > Clock.UtcNow)
+        {
+            _timeError = L["TimeField_Future"].Value;
+            return;
+        }
+
+        Update(Payload with { LastMealUtc = instant });
+    }
+}

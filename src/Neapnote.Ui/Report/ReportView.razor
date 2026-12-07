@@ -1,0 +1,81 @@
+@using System.Globalization
+@using Neapnote.Core.Analysis
+@using Neapnote.Core.History
+@using Neapnote.Core.Report
+@using Neapnote.Ui.Analysis
+@using Neapnote.Ui.Charts
+@inject IAppSettingsService Settings
+@inject CrashText CrashTexts
+@* The report: the cover, then the charts per module, hints, crash reviews and, with the
+   option, the notes. Everything is a flow of blocks (.report-block); the page script (reportpages.js) fills A4 sheets
+   with them: a block never breaks, a heading block (--head) stays with the next block, a block with data-split-items
+   may break between those items. Only parameters and the settings for names and order: the same markup serves the preview, printing and the
+   PDF for sharing (static HTML). The texts are for the reader, the doctor: first person or neutral. *@
+@{
+    var culture = Culture;
+    var text = new AnalysisText(L, culture, Settings.Current);
+    var days = Data.To.DayNumber - Data.From.DayNumber + 1;
+    var spans = Data.Window.Spans(Data.Now, Data.Zone).Select(c => c.Span).ToList();
+    var bands = ChartGeometry.Bands(spans, Data.From, days);
+    var health = Data.Health.ToDictionary(d => d.Day);
+    var modules = HistorySeries.Build(Data.Window, health)
+        .Where(m => m.Module != ModuleId.Note && Data.Request.Modules.Contains(m.Module))
+        .OrderBy(m => OrderOf(m.Module))
+        .ToList();
+    var heart = Data.HeartEnabled ? HealthHistorySeries.Heart(Data.From, Data.To, health) : [];
+}
+<div class="report" lang="@culture.TwoLetterISOLanguageName" data-header="@L["Report_Header", ShortPeriod(culture)]"
+     data-footer="@L["Report_Footer"]" data-page="@L["Report_Page"]">
+    <ReportCover Data="Data" Culture="culture" Text="text" />
+
+    @if (modules.Count > 0 || heart.Count > 0)
+    {
+        <div class="report-block report-block--head report-block--newpage">
+            <h2 class="report-section">@L["Report_Charts"]</h2>
+        </div>
+        @foreach (var module in modules)
+        {
+            <ReportModuleSection @key="module.Module" Data="module" Days="days" Bands="bands" Culture="culture"
+                                 Pain="module.Module == ModuleId.Pain ? Data.Pain : null" />
+        }
+        @if (heart.Count > 0)
+        {
+            <ReportHeart Series="heart" Bands="bands" Culture="culture" />
+        }
+    }
+
+    @if (Data.Analysis is { } run && run.Result.Progress.Unlocked)
+    {
+        <ReportHints Data="Data" Run="run" Text="text" />
+    }
+
+    @if (Data.Reviews.Count > 0)
+    {
+        <ReportReviews Data="Data" Text="text" Culture="culture" />
+    }
+
+    @if (Data.HiddenFeatures > 0 && (Data.Analysis is { Result.Progress.Unlocked: true } || Data.Reviews.Count > 0))
+    {
+        @* Counted, never named: nobody should take a missing feature for an unremarkable one. *@
+        <div class="report-block">
+            <p class="report-muted">@(Data.HiddenFeatures == 1 ? L["Report_HiddenOne"] : L["Report_HiddenOther", Data.HiddenFeatures])</p>
+        </div>
+    }
+
+    @if (Data.Request.IncludeNotes && Data.Notes.Count > 0)
+    {
+        <ReportNotes Notes="Data.Notes" Text="text" />
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public ReportData Data { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+
+    private int OrderOf(ModuleId module) => Settings.Current.Modules.FirstOrDefault(m => m.Module == module)?.Order ?? int.MaxValue;
+
+    private string ShortPeriod(CultureInfo culture) => ReportDates.NumericPeriod(Data.From, Data.To, culture);
+}

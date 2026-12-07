@@ -1,0 +1,234 @@
+@page "/settings/advanced"
+@using Neapnote.Ui.Theme
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Platform
+@inject IAppSettingsService Settings
+@inject IHapticsService Haptics
+@inject IImagePickerService Picker
+@inject WallpaperImageStore Pictures
+@inject ILogger<AdvancedSettingsPage> Logger
+
+<PageTitle>@L["Settings_Advanced"]</PageTitle>
+
+<main class="page">
+    <a class="button button--quiet" href="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["Settings_Advanced"]</h1>
+
+    <section aria-labelledby="font-heading">
+        <h2 class="group-title" id="font-heading">@L["Advanced_Font"]</h2>
+        <div class="list-group" role="radiogroup" aria-labelledby="font-heading">
+            @foreach (var font in Enum.GetValues<FontChoice>())
+            {
+                var selected = Settings.Current.Preferences.Font == font;
+                <button type="button" class="list-row" role="radio" aria-checked="@selected.ToString().ToLowerInvariant()"
+                        @onclick="() => SetFontAsync(font)">
+                    <span style="font-family: '@font.ToFamilyName()', system-ui, sans-serif">
+                        <span class="choice-title">@L[$"Font_{font}"]</span>
+                        <span class="choice-note">@L[$"FontNote_{font}"]</span>
+                    </span>
+                    <svg class="check" viewBox="0 0 24 24" aria-hidden="true" hidden="@(!selected)"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                </button>
+            }
+        </div>
+    </section>
+
+    <section aria-labelledby="wallpaper-heading">
+        <h2 class="group-title" id="wallpaper-heading">@L["Advanced_Wallpaper"]</h2>
+        @* One radio group over both cards; the own picture has a card of its own with everything that belongs to it. *@
+        <div class="wallpaper-choices" role="radiogroup" aria-labelledby="wallpaper-heading">
+            <div class="list-group">
+                @foreach (var wallpaper in Enum.GetValues<WallpaperChoice>().Where(w => w != WallpaperChoice.Custom))
+                {
+                    var selected = Settings.Current.Preferences.Wallpaper == wallpaper;
+                    <button type="button" class="list-row" role="radio" aria-checked="@selected.ToString().ToLowerInvariant()"
+                            @onclick="() => SetWallpaperAsync(wallpaper)">
+                        <span class="list-row__lead">
+                            <span class="wallpaper-swatch" data-swatch="@wallpaper.ToCssValue()" aria-hidden="true"></span>
+                            <span>
+                                <span class="choice-title">@L[$"Wallpaper_{wallpaper}"]</span>
+                                <span class="choice-note">@L[$"WallpaperNote_{wallpaper}"]</span>
+                            </span>
+                        </span>
+                        <svg class="check" viewBox="0 0 24 24" aria-hidden="true" hidden="@(!selected)"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    </button>
+                }
+            </div>
+            @if (Picker.IsAvailable)
+            {
+                var custom = Settings.Current.Preferences.Wallpaper == WallpaperChoice.Custom && _hasPicture;
+                <div class="list-group wallpaper-own">
+                    <button type="button" class="list-row" role="radio" aria-checked="@custom.ToString().ToLowerInvariant()"
+                            disabled="@_busy" @onclick="ChooseCustomAsync">
+                        <span class="list-row__lead">
+                            @* Shows the stored picture as a thumbnail (shell.js sets --wallpaper-picture), else the icon. *@
+                            <span class="wallpaper-swatch" data-swatch="custom" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5" /><path d="M3.5 16l5-5 4 4 2.5-2.5 5.5 5.5" /><circle cx="15.5" cy="9.5" r="1.5" /></svg>
+                            </span>
+                            <span>
+                                <span class="choice-title">@L["Wallpaper_Custom"]</span>
+                                <span class="choice-note" role="status">@L[_busy ? "Wallpaper_Preparing" : _hasPicture ? "WallpaperNote_Custom" : "WallpaperNote_CustomEmpty"]</span>
+                            </span>
+                        </span>
+                        <svg class="check" viewBox="0 0 24 24" aria-hidden="true" hidden="@(!custom)"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    </button>
+                    @if (_hasPicture)
+                    {
+                        <div class="wallpaper-own__tools" role="group" aria-label="@L["Wallpaper_Custom"]">
+                            @if (Settings.Current.Preferences.Wallpaper == WallpaperChoice.Custom)
+                            {
+                                var dim = Settings.Current.Preferences.WallpaperDim;
+                                <div class="wallpaper-dim">
+                                    <div class="wallpaper-dim__head">
+                                        <label class="choice-title" for="wallpaper-dim">@L["Wallpaper_Dim"]</label>
+                                        <output for="wallpaper-dim">@L["Wallpaper_DimValue", dim]</output>
+                                    </div>
+                                    @* rangegesture.js: only a tap or a horizontal drag changes it; the inset is half the native thumb. *@
+                                    <div class="wallpaper-dim__surface" data-range-gesture data-range-inset="8">
+                                        <input id="wallpaper-dim" type="range" min="@WallpaperDimming.Min" max="@WallpaperDimming.Max" step="@WallpaperDimming.Step"
+                                               value="@dim" aria-valuetext="@L["Wallpaper_DimValue", dim]" @oninput="SetDimAsync" @key="SaveFailures" />
+                                    </div>
+                                </div>
+                            }
+                            <button type="button" class="wallpaper-own__action" disabled="@_busy" @onclick="ReplaceAsync">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
+                                <span>@L["Wallpaper_Replace"]</span>
+                            </button>
+                            <button type="button" class="wallpaper-own__action" disabled="@_busy" @onclick="RemoveAsync">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 11v5M13.5 11v5" /></svg>
+                                <span>@L["Wallpaper_Remove"]</span>
+                            </button>
+                            <p class="muted wallpaper-own__note">@L["Wallpaper_PrivacyNote"]</p>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        @if (_error is not null)
+        {
+            <p class="field-error" role="alert">@L[_error]</p>
+        }
+    </section>
+
+    <section aria-labelledby="input-heading">
+        <h2 class="group-title" id="input-heading">@L["Advanced_Input"]</h2>
+        <div class="list-group">
+            @* Quiet for haptics.js: turning it on confirms itself below, turning it off must not vibrate. *@
+            <label class="list-row toggle-row toggle-row--split" data-haptic="off">
+                <span>
+                    <span class="choice-title">@L["Advanced_Haptics"]</span>
+                    <span class="choice-note">@L["Advanced_HapticsNote"]</span>
+                </span>
+                <input type="checkbox" role="switch" checked="@Settings.Current.Preferences.HapticsEnabled" @key="SaveFailures"
+                       @onchange="e => SetHapticsAsync((bool)e.Value!)" />
+            </label>
+        </div>
+    </section>
+
+</main>
+
+@code {
+    private bool _hasPicture;
+    private bool _busy;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Picker.IsAvailable)
+        {
+            return;
+        }
+
+        try
+        {
+            _hasPicture = await Pictures.GetAsync() is not null;
+        }
+        catch (Exception ex)
+        {
+            // An unreadable picture can still be replaced or removed.
+            WallpaperLog.LoadFailed(Logger, ex.GetType().Name);
+            _hasPicture = true;
+        }
+    }
+
+    /// <summary>Shows the stored picture again, or asks for one when there is none yet.</summary>
+    private Task ChooseCustomAsync() =>
+        _hasPicture
+            ? TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { Wallpaper = WallpaperChoice.Custom }))
+            : PickAsync();
+
+    private Task ReplaceAsync() => PickAsync();
+
+    private async Task PickAsync()
+    {
+        _error = null;
+        _busy = true;
+        try
+        {
+            var picture = await Picker.PickAsync();
+            if (picture is null)
+            {
+                return;
+            }
+
+            await Pictures.SetAsync(picture);
+            _hasPicture = true;
+            await Settings.UpdatePreferencesAsync(p => p with { Wallpaper = WallpaperChoice.Custom });
+        }
+        catch (ImageUnreadableException)
+        {
+            _error = "Wallpaper_PickUnreadable";
+        }
+        catch (Exception ex)
+        {
+            WallpaperLog.PickFailed(Logger, ex.GetType().Name);
+            _error = "Wallpaper_PickFailed";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task RemoveAsync()
+    {
+        _error = null;
+        _busy = true;
+        try
+        {
+            await Pictures.RemoveAsync();
+            _hasPicture = false;
+            await Settings.UpdatePreferencesAsync(p => p.Wallpaper == WallpaperChoice.Custom ? p with { Wallpaper = WallpaperChoice.None } : p);
+        }
+        catch (Exception ex)
+        {
+            WallpaperLog.RemoveFailed(Logger, ex.GetType().Name);
+            _error = "Wallpaper_RemoveFailed";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private Task SetDimAsync(ChangeEventArgs e) =>
+        int.TryParse(e.Value?.ToString(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var percent)
+            ? TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { WallpaperDim = WallpaperDimming.Normalize(percent) }))
+            : Task.CompletedTask;
+
+    private Task SetWallpaperAsync(WallpaperChoice wallpaper) =>
+        TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { Wallpaper = wallpaper }));
+
+    private async Task SetHapticsAsync(bool enabled)
+    {
+        if (await TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { HapticsEnabled = enabled })) && enabled)
+        {
+            Haptics.Perform(HapticKind.Tap);
+        }
+    }
+
+    private Task SetFontAsync(FontChoice font) =>
+        TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { Font = font }));
+}

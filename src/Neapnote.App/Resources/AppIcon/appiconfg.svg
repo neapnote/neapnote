@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="456" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="halo" cx="96" cy="84" r="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e3e7f5" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#b9a6d9" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#b9a6d9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="60" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e3e7f5" stop-opacity="0.06"/>
+      <stop offset="0.36" stop-color="#e3e7f5" stop-opacity="0.08"/>
+      <stop offset="0.64" stop-color="#e3e7f5" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e3e7f5" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="96" x2="0" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9cc3b6" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#b9a6d9" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="192" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9cc3b6"/>
+      <stop offset="0.46" stop-color="#9cc3b6"/>
+      <stop offset="1" stop-color="#b9a6d9"/>
+    </linearGradient>
+  </defs>
+  <circle cx="96" cy="84" r="80" fill="url(#halo)"/>
+  <circle cx="96" cy="84" r="36" fill="url(#moon)"/>
+  <path d="M-8 112 C22 89 60 89 96 106 C132 123 168 121 200 100 L200 200 L-8 200 Z" fill="#242839"/>
+  <path d="M-8 112 C22 89 60 89 96 106 C132 123 168 121 200 100 L200 200 L-8 200 Z" fill="url(#sea)"/>
+  <path d="M84 132 H108" stroke="#e3e7f5" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round"/>
+  <path d="M89 144 H103" stroke="#e3e7f5" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+  <path d="M93 156 H99" stroke="#e3e7f5" stroke-opacity="0.13" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-8 112 C22 89 60 89 96 106 C132 123 168 121 200 100" fill="none" stroke="url(#wave)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M-8 112 C22 89 60 89 96 106 C132 123 168 121 200 100" fill="none" stroke="#e3e7f5" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round" transform="translate(0,-2.5)"/>
+</svg>

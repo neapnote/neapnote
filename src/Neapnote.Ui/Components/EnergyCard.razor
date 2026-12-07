@@ -1,0 +1,20 @@
+@inherits CheckInCardBase<EnergyPayload>
+@using Neapnote.Core.Entries
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    <EmojiScale Label="@L["Energy_Overall"]" Help="@Field("overall").HelpKey" Value="Payload.Overall"
+                ValueChanged="v => Update(Payload with { Overall = v })" />
+    @if (Level >= DetailLevel.Standard)
+    {
+        <ScaleSlider Label="@L["Energy_Energy"]" Help="@Field("energy").HelpKey" Value="Payload.Energy"
+                     ValueChanged="v => Update(Payload with { Energy = v })" />
+        <ScaleSlider Label="@L["Energy_Mood"]" Help="@Field("mood").HelpKey" Value="Payload.Mood"
+                     ValueChanged="v => Update(Payload with { Mood = v })" />
+    }
+</ModuleCard>
+
+@code {
+    protected override ModuleId Module => ModuleId.Energy;
+
+    private static FieldDefinition Field(string key) => ModuleCatalog.Get(ModuleId.Energy).FindField(key)!;
+}

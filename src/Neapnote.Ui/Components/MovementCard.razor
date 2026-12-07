@@ -1,0 +1,92 @@
+@inherits CheckInCardBase<MovementPayload>
+@using Neapnote.Core.Entries
+@using Neapnote.Core.Health
+@inject IAppSettingsService Settings
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    <EmojiScale Label="@L["Movement_Rating"]" Help="@Field("rating").HelpKey" Value="Payload.Rating"
+                ValueChanged="v => Update(Payload with { Rating = v })" />
+    @if (Level >= DetailLevel.Standard)
+    {
+        var activities = Payload.Activities ?? [];
+        <p class="tag-field__label">@L["Movement_Activities"]</p>
+        <TagField Module="Module" FieldKey="@FieldKey" Day="Day" Label="@L["Movement_Activities"]"
+                  Catalog="ModuleCatalog.ActivityTags" AddLabel="@L["AddOwn_Activity"]" Selected="activities.Select(a => a.TagId).ToList()"
+                  OnToggle="ToggleAsync" />
+        @foreach (var activity in activities)
+        {
+            var current = activity;
+            var name = Names.TryGetValue(current.TagId, out var option) ? option.Label : "";
+            <SelectedItem Name="@name" OnRemove="() => ToggleAsync(current.TagId)">
+                <ScaleSlider Label="@($"{name}: {L["Movement_DurationMinutes"].Value}")" Clearable="false" Value="current.DurationMinutes" Min="0" Max="@MaxMinutes"
+                             Step="5" Format="FormatDuration"
+                             ValueChanged="v => SetDuration(current.TagId, v)" />
+            </SelectedItem>
+        }
+    }
+    <HealthReadout Day="Day" Origin="d => (d.Steps ?? d.WheelchairPushes ?? ActiveOf(d))?.Origin">
+        <Value>@Movement(context)</Value>
+    </HealthReadout>
+</ModuleCard>
+
+@code {
+    private const string FieldKey = "activities";
+    private const int MaxMinutes = 4 * 60;
+
+    protected override ModuleId Module => ModuleId.Movement;
+
+    /// <summary>Active minutes, or <c>null</c> when there are none to speak of (a rounded 0 says nothing).</summary>
+    private static HealthValue? ActiveOf(HealthDay day) =>
+        day.ActiveMinutes is { } active && Math.Round(active.Value) > 0 ? active : null;
+
+    /// <summary>Steps (or pushes without steps) and active minutes, each only when there.</summary>
+    private string Movement(HealthDay day)
+    {
+        var parts = new List<string>();
+        if (day.Steps is { } steps)
+        {
+            parts.Add(L["Health_Steps", Math.Round(steps.Value).ToString("N0", UiCulture)].Value);
+        }
+        else if (day.WheelchairPushes is { } pushes)
+        {
+            parts.Add(L["Health_Pushes", Math.Round(pushes.Value).ToString("N0", UiCulture)].Value);
+        }
+
+        if (ActiveOf(day) is { } active)
+        {
+            parts.Add(L["Health_ActiveMinutes", Math.Round(active.Value).ToString("N0", UiCulture)].Value);
+        }
+
+        return string.Join(" · ", parts);
+    }
+
+    private static FieldDefinition Field(string key) => ModuleCatalog.Get(ModuleId.Movement).FindField(key)!;
+
+    protected override Task OnInitializedAsync() => Task.WhenAll(base.OnInitializedAsync(), Settings.EnsureLoadedAsync());
+
+    private Dictionary<string, TagOption> Names =>
+        TagOptions.Build(Settings.Current, L, Module, FieldKey, ModuleCatalog.ActivityTags);
+
+    private Task ToggleAsync(string id)
+    {
+        var activities = (Payload.Activities ?? []).ToList();
+        if (activities.RemoveAll(a => a.TagId == id) == 0)
+        {
+            activities.Add(new ActivityItem { TagId = id });
+        }
+
+        Update(Payload with { Activities = activities });
+        return Task.CompletedTask;
+    }
+
+    private void SetDuration(string id, int? minutes) =>
+        Update(Payload with
+        {
+            Activities = (Payload.Activities ?? []).Select(a => a.TagId == id ? a with { DurationMinutes = minutes } : a).ToList(),
+        });
+
+    private string FormatDuration(int minutes) =>
+        minutes < 60 ? L["Duration_Minutes", minutes].Value
+        : minutes % 60 == 0 ? L["Duration_Hours", minutes / 60].Value
+        : L["Duration_HoursMinutes", minutes / 60, minutes % 60].Value;
+}

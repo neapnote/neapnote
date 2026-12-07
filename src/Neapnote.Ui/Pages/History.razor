@@ -1,0 +1,314 @@
+@page "/history"
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Entries
+@using Neapnote.Core.History
+@using Neapnote.Core.Modules
+@using Neapnote.Core.Platform
+@using Neapnote.Ui.Charts
+@using Neapnote.Ui.History
+@inject HistoryService Service
+@inject HealthHistoryService HealthHistory
+@inject Neapnote.Core.Health.HealthDayStore HealthDays
+@inject Neapnote.Ui.Health.HealthSyncCoordinator HealthSync
+@inject HistorySession Session
+@inject CrashState State
+@inject CrashText CrashTexts
+@inject IClock Clock
+@inject IAppSettingsService Settings
+@inject CultureService Culture
+@inject ILogger<History> Logger
+
+<PageTitle>@L["Nav_History"]</PageTitle>
+
+<main class="page">
+    <h1 id="history-title" tabindex="-1">@L["Nav_History"]</h1>
+
+    @if (_failed)
+    {
+        <p class="field-error" role="alert">@L["History_LoadFailed"]</p>
+        <button type="button" class="button" @onclick="ReloadAsync">@L["History_Retry"]</button>
+    }
+
+    @if (_shown is { } window)
+    {
+        if (window.SkippedCount > 0)
+        {
+            <p class="muted" role="status">@L["History_UnreadableEntries", window.SkippedCount]</p>
+        }
+
+        <HistoryCalendar Window="window" Month="_month" MonthChanged="SelectMonthAsync" />
+
+        if (_recent is { Entries.Count: 0, Crashes.Count: 0 })
+        {
+            <p class="muted">@L["History_Empty"]</p>
+        }
+
+        <section class="history-charts" aria-labelledby="history-charts-title">
+        <h2 id="history-charts-title" class="history-charts__title">@L["History_Charts"]</h2>
+        <div class="history-range" data-tour="history-range" role="group" aria-labelledby="history-range-title">
+            <h3 id="history-range-title">@L["History_Range"]</h3>
+            <div class="segmented" role="radiogroup" aria-labelledby="history-range-title">
+                @foreach (var option in HistoryRanges.All)
+                {
+                    var choice = option;
+                    <button type="button" class="choice" role="radio" aria-checked="@((choice == _range).ToString().ToLowerInvariant())"
+                            @onclick="() => SelectRangeAsync(choice)">@L["History_RangeDays", choice.Days()]</button>
+                }
+            </div>
+        </div>
+
+        @if (_rangeWindow is { } period)
+        {
+            var crashes = _recent!.SpansIn(period.From, period.To, Clock.UtcNow, Clock.LocalTimeZone);
+            <section class="history-crashes" aria-labelledby="history-crashes-title">
+                <h3 id="history-crashes-title">@L["History_Crashes", _range.Days()]</h3>
+                @if (crashes.Count == 0)
+                {
+                    <p class="muted">@L["History_NoCrashes"]</p>
+                }
+                else
+                {
+                    <ul class="crash-list">
+                        @foreach (var item in crashes)
+                        {
+                            <li>
+                                <button type="button" class="crash-row crash-row--framed @(item.Span.Running ? "crash-row--running" : null)"
+                                        @onclick="() => State.OpenEditor(item.Crash.Id, item.Span.FirstDay)">@CrashTexts.DatedRow(item.Crash)</button>
+                            </li>
+                        }
+                    </ul>
+                }
+            </section>
+
+            @if (HealthDays.IsRebuilding)
+            {
+                <p class="health-readout health-readout--reading history-health-preparing" role="status">
+                    <span class="health-readout__spinner" aria-hidden="true"></span>@L["Health_Preparing"]
+                </p>
+            }
+
+            <div class="history-modules">
+                @if (_modules.Count == 0 && _heart.Count == 0)
+                {
+                    <p class="muted">@L["History_NoValues"]</p>
+                }
+
+                @foreach (var module in _modules.OrderBy(m => OrderOf(m.Module)))
+                {
+                    <HistoryModuleCard @key="module.Module" Data="module" Window="period" Bands="_bands" CrashDays="_crashDays"
+                                       Culture="Culture.Current" SymptomTags="_symptomTags" SelectedSymptom="@_symptom" Chosen="_chosen"
+                                       SymptomSelected="SelectSymptom" />
+                }
+
+                @if (_heart.Count > 0)
+                {
+                    <HistoryHeartCard Series="_heart" Window="period" Bands="_bands" CrashDays="_crashDays" Culture="Culture.Current" />
+                }
+            </div>
+        }
+        </section>
+        @* The way to the report: a row like those of the settings; the period of the charts goes along when the report
+           offers it. *@
+        <nav class="list-group history-report" aria-label="@L["History_Report"]">
+            <a class="list-row" href="@ReportHref">
+                <svg class="history-report__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" /><path d="M10 12h5M10 16h5" /></svg>
+                <span>
+                    <span class="choice-title">@L["History_Report"]</span>
+                    <span class="choice-note">@L["History_ReportNote", ReportDays]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+        </nav>
+    }
+    <BackToTop HeadingId="history-title" />
+</main>
+
+@code {
+    /// <summary>The report with the period of the charts as its first choice (30 or 90 days; 7 days give 90).</summary>
+    private int ReportDays => _range.Days() is 30 or 90 ? _range.Days() : 90;
+
+    private string ReportHref => $"report?range={ReportDays}";
+
+    private HistoryWindow? _recent;
+    private HistoryWindow? _shown;
+    private HistoryWindow? _rangeWindow;
+    private HistoryRange _range;
+    private IReadOnlyList<ModuleSeries> _modules = [];
+    private IReadOnlyDictionary<DateOnly, Neapnote.Core.Health.HealthDay>? _health;
+    private IReadOnlyList<ChartSeries> _heart = [];
+    private IReadOnlyList<ChartBand> _bands = [];
+    private IReadOnlySet<DateOnly> _crashDays = new HashSet<DateOnly>();
+    private IReadOnlyList<string> _symptomTags = [];
+    private string? _symptom;
+    private ChartSeries? _chosen;
+    private DateOnly _month;
+    private bool _failed;
+    private bool _disposed;
+    private int _version;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _month = CalendarMonth.MonthOf(Session.Month ?? Clock.Today());
+        await Settings.EnsureLoadedAsync();
+        _range = Session.Range ?? Settings.Current.Preferences.HistoryRange;
+        _symptom = Session.Symptom;
+        State.Changed += OnCrashChanged;
+        HealthSync.Completed += OnHealthChanged;
+        HealthDays.RebuildingChanged += OnHealthChanged;
+        await LoadAsync();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _disposed = true;
+            State.Changed -= OnCrashChanged;
+            HealthSync.Completed -= OnHealthChanged;
+            HealthDays.RebuildingChanged -= OnHealthChanged;
+        }
+
+        base.Dispose(disposing);
+    }
+
+    // A crash that was started, ended or edited changes the calendar. The editor opening is no change; its closing is.
+    private void OnCrashChanged()
+    {
+        if (State.Editor is null)
+        {
+            _ = InvokeAsync(async () =>
+            {
+                await LoadAsync();
+                StateHasChanged();
+            });
+        }
+    }
+
+    // A sync or a finished rebuild may bring new day values; the shared load reads them only if something changed.
+    private void OnHealthChanged() => _ = InvokeAsync(async () =>
+    {
+        await LoadHealthAsync();
+        Rebuild();
+        StateHasChanged();
+    });
+
+    private async Task ReloadAsync() => await LoadAsync();
+
+    private int OrderOf(ModuleId module) => Settings.Current.Modules.FirstOrDefault(m => m.Module == module)?.Order ?? int.MaxValue;
+
+    /// <summary>
+    /// A shorter range is cut from the loaded 90 days and decrypts nothing. The choice holds for this run even when
+    /// saving it as the next suggestion fails.
+    /// </summary>
+    private async Task SelectRangeAsync(HistoryRange range)
+    {
+        _range = range;
+        Session.Range = range;
+        Rebuild();
+        try
+        {
+            await Settings.UpdatePreferencesAsync(p => p with { HistoryRange = range });
+        }
+        catch (Exception ex)
+        {
+            HistoryLog.RangeSaveFailed(Logger, ex.GetType().Name);
+        }
+    }
+
+    private void SelectSymptom(string? tag)
+    {
+        _symptom = tag;
+        Session.Symptom = tag;
+        Rebuild();
+    }
+
+    /// <summary>The charts of the chosen range, ending today, cut from the loaded days.</summary>
+    private void Rebuild()
+    {
+        if (_recent is null)
+        {
+            return;
+        }
+
+        var today = Clock.Today();
+        var period = _recent.Slice(today.AddDays(1 - _range.Days()), today);
+        var days = period.To.DayNumber - period.From.DayNumber + 1;
+        var spans = _recent.Spans(Clock.UtcNow, Clock.LocalTimeZone).Select(c => c.Span).ToList();
+
+        _rangeWindow = period;
+        _modules = HistorySeries.Build(period, _health);
+        _heart = _health is null ? [] : HealthHistorySeries.Heart(period.From, period.To, _health);
+        _bands = ChartGeometry.Bands(spans, period.From, days);
+        _crashDays = spans.SelectMany(s => Enumerable.Range(0, days).Select(i => period.From.AddDays(i)).Where(s.Contains)).ToHashSet();
+        _symptomTags = HistorySeries.SymptomTags(period);
+        if (_symptom is not null && !_symptomTags.Contains(_symptom))
+        {
+            // Not recorded in this range: no chip to switch off, so the line goes. The choice returns with the symptom.
+            _chosen = null;
+        }
+        else
+        {
+            _chosen = _symptom is null ? null : HistorySeries.SymptomIntensity(period, _symptom);
+        }
+    }
+
+    private Task SelectMonthAsync(DateOnly month)
+    {
+        _month = CalendarMonth.MonthOf(month);
+        Session.Month = _month;
+        return LoadAsync(reloadRecent: false);
+    }
+
+    /// <summary>
+    /// The Health Connect day values of the last 90 days. A failure leaves the charts without them (quiet, as without
+    /// Health Connect) and logs only its type.
+    /// </summary>
+    private async Task LoadHealthAsync()
+    {
+        try
+        {
+            _health = await HealthHistory.LoadRecentAsync();
+        }
+        catch (Exception ex)
+        {
+            HistoryLog.HealthLoadFailed(Logger, ex.GetType().Name);
+        }
+    }
+
+    /// <summary>
+    /// Loads the last 90 days (once per visit and after a crash change) and, for a month outside of them, that month.
+    /// A newer load wins over an older one still running.
+    /// </summary>
+    private async Task LoadAsync(bool reloadRecent = true)
+    {
+        var version = ++_version;
+        try
+        {
+            // Both reads start together; the day values are 90 rows (health_days), never the raw samples.
+            var health = reloadRecent || _health is null ? LoadHealthAsync() : Task.CompletedTask;
+            var recent = reloadRecent || _recent is null ? await Service.LoadRecentAsync() : _recent;
+            await health;
+            var today = Clock.Today();
+            var last = _month.AddMonths(1).AddDays(-1);
+            var to = last > today ? today : last;
+            var shown = recent.Covers(_month, to) ? recent : await Service.LoadAsync(_month, to);
+            if (version != _version || _disposed)
+            {
+                return;
+            }
+
+            _recent = recent;
+            _shown = shown;
+            _failed = false;
+            Rebuild();
+        }
+        catch (Exception ex)
+        {
+            HistoryLog.LoadFailed(Logger, ex.GetType().Name);
+            if (version == _version)
+            {
+                _failed = true;
+            }
+        }
+    }
+}

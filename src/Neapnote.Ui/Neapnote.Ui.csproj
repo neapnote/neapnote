@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.14" />
+    <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Legal texts: XHTML fragments in de and en only, read by their logical name. WithCulture="false" keeps them in
+         the main assembly; MSBuild would otherwise take ".de." for a culture and move the file to a satellite. -->
+    <Content Remove="Legal\**" />
+    <EmbeddedResource Include="Legal\privacy.de.html" LogicalName="Neapnote.Ui.Legal.privacy.de.html" WithCulture="false" />
+    <EmbeddedResource Include="Legal\privacy.en.html" LogicalName="Neapnote.Ui.Legal.privacy.en.html" WithCulture="false" />
+    <!-- Licences: the list of third-party components, their notices and the licence of the app, from the repository root. -->
+    <EmbeddedResource Include="..\..\THIRD_PARTY_NOTICES.md" LogicalName="Neapnote.Ui.Legal.THIRD_PARTY_NOTICES.md" WithCulture="false" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="Neapnote.Ui.Legal.LICENSE" WithCulture="false" />
+    <EmbeddedResource Include="..\..\third_party\notices\*.txt" LogicalName="Neapnote.Ui.Legal.notices.%(Filename).txt" WithCulture="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Neapnote.Core\Neapnote.Core.csproj" />
+  </ItemGroup>
+
+</Project>

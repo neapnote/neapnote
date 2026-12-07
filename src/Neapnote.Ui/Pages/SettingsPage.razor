@@ -1,0 +1,146 @@
+@page "/settings"
+
+@using Neapnote.Core.Platform
+@inject HealthSyncCoordinator HealthSync
+@inject IHealthDataSource HealthSource
+@inject HealthSettingsStore HealthStore
+<PageTitle>@L["Nav_Settings"]</PageTitle>
+
+<main class="page">
+    <h1>@L["Nav_Settings"]</h1>
+
+    @* Grouped by how often a group is needed: what is tracked first, then data, then the look set once in the
+       onboarding, then help. *@
+    <section class="settings-group" aria-labelledby="capture-heading">
+        <h2 class="group-title" id="capture-heading">@L["Settings_Capture"]</h2>
+        <nav class="list-group" aria-labelledby="capture-heading">
+            <a class="list-row" href="settings/modules" data-tour="settings-modules">
+                <span>
+                    <span class="choice-title">@L["Settings_Modules"]</span>
+                    <span class="choice-note">@L["Settings_ModulesDesc"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+            <a class="list-row" href="settings/tags">
+                <span>
+                    <span class="choice-title">@L["Settings_Tags"]</span>
+                    <span class="choice-note">@L["Settings_TagsDesc"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+        </nav>
+        <ReminderSettings />
+    </section>
+
+    <section class="settings-group" aria-labelledby="data-heading">
+        <h2 class="group-title" id="data-heading">@L["Advanced_Data"]</h2>
+        <nav class="list-group" aria-labelledby="data-heading">
+            @* The report first: needed before every doctor's appointment, Health Connect and backup mostly once. *@
+            <a class="list-row" href="report" data-tour="settings-report">
+                <span>
+                    <span class="choice-title">@L["Settings_Report"]</span>
+                    <span class="choice-note">@L["Settings_ReportDesc"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+            @if (HealthSync.IsSupported)
+            {
+                <a class="list-row" href="settings/health" data-tour="settings-health">
+                    <span>
+                        <span class="choice-title">@L["Health_Title"]</span>
+                        <span class="choice-note">@L[_healthNoteKey]</span>
+                    </span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                </a>
+            }
+            <a class="list-row" href="settings/backup">
+                <span>
+                    <span class="choice-title">@L["Settings_Backup"]</span>
+                    <span class="choice-note">@L["Settings_BackupDesc"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+        </nav>
+    </section>
+
+    <section class="settings-group" data-tour="settings-appearance" aria-labelledby="appearance-heading">
+        <h2 class="group-title" id="appearance-heading">@L["Settings_Appearance"]</h2>
+        <AppearanceSettings />
+        <nav class="list-group" aria-labelledby="appearance-heading">
+            <a class="list-row" href="settings/advanced">
+                <span>
+                    <span class="choice-title">@L["Settings_Advanced"]</span>
+                    <span class="choice-note">@L["Settings_AdvancedDesc"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+        </nav>
+    </section>
+
+    <section class="settings-group" aria-labelledby="help-heading">
+        <h2 class="group-title" id="help-heading">@L["Settings_Help"]</h2>
+        <nav class="list-group" aria-labelledby="help-heading">
+            <a class="list-row" href="settings/explanations">
+                <span>
+                    <span class="choice-title">@L["Settings_Explanations"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+            <a class="list-row" href="onboarding">
+                <span>
+                    <span class="choice-title">@L["Settings_ShowIntroduction"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+            <button type="button" class="list-row list-row--button" data-tour="settings-tour" aria-haspopup="dialog"
+                    @onclick="() => _choosingTour = true">
+                <span>
+                    <span class="choice-title">@L["Settings_StartTour"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+            <a class="list-row" href="settings/about">
+                <span>
+                    <span class="choice-title">@L["Settings_About"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+        </nav>
+    </section>
+    @if (_choosingTour)
+    {
+        <TourSheet OnClosed="() => _choosingTour = false" />
+    }
+</main>
+
+@code {
+    private bool _choosingTour;
+    // The key, not the text: the language can change on this page, and the note follows on the next render.
+    private string _healthNoteKey = "Health_HubOff";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!HealthSync.IsSupported)
+        {
+            return;
+        }
+
+        // "Off" by default; on, "Connected" once something is granted.
+        try
+        {
+            if (await HealthStore.IsEnabledAsync())
+            {
+                // Synced before but nothing granted any more: the access was taken back.
+                _healthNoteKey = (await HealthSource.GetGrantedKindsAsync()).Count > 0
+                    ? "Health_HubConnected"
+                    : (await HealthStore.LoadSyncStateAsync()).LastCompleteRunUtc is not null
+                        ? "Health_HubNoAccess"
+                        : "Health_HubNotConnected";
+            }
+        }
+        catch (Exception)
+        {
+            // Only the note; the page itself shows what is wrong.
+        }
+    }
+}

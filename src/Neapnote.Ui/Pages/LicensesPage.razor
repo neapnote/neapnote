@@ -1,0 +1,158 @@
+@page "/settings/about/licenses"
+@using Neapnote.Ui.Legal
+@* Open-source licences: the licence of the app, the shipped components with their licences, the licence texts and
+   the notices of the components. Everything comes from the embedded THIRD_PARTY_NOTICES.md, which the Release build
+   checks against the shipped packages; the content is English, only the frame of the page is translated. The notices
+   are long, so each has its own page and this one stays light. *@
+
+<PageTitle>@L["About_Licenses"]</PageTitle>
+
+<main class="page licenses">
+    <a class="button button--quiet" href="settings/about">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["About_Licenses"]</h1>
+    @if (UiCulture.TwoLetterISOLanguageName != "en")
+    {
+        <p class="legal__language">@L["Licenses_EnglishOnly"]</p>
+    }
+    <p>@L["Licenses_Intro"]</p>
+
+    <section class="settings-group" aria-labelledby="licenses-app-heading">
+        <h2 class="group-title" id="licenses-app-heading">@L["Licenses_App"]</h2>
+        <nav class="list-group" aria-labelledby="licenses-app-heading">
+            <a class="list-row" href="settings/about/licenses/@ThirdPartyNotices.AppLicense">
+                <span>
+                    <span class="choice-title">@L["App_Name"]</span>
+                    <span class="choice-note">@L["Licenses_AppLicenseName"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+        </nav>
+    </section>
+
+    <section class="settings-group" aria-labelledby="licenses-components-heading">
+        <h2 class="group-title" id="licenses-components-heading">@L["Licenses_Components"]</h2>
+        <div class="legal__text" lang="en">
+            @Cards(Document.Section("Packages")?.Table)
+            @Cards(Document.Section("Fonts")?.Table)
+        </div>
+    </section>
+
+    <section class="settings-group" aria-labelledby="licenses-texts-heading">
+        <h2 class="group-title" id="licenses-texts-heading">@L["Licenses_Texts"]</h2>
+        @foreach (var (name, text) in LicenseTexts)
+        {
+            <details class="license-text" lang="en">
+                <summary>
+                    @name
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                </summary>
+                <pre class="license-text__body">@text</pre>
+            </details>
+        }
+    </section>
+
+    <section class="settings-group" aria-labelledby="licenses-notices-heading">
+        <h2 class="group-title" id="licenses-notices-heading">@L["Licenses_Notices"]</h2>
+        <p class="group-hint">@L["Licenses_NoticesHint"]</p>
+        <nav class="list-group" aria-labelledby="licenses-notices-heading">
+            @foreach (var (name, title) in ThirdPartyNotices.Notices)
+            {
+                <a class="list-row" href="settings/about/licenses/@name" lang="en">
+                    <span>
+                        <span class="choice-title">@title</span>
+                    </span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                </a>
+            }
+        </nav>
+    </section>
+</main>
+
+@code {
+    private static NoticeDocument Document => ThirdPartyNotices.Document;
+
+    private static IEnumerable<(string Name, string Text)> LicenseTexts
+    {
+        get
+        {
+            var blocks = Document.Section("License texts")?.Blocks ?? [];
+            string? name = null;
+            foreach (var block in blocks)
+            {
+                switch (block)
+                {
+                    case NoticeHeading heading:
+                        name = heading.Text;
+                        break;
+                    case NoticeCode code when name is not null:
+                        yield return (name, ThirdPartyNotices.Reflow(code.Text));
+                        name = null;
+                        break;
+                }
+            }
+        }
+    }
+
+    private static string NoticeTitle(string name) =>
+        ThirdPartyNotices.Notices.FirstOrDefault(n => n.Name == name).Title ?? name;
+
+    // Each row becomes a card: the first cell as its name, every other cell under its column name. A cell with "–"
+    // says there is nothing, so it is left out; the notice column shows the titles of the notices.
+    private RenderFragment Cards(NoticeTable? table) => __builder =>
+    {
+        if (table is null)
+        {
+            return;
+        }
+
+        var notice = table.Column("Notice");
+        <table>
+            <tbody>
+                @foreach (var row in table.Rows)
+                {
+                    <tr>
+                        <td>@Inlines(row[0])</td>
+                        @for (var c = 1; c < row.Count; c++)
+                        {
+                            var text = ThirdPartyNotices.Plain(row[c]);
+                            if (text == "–")
+                            {
+                                continue;
+                            }
+
+                            <td>
+                                <span class="legal__label">@table.Header[c]</span>
+                                @if (c == notice)
+                                {
+                                    @string.Join(", ", text.Split(',', StringSplitOptions.TrimEntries).Select(NoticeTitle))
+                                }
+                                else
+                                {
+                                    @Inlines(row[c])
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    };
+
+    private static RenderFragment Inlines(IReadOnlyList<NoticeInline> inlines) => __builder =>
+    {
+        foreach (var inline in inlines)
+        {
+            if (inline.IsCode)
+            {
+                <code>@inline.Text</code>
+            }
+            else
+            {
+                @inline.Text
+            }
+        }
+    };
+}

@@ -1,0 +1,29 @@
+@* An address that may break only after a slash (or the @ of the mail address), never inside a word. *@
+@foreach (var (part, last) in Parts())
+{
+    @part
+    if (!last)
+    {
+        <wbr />
+    }
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Address { get; set; } = "";
+
+    private IEnumerable<(string Part, bool Last)> Parts()
+    {
+        var start = 0;
+        for (var i = 0; i < Address.Length; i++)
+        {
+            if (Address[i] is '/' or '@' && i < Address.Length - 1)
+            {
+                yield return (Address[start..(i + 1)], false);
+                start = i + 1;
+            }
+        }
+
+        yield return (Address[start..], true);
+    }
+}

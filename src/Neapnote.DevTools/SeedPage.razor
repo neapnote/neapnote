@@ -1,0 +1,179 @@
+@page "/dev/seed"
+@using Microsoft.Extensions.Localization
+@using Neapnote.DevTools.Resources
+@using Neapnote.DevTools.Seed
+@using Neapnote.Ui.Components
+@using Neapnote.Ui.Crash
+@inject SeedWriter Writer
+@inject CrashState Crash
+@inject IStringLocalizer<DevStrings> D
+@inject ILogger<SeedPage> Logger
+
+<PageTitle>@D["Seed_Title"]</PageTitle>
+
+<main class="page">
+    <h1>@D["Seed_Title"]</h1>
+    <p class="muted">@D["Seed_Intro"]</p>
+    <p><a href="dev/report-fault">@D["Seed_ReportFault"]</a></p>
+
+    <div class="card">
+        <div class="field">
+            <span class="field__label" id="seed-days">@D["Seed_Days"]</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="seed-days" style="--segment-min: 14rem">
+                @foreach (var option in DayOptions)
+                {
+                    <button type="button" class="choice" role="radio" disabled="@(_busy || _analysisEffect)"
+                            aria-checked="@((_days == option).ToString().ToLowerInvariant())"
+                            @onclick="() => _days = option">@option</button>
+                }
+            </div>
+        </div>
+
+        <label class="toggle-row toggle-row--split field">
+            <span>@D["Seed_AnalysisEffect"]</span>
+            <input type="checkbox" role="switch" @bind="_analysisEffect" disabled="@_busy" />
+        </label>
+        @if (_analysisEffect)
+        {
+            <p class="muted">@D["Seed_AnalysisEffectHint"]</p>
+        }
+
+        <div class="field">
+            <NumberField Label="@D["Seed_SeedNumber"]" @bind-Value="_seed" Min="1" Max="9999" FirstValue="1" />
+            <p class="muted">@D["Seed_SeedHint"]</p>
+        </div>
+
+        <p class="muted">@D["Seed_HealthKept"]</p>
+
+        <label class="toggle-row toggle-row--split field">
+            <span>@D["Seed_EnableModules"]</span>
+            <input type="checkbox" role="switch" @bind="_enableAll" disabled="@_busy" />
+        </label>
+
+        @if (_readable is { } readable && !_busy)
+        {
+            <p class="muted" role="status">@(readable == 0 ? D["Seed_Empty"].Value : D["Seed_Existing", readable].Value)</p>
+        }
+
+        @if (_busy)
+        {
+            <div role="status" aria-live="polite">
+                <p>@ProgressText()</p>
+                <div class="progress" aria-hidden="true"><span style="width: @(ProgressPercent())%"></span></div>
+            </div>
+        }
+        else if (_confirming)
+        {
+            <p role="alert">@D["Seed_ConfirmText", _readable ?? 0]</p>
+            <button type="button" class="button button--primary" @onclick="() => GenerateAsync(true)">@D["Seed_ConfirmDelete"]</button>
+            <button type="button" class="button button--text" @onclick="() => _confirming = false">@D["Seed_Cancel"]</button>
+        }
+        else
+        {
+            <button type="button" class="button button--primary" disabled="@(_readable is null)" @onclick="() => GenerateAsync(false)">@D["Seed_Generate"]</button>
+        }
+
+        @if (_message is not null && !_busy)
+        {
+            <p role="status">@_message</p>
+        }
+    </div>
+</main>
+
+@code {
+    private static readonly int[] DayOptions = [30, 60, 120, 365];
+
+    private int _days = 120;
+    private int? _seed = 1;
+    private SeedProgress _progress;
+    private bool _enableAll = true;
+    private bool _analysisEffect;
+    private bool _busy;
+    private bool _confirming;
+    private int? _readable;
+    private string? _message;
+
+    protected override Task OnInitializedAsync() => CountAsync();
+
+    private string ProgressText() => _progress.Phase switch
+    {
+        SeedPhase.Deleting => D["Seed_Deleting", _progress.Done, _progress.Total],
+        SeedPhase.Tags => D["Seed_Tags"],
+        SeedPhase.Writing => D["Seed_Writing", _progress.Done, _progress.Total],
+        _ => D["Seed_Finishing"],
+    };
+
+    private int ProgressPercent() => _progress.Total == 0 ? (_progress.Phase == SeedPhase.Modules ? 100 : 0)
+        : _progress.Done * 100 / _progress.Total;
+
+    private async Task CountAsync()
+    {
+        try
+        {
+            var (readable, unreadable) = await Writer.CountAsync();
+            _readable = readable;
+            if (unreadable > 0)
+            {
+                _message = D["Seed_Unreadable", unreadable];
+            }
+        }
+        catch (Exception ex)
+        {
+            SeedLog.Failed(Logger, ex.GetType().Name);
+            _message = D["Seed_Failed", ex.GetType().Name];
+        }
+    }
+
+    private async Task GenerateAsync(bool replace)
+    {
+        _busy = true;
+        _message = null;
+        try
+        {
+            _progress = default;
+
+            // Storing completes synchronously, which would keep the circuit from sending any render until the end.
+            // Showing the busy state first and doing the work on another thread lets the progress reach the browser.
+            StateHasChanged();
+            await Task.Yield();
+            var progress = new Progress<SeedProgress>(p => _ = InvokeAsync(() =>
+            {
+                _progress = p;
+                StateHasChanged();
+            }));
+            var (days, seed, enableAll, effect) = (_days, _seed ?? 1, _enableAll, _analysisEffect);
+            var result = await Task.Run(() => Writer.WriteAsync(days, seed, replace, enableAll, progress, analysisEffect: effect));
+            if (result.Outcome == SeedOutcome.ExistingData)
+            {
+                _confirming = true;
+            }
+            else
+            {
+                _confirming = false;
+                _message = D["Seed_Done", result.Written, result.Deleted];
+                if (result.HealthDaysWritten > 0)
+                {
+                    _message += " " + D["Seed_HealthDays", result.HealthDaysWritten];
+                    if (!result.HealthEnabled)
+                    {
+                        _message += " " + D["Seed_HealthOff"];
+                    }
+                }
+
+                await Crash.RefreshAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            // Only the type: a message could carry data.
+            SeedLog.Failed(Logger, ex.GetType().Name);
+            _message = D["Seed_Failed", ex.GetType().Name];
+            _confirming = false;
+        }
+        finally
+        {
+            _busy = false;
+            await CountAsync();
+        }
+    }
+}

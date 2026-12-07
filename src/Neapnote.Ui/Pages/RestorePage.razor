@@ -1,0 +1,490 @@
+@page "/restore"
+@layout BareLayout
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Backup
+@using Neapnote.Core.Platform
+@using Neapnote.Ui.Backup
+@inject IFileShareService Files
+@inject IBackupService Backup
+@inject RestoreCoordinator Restorer
+@inject IClock Clock
+@inject ILogger<RestorePage> Logger
+@* Restore flow: file, passphrase, waiting state, preview, then replace (two confirmation steps)
+   or, when the device has entries, merge (one step with the summary). Also reachable during the first onboarding. File bytes, passphrase and decrypted data live only in this component's
+   state and are dropped when it goes away. *@
+
+<PageTitle>@L["Restore_Title"]</PageTitle>
+
+<main class="page restore">
+    <a class="button button--quiet" href="@BackHref">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["Restore_Title"]</h1>
+
+    @switch (_step)
+    {
+        case Step.Pick:
+            <p>@L["Restore_Intro"]</p>
+            @if (Files.IsAvailable)
+            {
+                <div class="backup-actions">
+                    <button type="button" class="button button--primary restore-pick" @onclick="PickAsync">@L["Restore_Pick"]</button>
+                </div>
+                @if (_pickFailed)
+                {
+                    <p class="field-error" role="alert">@L["Restore_PickFailed"]</p>
+                }
+            }
+            else
+            {
+                <p class="muted" role="status">@L["Backup_NotAvailable"]</p>
+            }
+            break;
+
+        case Step.Passphrase:
+            <section class="card backup-own">
+                <p class="muted restore-file" translate="no">@L["Restore_File", _fileName ?? ""]</p>
+                <label class="field__label" for="restore-pass">@L["Restore_Passphrase"]</label>
+                <PassphraseField Id="restore-pass" @bind-Value="_passphrase" Show="_show" OnEnter="OpenAsync" />
+                <button type="button" class="button button--text backup-show" aria-pressed="@Bool(_show)" data-haptic="off"
+                        @onclick="() => _show = !_show">@L[_show ? "Backup_Hide" : "Backup_Show"]</button>
+            </section>
+            <div class="backup-actions">
+                <button type="button" class="button button--primary restore-open" disabled="@(_passphrase.Length == 0)" @onclick="OpenAsync">@L["Restore_Open"]</button>
+                <button type="button" class="button button--secondary" @onclick="StartOver">@L["Restore_PickAnother"]</button>
+            </div>
+            break;
+
+        case Step.Reading or Step.Opening or Step.Replacing or Step.Merging:
+            <div class="backup-working" role="status">
+                <div class="startup-spinner" aria-hidden="true"></div>
+                <p>@L[_step switch
+                {
+                    Step.Reading => "Restore_Reading",
+                    Step.Opening => "Restore_Opening",
+                    Step.Merging => "Restore_Merging",
+                    _ => "Restore_Replacing",
+                }]</p>
+                @if (_takingLong && _step is Step.Replacing or Step.Merging)
+                {
+                    <p class="backup-working__long">@L["Restore_TakesAWhile"]</p>
+                }
+            </div>
+            break;
+
+        case Step.Preview when _preview is { } preview:
+            <section class="card restore-preview" aria-labelledby="restore-preview-title">
+                <h2 class="card__title" id="restore-preview-title">@L["Restore_PreviewTitle"]</h2>
+                <ul class="restore-facts">
+                    <li>@L["Restore_PreviewCreated", TimeZoneInfo.ConvertTime(preview.CreatedUtc, Clock.LocalTimeZone).ToString("g", UiCulture)]</li>
+                    @if (preview is { FirstDay: { } first, LastDay: { } last })
+                    {
+                        <li>@L["Restore_PreviewRange", first.ToString("d", UiCulture), last.ToString("d", UiCulture)]</li>
+                        <li>@L["Restore_PreviewEntries", preview.EntryCount]</li>
+                        <li>@L["Restore_PreviewCrashes", preview.CrashCount]</li>
+                    }
+                    else
+                    {
+                        <li>@L["Restore_PreviewNoEntries"]</li>
+                    }
+                    @if (preview.HealthDayCount > 0)
+                    {
+                        <li class="restore-health">@L["Restore_PreviewHealthDays", preview.HealthDayCount]</li>
+                    }
+                    <li>@L[preview.HasWallpaperImage ? "Restore_PreviewWallpaperYes" : "Restore_PreviewWallpaperNo"]</li>
+                </ul>
+            </section>
+            @if (_replaceError is { } replaceError)
+            {
+                <p class="field-error--box restore-error" role="alert">@(_missingMb is { } mb ? L["Restore_ErrorNotEnoughSpaceAbout", mb] : L[replaceError])</p>
+            }
+            <div class="backup-actions">
+                <button type="button" class="button button--primary restore-replace" @onclick="() => _step = Step.Explain">@L["Restore_Replace"]</button>
+                @if (_merge is { DeviceHasData: true })
+                {
+                    <button type="button" class="button button--secondary restore-merge" @onclick="() => _step = Step.MergeConfirm">@L["Restore_Merge"]</button>
+                }
+                <button type="button" class="button button--secondary" @onclick="StartOver">@L["Restore_PickAnother"]</button>
+            </div>
+            @if (_merge is { DeviceHasData: true })
+            {
+                <p class="muted restore-merge-hint">@L["Restore_MergeHint"]</p>
+            }
+            break;
+
+        case Step.MergeConfirm when _merge is { Summary: var summary }:
+            <section class="restore-confirm restore-merge-confirm">
+                <h2>@L["Restore_MergeTitle"]</h2>
+                <ul class="restore-facts">
+                    @if (summary is { Added: 0, HealthDaysAdded: 0 })
+                    {
+                        <li>@L["Restore_MergeNothingToAdd"]</li>
+                    }
+                    else if (summary.Added > 0)
+                    {
+                        <li>@L["Restore_MergeAdded", summary.Added]</li>
+                    }
+                    @if (summary.AddedTags > 0)
+                    {
+                        <li>@L["Restore_MergeTags", summary.AddedTags]</li>
+                    }
+                    @if (summary.HealthDaysAdded > 0)
+                    {
+                        <li class="restore-health">@L["Restore_MergeHealthDays", summary.HealthDaysAdded]</li>
+                    }
+                    @if (summary.InDisabledModules > 0)
+                    {
+                        <li>@L["Restore_MergeDisabledModules", summary.InDisabledModules]</li>
+                    }
+                </ul>
+                @if (summary.Skipped > 0)
+                {
+                    <p>@L["Restore_MergeSkipped", summary.Skipped]</p>
+                    <ul class="restore-facts restore-merge-skipped">
+                        @foreach (var (key, count) in SkippedReasons(summary))
+                        {
+                            <li>@L[key, count]</li>
+                        }
+                    </ul>
+                }
+                <p>@L["Restore_MergeText"]</p>
+                <div class="backup-actions">
+                    <button type="button" class="button button--primary restore-cancel" @onclick="BackToPreview">@L["Restore_Cancel"]</button>
+                    <button type="button" class="button button--secondary restore-confirm-merge" @onclick="MergeAsync">@L["Restore_ConfirmMerge"]</button>
+                </div>
+            </section>
+            break;
+
+        case Step.Explain:
+            <section class="restore-confirm">
+                <h2>@L["Restore_ExplainTitle"]</h2>
+                <p>@L[TouchesHealth ? "Restore_ExplainTextHealth" : "Restore_ExplainText"]</p>
+                <div class="backup-actions">
+                    <button type="button" class="button button--primary" @onclick="BackToPreview">@L["Common_Back"]</button>
+                    <button type="button" class="button button--secondary restore-continue" @onclick="() => _step = Step.Confirm">@L["Restore_ExplainContinue"]</button>
+                </div>
+            </section>
+            break;
+
+        case Step.Confirm:
+            <section class="restore-confirm">
+                <h2>@L["Restore_ConfirmTitle"]</h2>
+                <p role="alert">@L["Restore_ConfirmText"]</p>
+                @if (HealthConfirmKey is { } healthKey)
+                {
+                    <p class="restore-health">@L[healthKey]</p>
+                }
+                <div class="backup-actions">
+                    <button type="button" class="button button--primary restore-cancel" @onclick="BackToPreview">@L["Restore_Cancel"]</button>
+                    <button type="button" class="button button--secondary restore-confirm-replace" @onclick="ReplaceAsync">@L["Restore_ConfirmReplace"]</button>
+                </div>
+            </section>
+            break;
+
+        case Step.Failed when _failure is { } failure:
+            <p class="field-error--box restore-error" role="alert">@L[ErrorKey(failure)]</p>
+            <div class="backup-actions">
+                @if (failure == BackupFailure.WrongPassphraseOrDamaged)
+                {
+                    <button type="button" class="button button--primary restore-retry" @onclick="() => _step = Step.Passphrase">@L["Restore_TryAgain"]</button>
+                }
+                <button type="button" class="button @(failure == BackupFailure.WrongPassphraseOrDamaged ? "button--secondary" : "button--primary") restore-pick-another"
+                        @onclick="StartOver">@L["Restore_PickAnother"]</button>
+            </div>
+            break;
+    }
+</main>
+
+@code {
+    private enum Step { Pick, Reading, Passphrase, Opening, Preview, Explain, Confirm, Replacing, MergeConfirm, Merging, Failed }
+
+    /// <summary>Where the page was opened from: <c>onboarding</c> or the backup settings (default).</summary>
+    [SupplyParameterFromQuery(Name = "from")]
+    public string? From { get; set; }
+
+    private Step _step;
+    private bool _pickFailed;
+    private string? _fileName;
+    private byte[]? _file;
+    private string _passphrase = "";
+    private bool _show;
+    private BackupData? _data;
+    private BackupPreview? _preview;
+    private MergePlan? _merge;
+    private BackupFailure? _failure;
+    private string? _replaceError;
+
+    private int? _missingMb;
+    private bool _takingLong;
+    private CancellationTokenSource? _longWait;
+
+    /// <summary>Replacing changes the health values: the file brings some, or it replaces those of the device.</summary>
+    private bool TouchesHealth => _data is { HasHealth: true } && (HasHealthValues(_data) || _merge is { DeviceHasHealth: true });
+
+    private static bool HasHealthValues(BackupData data) => data.HealthSamples.Count > 0 || data.HealthDays.Count > 0;
+
+    /// <summary>
+    /// What replacing does to Health Connect: the file's values and settings come, or the device's values go when the
+    /// file has settings but no values. A file that says nothing about Health Connect leaves it alone (no text).
+    /// </summary>
+    private string? HealthConfirmKey => _data switch
+    {
+        { HasHealth: false } or null => null,
+        var data when HasHealthValues(data) => "Restore_ConfirmHealthFromFile",
+        _ when _merge is { DeviceHasHealth: true } => "Restore_ConfirmHealthRemoved",
+        _ => null,
+    };
+
+    private string BackHref => From == "onboarding" ? "onboarding" : "settings/backup";
+
+    private static string Bool(bool value) => value ? "true" : "false";
+
+    /// <summary>The message for each kind of failure; every one says that nothing was changed.</summary>
+    private static string ErrorKey(BackupFailure failure) => failure switch
+    {
+        BackupFailure.WrongPassphraseOrDamaged => "Restore_ErrorWrongOrDamaged",
+        BackupFailure.NotABackup => "Restore_ErrorNotABackup",
+        BackupFailure.UnsupportedVersion => "Restore_ErrorNewerVersion",
+        BackupFailure.TooLarge => "Restore_ErrorTooLarge",
+        BackupFailure.InvalidParameters or BackupFailure.InvalidContent => "Restore_ErrorInvalid",
+        BackupFailure.NotEnoughSpace => "Restore_ErrorNotEnoughSpace",
+        BackupFailure.SafetyCopyFailed => "Restore_ErrorSafetyCopy",
+        _ => "Restore_ErrorInvalid",
+    };
+
+    private async Task PickAsync()
+    {
+        if (_step == Step.Reading)
+        {
+            return;
+        }
+
+        // Shown behind the system dialog and while the provider hands over the file (a cloud file can take a while).
+        _step = Step.Reading;
+        _pickFailed = false;
+        try
+        {
+            await using var picked = await Files.PickAsync();
+            if (picked is null)
+            {
+                return;
+            }
+
+            var file = await BackupFormat.ReadFileAsync(picked.Content);
+            Forget();
+            _file = file;
+            _fileName = picked.FileName;
+            _step = Step.Passphrase;
+        }
+        catch (BackupException ex)
+        {
+            RestoreLog.PickFailed(Logger, ex.GetType().Name, ex.Failure.ToString());
+            Fail(ex.Failure);
+        }
+        catch (Exception ex)
+        {
+            RestoreLog.PickFailed(Logger, ex.GetType().Name, "none");
+            _pickFailed = true;
+        }
+        finally
+        {
+            if (_step == Step.Reading)
+            {
+                _step = Step.Pick;
+            }
+        }
+    }
+
+    private async Task OpenAsync()
+    {
+        if (_file is null || _passphrase.Length == 0 || _step == Step.Opening)
+        {
+            return;
+        }
+
+        _step = Step.Opening;
+        _failure = null;
+        StateHasChanged();
+        try
+        {
+            _data = await Backup.OpenAsync(_file, _passphrase);
+            _preview = _data.Preview();
+            _passphrase = "";
+            _merge = await TryPlanMergeAsync(_data);
+            _step = Step.Preview;
+        }
+        catch (Exception ex)
+        {
+            var failure = (ex as BackupException)?.Failure;
+            RestoreLog.OpenFailed(Logger, ex.GetType().Name, failure?.ToString() ?? "none");
+            Fail(failure ?? BackupFailure.InvalidContent);
+        }
+    }
+
+    /// <summary>Merging is only offered when it can be planned; replacing stays possible either way.</summary>
+    private async Task<MergePlan?> TryPlanMergeAsync(BackupData data)
+    {
+        try
+        {
+            return await Restorer.PlanMergeAsync(data);
+        }
+        catch (Exception ex)
+        {
+            RestoreLog.MergePlanFailed(Logger, ex.GetType().Name);
+            return null;
+        }
+    }
+
+    private static IEnumerable<(string Key, int Count)> SkippedReasons(MergeSummary summary) =>
+        new[]
+        {
+            ("Restore_MergeSkippedAlreadyThere", summary.AlreadyThere),
+            ("Restore_MergeSkippedDayTaken", summary.DayTaken),
+            ("Restore_MergeSkippedCrashOverlap", summary.CrashOverlap),
+            ("Restore_MergeSkippedUnreadable", summary.Unreadable),
+            ("Restore_MergeSkippedOlderInFile", summary.OlderInFile),
+        }.Where(r => r.Item2 > 0);
+
+    private async Task MergeAsync()
+    {
+        if (_data is null)
+        {
+            return;
+        }
+
+        _step = Step.Merging;
+        _replaceError = null;
+        _missingMb = null;
+        StartLongWait();
+        StateHasChanged();
+        try
+        {
+            // Navigates to Today when done; this page then goes away and drops what it holds.
+            await Restorer.MergeAsync(_data);
+        }
+        catch (Exception ex)
+        {
+            // Nothing was changed: the safety copy comes first and merging runs in one transaction.
+            var failure = (ex as BackupException)?.Failure;
+            RestoreLog.MergeFailed(Logger, ex.GetType().Name, failure?.ToString() ?? "none");
+            _replaceError = failure is { } known ? ErrorKey(known) : "Restore_ErrorFailed";
+            _missingMb = MissingMb(ex);
+            _step = Step.Preview;
+        }
+        finally
+        {
+            StopLongWait();
+        }
+    }
+
+    /// <summary>Whole megabytes missing, rounded up, for "free about n MB".</summary>
+    private static int? MissingMb(Exception ex) =>
+        ex is BackupException { Failure: BackupFailure.NotEnoughSpace, MissingBytes: > 0 and var bytes }
+            ? (int)Math.Max(1, Math.Ceiling(bytes / 1_000_000d))
+            : null;
+
+    /// <summary>After a while the waiting state adds that it can take a while (a year of health values: ~30 s).</summary>
+    private void StartLongWait()
+    {
+        StopLongWait();
+        var wait = _longWait = new CancellationTokenSource();
+        _ = Task.Delay(Neapnote.Ui.Health.HealthWaitText.LongAfter, wait.Token).ContinueWith(t =>
+        {
+            if (!t.IsCanceled)
+            {
+                _ = InvokeAsync(() =>
+                {
+                    _takingLong = true;
+                    StateHasChanged();
+                });
+            }
+        }, TaskScheduler.Default);
+    }
+
+    private void StopLongWait()
+    {
+        _longWait?.Cancel();
+        _longWait?.Dispose();
+        _longWait = null;
+        _takingLong = false;
+    }
+
+    private void BackToPreview()
+    {
+        _replaceError = null;
+        _missingMb = null;
+        _step = Step.Preview;
+    }
+
+    private async Task ReplaceAsync()
+    {
+        if (_data is null)
+        {
+            return;
+        }
+
+        _step = Step.Replacing;
+        _replaceError = null;
+        _missingMb = null;
+        StartLongWait();
+        StateHasChanged();
+        try
+        {
+            // Navigates to Today when done; this page then goes away and drops what it holds.
+            await Restorer.ReplaceAsync(_data);
+        }
+        catch (Exception ex)
+        {
+            // Nothing was changed: the safety copy comes first and the replacement runs in one transaction.
+            var failure = (ex as BackupException)?.Failure;
+            RestoreLog.ReplaceFailed(Logger, ex.GetType().Name, failure?.ToString() ?? "none");
+            _replaceError = failure is { } known ? ErrorKey(known) : "Restore_ErrorFailed";
+            _missingMb = MissingMb(ex);
+            _step = Step.Preview;
+        }
+        finally
+        {
+            StopLongWait();
+        }
+    }
+
+    private void Fail(BackupFailure failure)
+    {
+        _failure = failure;
+        _step = Step.Failed;
+    }
+
+    private void StartOver()
+    {
+        Forget();
+        _failure = null;
+        _replaceError = null;
+        _step = Step.Pick;
+    }
+
+    private void Forget()
+    {
+        _passphrase = "";
+        _data = null;
+        _preview = null;
+        _merge = null;
+        _fileName = null;
+        if (_file is not null)
+        {
+            Array.Clear(_file);
+            _file = null;
+        }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            StopLongWait();
+            Forget();
+        }
+
+        base.Dispose(disposing);
+    }
+}

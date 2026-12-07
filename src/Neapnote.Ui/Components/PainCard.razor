@@ -1,0 +1,279 @@
+@inherits CheckInCardBase<PainPayload>
+@using Neapnote.Core.Entries
+@inject IAppSettingsService Settings
+
+@* Tapping a region adds it and opens the editor; while it is open, every further tap adds a region to the selection
+   or takes it out again, and the values apply to the whole selection. The editor sticks to the bottom of the
+   screen while the map is in view. Minimal: region → mild/moderate/severe. Standard: region → slider → kinds. *@
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    @{
+        var view = Settings.Current.Preferences.PainMapView;
+        var regions = Payload.Regions ?? [];
+        var kindOptions = KindOptions();
+    }
+    <div class="segmented pain-card__views" role="radiogroup" aria-label="@L["Pain_View"]">
+        @foreach (var option in Enum.GetValues<PainMapView>())
+        {
+            var current = option;
+            <button type="button" class="choice" role="radio" aria-checked="@((view == current).ToString().ToLowerInvariant())"
+                    @onclick="() => SetViewAsync(current)">@L[$"Pain_View{current}"]</button>
+        }
+    </div>
+
+    @if (regions.Count == 0)
+    {
+        <p class="muted pain-card__hint">@L["Pain_Hint"]</p>
+    }
+
+    @if (view == PainMapView.List)
+    {
+        <BodyRegionList Selected="regions.Select(r => r.RegionId).ToList()" SelectedRegionIds="_selection" OnRegionTap="TapAsync" />
+    }
+    else
+    {
+        <BodyMap @ref="_map" View="@(view == PainMapView.Back ? BodyViews.Back : BodyViews.Front)" Marks="Marks(regions)"
+                 SelectedRegionIds="_selection" OnRegionTap="TapAsync" OnRegionsSelected="SelectRegions" />
+        <IntensityLegend Banded="Level == DetailLevel.Minimal" />
+    }
+
+    @if (_selection.Count > 0)
+    {
+        var name = SelectionName();
+        var intensity = PainEdits.CommonIntensity(Payload, _selection);
+        <div class="pain-editor" role="group" aria-label="@name">
+            <div class="pain-editor__header">
+                <p class="pain-editor__name">@name</p>
+                <button type="button" class="icon-button pain-editor__remove" aria-label="@L["Pain_Remove"]" @onclick="RemoveSelection">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 11v5M13.5 11v5" /></svg>
+                </button>
+                <button type="button" class="button button--primary pain-editor__done" @onclick="() => _selection.Clear()">@L["Common_Done"]</button>
+            </div>
+
+            @foreach (var area in AreasToComplete())
+            {
+                var current = area;
+                <button type="button" class="button button--text pain-editor__area" @onclick="() => SelectArea(current)">
+                    @L["Pain_AddArea", L[current.LabelKey].Value]
+                </button>
+            }
+
+            @if (Level == DetailLevel.Minimal)
+            {
+                <IntensityButtons Label="@L["Pain_IntensityFor", name]" Value="intensity" ValueChanged="SetIntensity" />
+            }
+            else
+            {
+                <ScaleSlider Label="@L["Pain_Intensity"]" Value="intensity" Min="Intensity.Range.Min" Max="Intensity.Range.Max"
+                             ValueChanged="SetIntensity" />
+            }
+
+            @if (KindsField.IsVisibleAt(Level))
+            {
+                <TagPicker Label="@L["Pain_Kinds"]" AddLabel="@L["AddOwn_PainKind"]" Others="kindOptions.Values.Where(o => !o.Hidden && PainEdits.FitsAny(o.Id, _selection)).ToList()"
+                           HiddenOptions="kindOptions.Values.Where(o => o.Hidden && PainEdits.FitsAny(o.Id, _selection)).ToList()"
+                           Selected="PainEdits.CommonKinds(Payload, _selection)"
+                           OnToggle="ToggleKind" OnRestore="RestoreKindAsync" CreateTag="CreateKindAsync" />
+            }
+
+            <p class="muted pain-editor__hint">@L["Pain_SelectionHint"]</p>
+        </div>
+    }
+
+    @if (regions.Count > 0)
+    {
+        var groups = PainEdits.Summarize(Payload).ToList();
+        var folded = !_summaryExpanded && groups.Count > SummaryLimit;
+        // A folded list still shows the places being edited.
+        var shown = folded
+            ? groups.Where((g, i) => i < SummaryLimit || g.Regions.Any(r => _selection.Contains(r.RegionId))).ToList()
+            : groups;
+        <ul class="pain-summary" aria-label="@L["Pain_Regions"]">
+            @foreach (var group in shown)
+            {
+                var ids = group.Regions.Select(r => r.RegionId).ToList();
+                var label = group.Area is { } area ? L[area.LabelKey].Value : L[BodyRegions.Get(ids[0]).LabelKey].Value;
+                <li>
+                    <button type="button" class="pain-summary__item" aria-current="@(ids.All(_selection.Contains) ? "true" : null)"
+                            @onclick="() => Select(ids)">
+                        <span class="pain-summary__name">@label</span>
+                        @if (Details(group.Regions[0], kindOptions) is { Length: > 0 } details)
+                        {
+                            @* The space keeps name and details apart for screen readers. *@
+                            @(" ")<span class="pain-summary__details">@details</span>
+                        }
+                    </button>
+                </li>
+            }
+        </ul>
+        @if (groups.Count > SummaryLimit)
+        {
+            <button type="button" class="button button--text pain-summary__more" aria-expanded="@((!folded).ToString().ToLowerInvariant())"
+                    @onclick="() => _summaryExpanded = !_summaryExpanded">
+                @(folded ? L["Pain_ShowAll", groups.Count - shown.Count] : L["Pain_ShowLess"])
+            </button>
+        }
+    }
+</ModuleCard>
+
+@code {
+    private const string KindsKey = "kinds";
+
+    /// <summary>Lines of the summary shown before the rest folds away.</summary>
+    private const int SummaryLimit = 3;
+
+    private bool _summaryExpanded;
+
+    private static readonly FieldDefinition KindsField =
+        ModuleCatalog.Get(ModuleId.Pain).Fields.SelectMany(f => f.SubFields).Single(f => f.Key == KindsKey);
+
+    // The regions being edited together, in the order they were tapped.
+    private readonly List<string> _selection = [];
+
+    private BodyMap? _map;
+
+    // The regions that opened the editor, until the map has moved them out from under it.
+    private IReadOnlyList<string>? _reveal;
+
+    protected override ModuleId Module => ModuleId.Pain;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (_reveal is { } regions)
+        {
+            _reveal = null;
+            if (_map is not null && Settings.Current.Preferences.PainMapView != PainMapView.List)
+            {
+                await _map.RevealAsync(regions);
+            }
+        }
+    }
+
+    private Task SetViewAsync(PainMapView view) =>
+        TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { PainMapView = view }));
+
+    /// <summary>
+    /// Without a selection a tap starts one. With a selection a tap adds the region (a new one takes the values of
+    /// the selection) or takes it out again; nothing is removed from the entry.
+    /// </summary>
+    private Task TapAsync(string id)
+    {
+        if (_selection.Remove(id))
+        {
+            return Task.CompletedTask;
+        }
+
+        Join([id]);
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Adds the regions inside a rectangle drawn on the map to the selection, or starts one with them.</summary>
+    private void SelectRegions(IReadOnlyList<string> ids) => Join(ids.Where(id => !_selection.Contains(id)).ToList());
+
+    /// <summary>Adds the rest of an area to the selection, e.g. the whole leg after the foot.</summary>
+    private void SelectArea(BodyArea area) => Join(area.RegionIds.Where(id => !_selection.Contains(id)).ToList());
+
+    private void Join(IReadOnlyList<string> ids)
+    {
+        var intensity = _selection.Count == 0 ? null : PainEdits.CommonIntensity(Payload, _selection);
+        var kinds = _selection.Count == 0 ? [] : PainEdits.CommonKinds(Payload, _selection);
+        var updated = PainEdits.Add(Payload, ids, intensity, kinds);
+        if (!ReferenceEquals(updated, Payload))
+        {
+            Update(updated);
+        }
+
+        // Only the first choice moves the page: further taps go right next to it and the map must stay under the finger.
+        if (_selection.Count == 0 && ids.Count > 0)
+        {
+            _reveal = ids;
+        }
+
+        _selection.AddRange(ids);
+    }
+
+    private void Select(IEnumerable<string> ids)
+    {
+        _selection.Clear();
+        _selection.AddRange(ids);
+    }
+
+    private void RemoveSelection()
+    {
+        Update(PainEdits.Remove(Payload, _selection));
+        _selection.Clear();
+    }
+
+    private void SetIntensity(int? value) => Update(PainEdits.SetIntensity(Payload, _selection, value));
+
+    private Task ToggleKind(string kindId)
+    {
+        Update(PainEdits.ToggleKind(Payload, _selection, kindId));
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Shows a hidden kind again and sets it on the selection, as when it is newly created.</summary>
+    private async Task RestoreKindAsync(string kindId)
+    {
+        if (!await TrySaveAsync(() => Settings.SetTagHiddenAsync(Module, KindsKey, kindId, false)))
+        {
+            return;
+        }
+
+        if (!PainEdits.CommonKinds(Payload, _selection).Contains(kindId))
+        {
+            await ToggleKind(kindId);
+        }
+    }
+
+    /// <summary>The areas the selection touches but does not cover yet.</summary>
+    private IEnumerable<BodyArea> AreasToComplete() =>
+        BodyRegions.Areas.Where(a => a.RegionIds.Any(_selection.Contains) && !a.RegionIds.All(_selection.Contains));
+
+    /// <summary>One region by name, a complete area by its name, otherwise the number of places.</summary>
+    private string SelectionName()
+    {
+        if (_selection.Count == 1)
+        {
+            return L[BodyRegions.Get(_selection[0]).LabelKey];
+        }
+
+        var area = BodyRegions.Areas.FirstOrDefault(a => a.RegionIds.Count == _selection.Count && a.RegionIds.All(_selection.Contains));
+        return area is not null ? L[area.LabelKey].Value : L["Pain_SelectionCount", _selection.Count].Value;
+    }
+
+    private Dictionary<string, BodyMapMark> Marks(IReadOnlyList<PainRegion> regions) =>
+        regions.ToDictionary(r => r.RegionId, r => new BodyMapMark(r.Intensity, IntensityText(r.Intensity)));
+
+    /// <summary>The intensity in words: the band on Minimal, where the person picked mild/moderate/severe, else the number.</summary>
+    private string? IntensityText(int? intensity) => intensity switch
+    {
+        null => null,
+        { } v when Level == DetailLevel.Minimal => L[$"Intensity_{Intensity.ToBand(v)}"].Value,
+        { } v => L["Pain_IntensityValue", v].Value,
+    };
+
+    /// <summary>Intensity as text (never only as color) and the chosen kinds.</summary>
+    private string Details(PainRegion region, Dictionary<string, TagOption> kinds)
+    {
+        var parts = new List<string>();
+        if (IntensityText(region.Intensity) is { } intensity)
+        {
+            parts.Add(intensity);
+        }
+
+        if (KindsField.IsVisibleAt(Level) && region.Kinds is { Count: > 0 })
+        {
+            parts.Add(string.Join(", ", region.Kinds.Select(k => kinds.TryGetValue(k, out var o) ? o.Label : "").Where(l => l.Length > 0)));
+        }
+
+        return string.Join(" · ", parts.Where(p => p.Length > 0));
+    }
+
+    private Dictionary<string, TagOption> KindOptions() =>
+        TagOptions.Build(Settings.Current, L, Module, KindsKey, ModuleCatalog.PainKinds);
+
+    private Task<AddCustomTagResult> CreateKindAsync(string label, string? description) =>
+        Settings.AddCustomTagAsync(
+            Module, KindsKey, label, TagOptions.CatalogLabels(L, ModuleCatalog.PainKinds), description);
+}

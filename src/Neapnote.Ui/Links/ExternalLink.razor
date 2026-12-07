@@ -1,0 +1,28 @@
+@inject LinkOpener Opener
+@* A project address that opens in the browser or the mail app. The icon and a hidden "opens outside the app" say
+   that the tap leaves the app. Without a host that can open other apps it stays plain, selectable text. *@
+@if (Opener.IsAvailable)
+{
+    <a class="ext-link" href="@LinkOpener.AddressOf(Address, Mail)" @onclick="() => Tap.OpenAsync(Address, Mail)" @onclick:preventDefault>
+        <span class="ext-link__address"><AddressText Address="@Address" /></span>
+        <ExternalIcon />
+        <span class="visually-hidden">@L["Common_OpensOutside"]</span>
+    </a>
+    <LinkStatus Outcome="Tap.Outcome" />
+}
+else
+{
+    <span class="ext-link--plain">@Address</span>
+}
+
+@code {
+    private LinkTap? _tap;
+
+    [Parameter, EditorRequired]
+    public string Address { get; set; } = "";
+
+    [Parameter]
+    public bool Mail { get; set; }
+
+    private LinkTap Tap => _tap ??= new LinkTap(Opener);
+}

@@ -1,0 +1,152 @@
+@page "/settings/tags"
+@using Neapnote.Core.CheckIn
+@inject IAppSettingsService Settings
+
+<PageTitle>@L["Settings_Tags"]</PageTitle>
+
+<main class="page">
+    <a class="button button--quiet" href="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["Settings_Tags"]</h1>
+    <p class="muted">@L["Tags_Intro"]</p>
+
+    @foreach (var group in Groups())
+    {
+        var id = $"tags-{group.Module.Key}-{group.Field.Key}";
+        var shown = group.Tags.Where(t => !t.Hidden).ToList();
+        var hidden = group.Tags.Where(t => t.Hidden).ToList();
+        var builtIn = shown.Where(t => !TagIds.IsCustom(t.Id)).ToList();
+        var own = shown.Where(t => TagIds.IsCustom(t.Id)).ToList();
+        // Built-in and own entries are told apart only where a field has both.
+        var split = builtIn.Count > 0 && own.Count > 0;
+        <section class="tags-group" aria-labelledby="@id">
+            <h2 class="group-title" id="@id">@L[group.Module.LabelKey]</h2>
+            @if (FieldLabel(group) != L[group.Module.LabelKey].Value)
+            {
+                <p class="muted group-hint">@FieldLabel(group)</p>
+            }
+
+            @if (shown.Count == 0)
+            {
+                <p class="muted">@L["Tags_NoneShown"]</p>
+            }
+            else
+            {
+                @ShownList(group, builtIn, split ? L["Tags_Builtin"].Value : null)
+                @ShownList(group, own, split ? L["Tags_Own"].Value : null)
+            }
+
+            @if (hidden.Count > 0)
+            {
+                <h3 class="tags-group__subheading muted">@L["Tags_Hidden", hidden.Count]</h3>
+                <ul class="list-group" aria-label="@L["Tags_Hidden", hidden.Count]">
+                    @foreach (var tag in hidden)
+                    {
+                        @Row(group, tag)
+                    }
+                </ul>
+            }
+        </section>
+    }
+
+    @if (_edit is { } edit)
+    {
+        <TagDialog Title="@L["TagDialog_EditTitle"]" Context="@FieldContext(edit.Group)" SaveLabel="@L["Tags_Save"]"
+                   InitialLabel="@edit.Tag.Label" InitialDescription="@edit.Tag.Description"
+                   Submit="SaveAsync" OnClosed="() => _edit = null" />
+    }
+</main>
+
+@code {
+    private sealed record Group(ModuleDefinition Module, FieldDefinition Field, IReadOnlyList<TagOption> Tags);
+
+    private (Group Group, CustomTag Tag)? _edit;
+
+    protected override Task OnInitializedAsync() => Settings.EnsureLoadedAsync();
+
+    /// <summary>Every TagSet field of the modules the check-in shows, enabled or not, with all its tags.</summary>
+    private IEnumerable<Group> Groups() =>
+        ModuleCatalog.All
+            .Where(m => CheckInModules.IsSupported(m.Id))
+            .SelectMany(m => m.Fields
+                .SelectMany(f => f.SubFields.Prepend(f))
+                .Where(f => f.Type == FieldType.TagSet)
+                .Select(f => new Group(
+                    m, f, TagOptions.Build(Settings.Current, L, m.Id, f.Key, f.Options).Values.ToList())));
+
+    private RenderFragment ShownList(Group group, IReadOnlyList<TagOption> tags, string? heading) => __builder =>
+    {
+        if (tags.Count == 0)
+        {
+            return;
+        }
+
+        if (heading is not null)
+        {
+            <h3 class="tags-group__subheading muted">@heading</h3>
+        }
+
+        <ul class="list-group" aria-label="@(heading ?? L["Tags_Shown"].Value)">
+            @foreach (var tag in tags)
+            {
+                @Row(group, tag)
+            }
+        </ul>
+    };
+
+    private RenderFragment Row(Group group, TagOption tag) => __builder =>
+    {
+        var custom = TagIds.IsCustom(tag.Id);
+        var description = custom ? Settings.Current.CustomTags.FirstOrDefault(t => t.Id == tag.Id)?.Description : null;
+        <li class="list-row tag-row @(tag.Hidden ? "list-row--dim" : null)">
+            <div class="tag-row__text">
+                <span class="list-row__name" data-help="@tag.Help">@tag.Label</span>
+                @if (description is not null)
+                {
+                    <span class="tag-row__description muted">@description</span>
+                }
+            </div>
+            <div class="list-row__actions">
+                @if (custom)
+                {
+                    <button type="button" class="icon-button icon-button--plain" aria-label="@L["Tags_EditFor", tag.Label]"
+                            @onclick="() => _edit = (group, Settings.Current.CustomTags.First(t => t.Id == tag.Id))">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
+                    </button>
+                }
+                @if (tag.Hidden)
+                {
+                    <button type="button" class="icon-button icon-button--plain" aria-label="@L["Tags_ShowFor", tag.Label]"
+                            @onclick="() => SetHiddenAsync(group, tag.Id, false)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="icon-button icon-button--plain" aria-label="@L["Tags_HideFor", tag.Label]"
+                            @onclick="() => SetHiddenAsync(group, tag.Id, true)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18" /><path d="M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.7 7.8C4 9.5 2 12 2 12s3.5 6 10 6a9.8 9.8 0 0 0 4-.9" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>
+                    </button>
+                }
+            </div>
+        </li>
+    };
+
+    private Task SetHiddenAsync(Group group, string tagId, bool hidden) =>
+        TrySaveAsync(() => Settings.SetTagHiddenAsync(group.Module.Id, group.Field.Key, tagId, hidden));
+
+    private string FieldLabel(Group group) =>
+        L[$"{group.Module.Id}_{char.ToUpperInvariant(group.Field.Key[0])}{group.Field.Key[1..]}"].Value;
+
+    private string FieldContext(Group group) => $"{L[group.Module.LabelKey]} · {FieldLabel(group)}";
+
+    private async Task<CustomTagVerdict> SaveAsync(string label, string? description)
+    {
+        var (group, tag) = _edit!.Value;
+        var check = await Settings.UpdateCustomTagAsync(
+            tag.Id, label, description, TagOptions.CatalogLabels(L, group.Field.Options));
+        return new CustomTagVerdict(check);
+    }
+}

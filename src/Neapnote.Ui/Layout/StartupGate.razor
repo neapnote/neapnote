@@ -1,0 +1,268 @@
+@using System.Diagnostics
+@using Microsoft.Extensions.Logging
+@using Neapnote.Core.Storage
+@inject IDatabaseOpener Database
+@inject IStorageRecovery Recovery
+@inject IAppSettingsService Settings
+@inject CultureService Culture
+@inject Neapnote.Ui.Reminders.ReminderCoordinator Reminders
+@inject Neapnote.Ui.Health.HealthSyncCoordinator HealthSync
+@inject Neapnote.Core.Backup.IRestoreCopies RestoreCopies
+@inject IDatabaseCompaction Compaction
+@inject Neapnote.Ui.Theme.ShellAppearance Appearance
+@inject ILogger<StartupGate> Logger
+
+<HostBridge />
+<HostNavigationHost />
+
+@switch (_state)
+{
+    case GateState.Ready:
+        @ChildContent
+        break;
+    case GateState.Loading:
+        <main class="page startup-notice startup-loading" aria-busy="true">
+            <svg class="startup-logo" viewBox="0 0 192 192" aria-hidden="true" focusable="false">
+                <defs>
+                    <linearGradient id="startup-moon" x1="60" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#e3e7f5" stop-opacity="0.06" />
+                        <stop offset="0.36" stop-color="#e3e7f5" stop-opacity="0.08" />
+                        <stop offset="0.64" stop-color="#e3e7f5" stop-opacity="0.55" />
+                        <stop offset="1" stop-color="#e3e7f5" stop-opacity="0.55" />
+                    </linearGradient>
+                    <linearGradient id="startup-wave" x1="0" y1="0" x2="192" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#9cc3b6" />
+                        <stop offset="0.46" stop-color="#9cc3b6" />
+                        <stop offset="1" stop-color="#b9a6d9" />
+                    </linearGradient>
+                </defs>
+                <circle cx="96" cy="84" r="36" fill="url(#startup-moon)" />
+                <path d="M-8 112 C22 89 60 89 96 106 C132 123 168 121 200 100 L200 200 L-8 200 Z" fill="var(--color-bg)" />
+                <path d="M84 132 H108" stroke="#e3e7f5" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round" />
+                <path d="M89 144 H103" stroke="#e3e7f5" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round" />
+                <path d="M93 156 H99" stroke="#e3e7f5" stroke-opacity="0.13" stroke-width="3" stroke-linecap="round" />
+                <path d="M-8 112 C22 89 60 89 96 106 C132 123 168 121 200 100" fill="none" stroke="url(#startup-wave)"
+                      stroke-width="10" stroke-linecap="round" />
+            </svg>
+            <div class="startup-spinner" aria-hidden="true"></div>
+            <p role="status" class="muted">@L["Startup_Loading"]</p>
+        </main>
+        break;
+    case GateState.RecoveryExplain:
+        <main class="page startup-notice">
+            <h1>@L["Startup_RecoveryExplainTitle"]</h1>
+            <p>@L["Startup_RecoveryExplainText"]</p>
+            <div class="startup-notice__actions">
+                <button type="button" class="button button--primary" @onclick="BackToMismatch">@L["Startup_RecoveryBack"]</button>
+                <button type="button" class="button button--secondary" @onclick="() => _state = GateState.RecoveryConfirm">@L["Startup_RecoveryContinue"]</button>
+            </div>
+        </main>
+        break;
+    case GateState.RecoveryConfirm:
+        <main class="page startup-notice">
+            <h1>@L["Startup_RecoveryConfirmTitle"]</h1>
+            <p role="alert">@L["Startup_RecoveryConfirmText"]</p>
+            <div class="startup-notice__actions">
+                <button type="button" class="button button--primary" @onclick="BackToMismatch">@L["Startup_RecoveryCancel"]</button>
+                <button type="button" class="button button--secondary" @onclick="StartFreshAsync">@L["Startup_RecoveryConfirm"]</button>
+            </div>
+        </main>
+        break;
+    default:
+        <main class="page startup-notice">
+            <h1>@L[TitleKey]</h1>
+            <p role="alert">@L[TextKey]</p>
+            @if (_state is GateState.KeyStoreUnavailable && _unavailableAttempts >= RepeatedAfter)
+            {
+                <p>@L["Startup_KeyStoreRepeated"]</p>
+            }
+            @if (_state is GateState.KeyStoreUnavailable or GateState.Failed or GateState.KeyMismatch)
+            {
+                <div class="startup-notice__actions">
+                    <button type="button" class="button button--primary" @onclick="OpenAsync">@L["Startup_Retry"]</button>
+                    @if (_state is GateState.KeyMismatch)
+                    {
+                        <button type="button" class="button button--secondary" @onclick="() => _state = GateState.RecoveryExplain">@L["Startup_RecoveryStart"]</button>
+                    }
+                </div>
+            }
+        </main>
+        break;
+}
+
+@code {
+    private enum GateState
+    {
+        Loading,
+        Ready,
+        KeyMismatch,
+        RecoveryExplain,
+        RecoveryConfirm,
+        KeyStoreUnavailable,
+        UnsupportedSchema,
+        Failed,
+    }
+
+    /// <summary>After this many failed attempts the notice says honestly that the key storage does not answer.</summary>
+    private const int RepeatedAfter = 3;
+
+    private GateState _state = GateState.Loading;
+    private int _unavailableAttempts;
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private string TitleKey => _state switch
+    {
+        GateState.KeyMismatch => "Startup_KeyMismatchTitle",
+        GateState.KeyStoreUnavailable => "Startup_KeyStoreTitle",
+        GateState.UnsupportedSchema => "Startup_SchemaTitle",
+        _ => "Startup_FailedTitle",
+    };
+
+    private string TextKey => _state switch
+    {
+        GateState.KeyMismatch => "Startup_KeyMismatchText",
+        GateState.KeyStoreUnavailable => "Startup_KeyStoreText",
+        GateState.UnsupportedSchema => "Startup_SchemaText",
+        _ => "Startup_FailedText",
+    };
+
+    protected override Task OnInitializedAsync() => OpenAsync();
+
+    private void BackToMismatch() => _state = GateState.KeyMismatch;
+
+    /// <summary>
+    /// The explicit way out of a key mismatch, reached only through both confirmation steps. The
+    /// unreadable data is moved aside, never deleted.
+    /// </summary>
+    private async Task StartFreshAsync()
+    {
+        _state = GateState.Loading;
+        try
+        {
+            await Recovery.StartFreshAfterKeyMismatchAsync();
+        }
+        catch (Exception ex)
+        {
+            StartupLog.RecoveryFailed(Logger, ex.GetType().Name);
+            _state = ex is KeyStoreUnavailableException ? GateState.KeyStoreUnavailable : GateState.Failed;
+            return;
+        }
+
+        await OpenAsync();
+    }
+
+    /// <summary>
+    /// The stored theme, font, text size and language reach the root element before the first page is drawn. Without
+    /// this the page would show once in the dark default of index.html: ThemeHost only runs after its first render.
+    /// The own picture follows from ThemeHost. Nothing is stored unencrypted for this, so the spinner stays dark.
+    /// </summary>
+    private async Task ApplyAppearanceAsync()
+    {
+        // Unreadable settings: ShellLayout shows the notice, in the default look.
+        if (!Settings.IsLoaded)
+        {
+            return;
+        }
+
+        // The DevHost's static prerendering has no script; App.razor writes these attributes into the HTML itself.
+        // The app's WebView always renders interactively.
+        if (!RendererInfo.IsInteractive)
+        {
+            return;
+        }
+
+        try
+        {
+            await Appearance.ApplyAsync(Neapnote.Ui.Theme.AppearanceValues.From(
+                Settings.Current.Preferences, Culture.Current.Name, hasPicture: false));
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException)
+        {
+            // The start goes on, and ThemeHost sets the look after the first render as before.
+            StartupLog.AppearanceFailed(Logger, ex.GetType().Name);
+        }
+    }
+
+    private static long Ms(long from, long to) => (long)Stopwatch.GetElapsedTime(from, to).TotalMilliseconds;
+
+    private async Task OpenAsync()
+    {
+        _state = GateState.Loading;
+        var started = Stopwatch.GetTimestamp();
+        try
+        {
+            await Database.OpenAsync();
+        }
+        catch (Exception ex)
+        {
+            StartupLog.OpenFailed(Logger, ex.GetType().Name);
+            _state = ex switch
+            {
+                KeyMismatchException => GateState.KeyMismatch,
+                KeyStoreUnavailableException => GateState.KeyStoreUnavailable,
+                UnsupportedSchemaException => GateState.UnsupportedSchema,
+                _ => GateState.Failed,
+            };
+            if (_state is GateState.KeyStoreUnavailable)
+            {
+                _unavailableAttempts++;
+            }
+
+            return;
+        }
+
+        _unavailableAttempts = 0;
+        var opened = Stopwatch.GetTimestamp();
+
+        // The language comes from the stored settings. An unreadable setting is reported (and retried) by ShellLayout.
+        try
+        {
+            await Settings.EnsureLoadedAsync();
+        }
+        catch (Exception)
+        {
+        }
+
+        _ = Culture.Current;
+        var loaded = Stopwatch.GetTimestamp();
+        await ApplyAppearanceAsync();
+        StartupLog.Ready(Logger, Ms(started, opened), Ms(opened, loaded), Ms(loaded, Stopwatch.GetTimestamp()));
+
+        // Also repairs what the system dropped (force stop, cleared data). It never fails and must not delay the start.
+        _ = Reminders.SyncAsync();
+        // Fallback: the app may have been ended before the -wal was emptied after deleting or replacing.
+        // Queued before the sync's writes; never fails and must not delay the start.
+        _ = CheckpointAsync();
+        // Reads Health Connect in the foreground; never fails, does nothing without Health Connect.
+        _ = HealthSync.RunAsync();
+        // The safety copy of a restore lives seven days.
+        _ = DeleteExpiredCopiesAsync();
+        _state = GateState.Ready;
+    }
+
+    private async Task CheckpointAsync()
+    {
+        try
+        {
+            await Compaction.CheckpointAsync();
+        }
+        catch (Exception ex)
+        {
+            StartupLog.CheckpointFailed(Logger, ex.GetType().Name);
+        }
+    }
+
+    private async Task DeleteExpiredCopiesAsync()
+    {
+        try
+        {
+            await RestoreCopies.DeleteExpiredAsync();
+        }
+        catch (Exception ex)
+        {
+            StartupLog.CopiesFailed(Logger, ex.GetType().Name);
+        }
+    }
+}

@@ -1,0 +1,61 @@
+@page "/settings/about"
+@using Neapnote.Core.Platform
+@inject IAppInfo AppInfo
+@* "About neapnote": version, the disclaimer and the no-warranty note, where the encryption is explained, how to reach the project, the support
+   sentence in a card of its own, the ways to the privacy policy and the licences, and a quiet line at the very end. A tap on an address opens it
+   in the browser or the mail app; the app itself loads nothing. *@
+
+<PageTitle>@L["Settings_About"]</PageTitle>
+
+<main class="page about">
+    <a class="button button--quiet" href="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["Settings_About"]</h1>
+    @if (AppInfo.Version is { } version)
+    {
+        <p class="muted about__version">@L["About_Version", version]</p>
+    }
+    <p>@L["About_Disclaimer"]</p>
+    <p>@L["About_NoWarranty"]</p>
+    <LinkedSentence Key="About_Security" Address="@ProjectAddresses.Security(UiCulture)" Class="about__security" />
+
+    <section class="settings-group" aria-labelledby="about-contact-heading">
+        <h2 class="group-title" id="about-contact-heading">@L["About_Contact"]</h2>
+        <div class="list-group">
+            <ExternalLinkRow Class="about__email" Label="@L["About_Email"]" Address="@ProjectAddresses.Email"
+                             Note="@L["About_EmailNote"]" Mail="true" />
+            <ExternalLinkRow Class="about__disclosure" Label="@L["About_Disclosure"]" Address="@ProjectAddresses.Disclosure(UiCulture)" />
+        </div>
+    </section>
+
+    <section class="about__support">
+        <LinkedSentence Key="About_Support" Address="@ProjectAddresses.Home" />
+    </section>
+
+    <section class="settings-group" aria-labelledby="about-legal-heading">
+        <h2 class="group-title" id="about-legal-heading">@L["About_Legal"]</h2>
+        <nav class="list-group" aria-labelledby="about-legal-heading">
+            <a class="list-row" href="settings/privacy">
+                <span>
+                    <span class="choice-title">@L["Privacy_Title"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+            <a class="list-row" href="settings/about/licenses">
+                <span>
+                    <span class="choice-title">@L["About_Licenses"]</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+        </nav>
+    </section>
+
+    <footer class="about__footer" lang="en">
+        @L["About_MadeWithLove"]
+        <svg class="about__heart" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.4 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" />
+        </svg>
+    </footer>
+</main>

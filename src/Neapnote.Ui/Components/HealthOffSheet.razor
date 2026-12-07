@@ -1,0 +1,138 @@
+@inject IJSRuntime Js
+@* Asks before Health Connect is switched off: keeping the values is the highlighted choice,
+   deleting them the second one. Render it only while it should be open; closing it in any other way is "Cancel". *@
+<dialog class="sheet" @ref="_dialog" aria-labelledby="@_titleId" @onclick="OutsideAsync" @onclose="NotifyClosedAsync">
+    <div class="sheet__body" @onclick:stopPropagation>
+        <h2 id="@_titleId">@L["Health_OffTitle"]</h2>
+        <p>@L["Health_OffText"]</p>
+        <p class="choice-note">@L["Health_OffKeptNote"]</p>
+        @if (HasRestoreCopy)
+        {
+            <p class="choice-note health-off-copy">@L["Health_OffCopyNote"]</p>
+        }
+        @if (_failed)
+        {
+            <p class="field-error" role="alert">@L["Consent_SaveFailed"]</p>
+        }
+        <BusyActions Busy="Busy" Text="@L["Health_Deleting"]" ButtonsClass="sheet__actions">
+            <button type="button" class="button button--primary" @onclick="() => ChooseAsync(OnKeep)">@L["Health_OffKeep"]</button>
+            <button type="button" class="button" @onclick="() => ChooseAsync(OnDelete)">@L["Health_OffDelete"]</button>
+            <button type="button" class="button button--text" @onclick="CloseAsync">@L["Common_Cancel"]</button>
+        </BusyActions>
+    </div>
+</dialog>
+
+@code {
+    private readonly string _titleId = "sheet-" + Guid.NewGuid().ToString("N");
+    private ElementReference _dialog;
+    private IJSObjectReference? _module;
+    private bool _closing;
+    private bool _chosen;
+    private bool _failed;
+
+    /// <summary>"Switch off, keep values"; true when the sheet may close, false keeps it open with a message.</summary>
+    [Parameter]
+    public Func<Task<bool>> OnKeep { get; set; } = () => Task.FromResult(true);
+
+    /// <summary>"Switch off and delete values"; true when the sheet may close, false keeps it open with a message.</summary>
+    [Parameter]
+    public Func<Task<bool>> OnDelete { get; set; } = () => Task.FromResult(true);
+
+    /// <summary>A safety copy of the last restore exists: deleting removes it as well, and the sheet says so.</summary>
+    [Parameter]
+    public bool HasRestoreCopy { get; set; }
+
+    /// <summary>
+    /// The chosen action runs (deleting the values): the actions give way to a wait line, and neither tapping outside
+    /// nor Escape or back closes the sheet (dialog.js keeps a dialog with <c>[data-busy]</c> open).
+    /// </summary>
+    [Parameter]
+    public bool Busy { get; set; }
+
+    /// <summary>Raised once when the sheet goes away, also after a choice.</summary>
+    [Parameter]
+    public EventCallback OnClosed { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/dialog.js");
+            await _module.InvokeVoidAsync("open", _dialog);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; nothing left to show.
+        }
+    }
+
+    private async Task ChooseAsync(Func<Task<bool>> choice)
+    {
+        // One choice only: a second tap before the wait line shows must not run the action again.
+        if (_chosen)
+        {
+            return;
+        }
+
+        _chosen = true;
+        _failed = false;
+        if (await choice())
+        {
+            await CloseAsync();
+            return;
+        }
+
+        // Nothing was changed: the person may try again or cancel.
+        _chosen = false;
+        _failed = true;
+    }
+
+    private Task OutsideAsync() => Busy ? Task.CompletedTask : CloseAsync();
+
+    private async Task CloseAsync()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("close", _dialog);
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+
+        await NotifyClosedAsync();
+    }
+
+    /// <summary>Closing through <c>close()</c> also raises the browser's close event; the parent hears about it once.</summary>
+    private async Task NotifyClosedAsync()
+    {
+        if (_closing)
+        {
+            return;
+        }
+
+        _closing = true;
+        await OnClosed.InvokeAsync();
+    }
+
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+    }
+}

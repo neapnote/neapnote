@@ -1,0 +1,227 @@
+@using System.Globalization
+@using Neapnote.Core.Analysis
+@* One crash review: the head with the three days, at most five rows (the rest
+   behind "More"), the lines for features that are new or seen only on crash days, the basis and the invitation to
+   check for oneself. Only parameters, so the report can show it as well. Hidden features are left
+   out; with Adjustable, "Adjust" shows an eye per line: a line hidden while adjusting stays, dimmed, until "Done". The
+   eye is an action whose label changes ("Hide X" / "Show X"), no toggle state; a polite live region says what happened,
+   since TalkBack often does not read the new label of the focused button. In the report (Report) the review is printed for
+   the doctor: neutral texts, a short head, every row, no self-check and no "ordinary days" sentence (the section says both
+   once). *@
+<div class="review" id="@Id">
+    @if (Review.TooFewDays)
+    {
+        <p class="review__empty">@L["CrashReview_TooFewDays", AnalysisRules.ReviewMinUsableDays, Review.UsableDays, AnalysisRules.ReviewBaselineDays]</p>
+    }
+    else if (!Review.HasLines)
+    {
+        <p class="review__empty">@L[Report ? "Report_ReviewEmpty" : "CrashReview_Empty", Text.ReviewDays(Review)]</p>
+        <p class="review__basis">@L["CrashReview_Basis", Review.UsableDays]</p>
+    }
+    else if (!Shown.HasLines)
+    {
+        <p class="review__empty">@L["CrashReview_AllHidden"]</p>
+        <p class="review__basis">@L["CrashReview_Basis", Review.UsableDays]</p>
+    }
+    else
+    {
+        var shown = Shown;
+        @if (Report)
+        {
+            <p class="review__head">@L["Report_ReviewHead", Text.ReviewDays(Review)]</p>
+        }
+        else
+        {
+            <p class="review__head">@L["CrashReview_Head", Text.ReviewDays(Review), AnalysisRules.WindowDays]</p>
+            <p class="review__ordinary">@L["CrashReview_Ordinary"]</p>
+        }
+        @if (shown.Rows.Count > 0)
+        {
+            <ul class="review__rows">
+                @foreach (var row in shown.Rows.Take(_all || Report ? shown.Rows.Count : MaxRows))
+                {
+                    var off = Hidden.Contains(row.Key);
+                    <li class="review__row @(_editing ? "review__row--edit" : null) @(off ? "review__row--off" : null)" @key="row.Key">
+                        <p class="review__name">@Text.FeatureName(row.Feature)</p>
+                        @if (row.Feature.Continuous)
+                        {
+                            <p class="review__value">@Text.ReviewValue(row)<span class="visually-hidden">, @Text.ReviewDirection(row, Report)</span></p>
+                            <div class="strip" aria-hidden="true">
+                                <span class="strip__band" style="left: @Pos(row, row.BandLow)%; right: @(Pct(100 - Position(row, row.BandHigh)))%"></span>
+                                <span class="strip__mean" style="left: @Pos(row, row.BaselineMean)%"></span>
+                                <span class="strip__dot" style="left: @Pos(row, row.WindowMean)%"></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="review__value">
+                                <span class="daydots" aria-hidden="true">
+                                    @foreach (var day in row.Days)
+                                    {
+                                        <i class="@(day is 1 ? "with" : day is null ? "none" : null)"></i>
+                                    }
+                                </span>@Text.ReviewValue(row)
+                            </p>
+                        }
+                        @if (_editing)
+                        {
+                            @EyeButton(row.Feature, off)
+                        }
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (shown.Rows.Count > MaxRows && !_all && !Report)
+        {
+            <button type="button" class="button button--quiet review__more" aria-expanded="false"
+                    @onclick="() => _all = true">@L["CrashReview_MoreRows", shown.Rows.Count - MaxRows]</button>
+        }
+
+        @if (shown.New.Count > 0)
+        {
+            @FeatureLine("CrashReview_New", shown.New)
+        }
+
+        @if (shown.OnlyCrashDays.Count > 0)
+        {
+            @FeatureLine("CrashReview_OnlyCrashDays", shown.OnlyCrashDays)
+        }
+
+        <p class="review__basis">@L["CrashReview_Basis", Review.UsableDays]</p>
+        @if (!Report)
+        {
+            <p class="review__self">@L["CrashReview_SelfCheck"]</p>
+        }
+        @if (Adjustable)
+        {
+            <p class="visually-hidden review__announce" aria-live="polite">@_announcement</p>
+        }
+        @if (Adjustable)
+        {
+            <div class="review__adjust">
+                <button type="button" class="button button--quiet" @onclick="ToggleEditing">@(_editing ? L["CrashReview_Done"] : L["CrashReview_Adjust"])</button>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    /// <summary>Rows shown before "More (n)".</summary>
+    public const int MaxRows = 5;
+
+    private bool _all;
+    private bool _editing;
+
+    /// <summary>While adjusting: the keys that were visible when "Adjust" was pressed. Lines hidden since then stay.</summary>
+    private HashSet<string> _editKeys = [];
+
+    [Parameter, EditorRequired]
+    public CrashReview Review { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+
+    [Parameter]
+    public string? Id { get; set; }
+
+    /// <summary>Keys of hidden features; their lines are left out.</summary>
+    [Parameter]
+    public IReadOnlySet<string> Hidden { get; set; } = new HashSet<string>();
+
+    /// <summary>Offers "Adjust" with an eye per line; the page only, the report shows the review as it is.</summary>
+    [Parameter]
+    public bool Adjustable { get; set; }
+
+    /// <summary>Prints the review for the report: neutral texts, every row, nothing to operate.</summary>
+    [Parameter]
+    public bool Report { get; set; }
+
+    /// <summary>Hides (true) or shows (false) a feature; the page stores it at once.</summary>
+    [Parameter]
+    public EventCallback<(string Key, bool Hide)> OnToggle { get; set; }
+
+    /// <summary>What the review shows: without hidden features, or while adjusting the lines it had when it began.</summary>
+    private CrashReview Shown => _editing
+        ? Review with
+        {
+            Rows = Review.Rows.Where(r => _editKeys.Contains(r.Key)).ToList(),
+            New = Review.New.Where(f => _editKeys.Contains(f.Key)).ToList(),
+            OnlyCrashDays = Review.OnlyCrashDays.Where(f => _editKeys.Contains(f.Key)).ToList(),
+        }
+        : AnalysisVisibility.Review(Review, Hidden);
+
+    private string? _announcement;
+
+    /// <summary>Hides or shows a feature and announces it: "“Sleep quality” hidden" / "… shown".</summary>
+    private async Task ToggleAsync(AnalysisFeature feature, string name, bool hide)
+    {
+        await OnToggle.InvokeAsync((feature.Key, hide));
+        _announcement = L[hide ? "Analysis_HiddenOne" : "Analysis_ShownOne", Text.ListName(name)].Value;
+    }
+
+    private void ToggleEditing()
+    {
+        if (!_editing)
+        {
+            var visible = AnalysisVisibility.Review(Review, Hidden);
+            _editKeys = visible.Rows.Select(r => r.Key).Concat(visible.New.Select(f => f.Key))
+                .Concat(visible.OnlyCrashDays.Select(f => f.Key)).ToHashSet(StringComparer.Ordinal);
+        }
+
+        _editing = !_editing;
+        _announcement = null;
+    }
+
+    /// <summary>"New in these days: Nausea, Alcohol"; while adjusting a list with an eye per feature.</summary>
+    private RenderFragment FeatureLine(string key, IReadOnlyList<AnalysisFeature> features) => __builder =>
+    {
+        if (!_editing)
+        {
+            <p class="review__new">@L[key, Text.FeatureList(features), AnalysisRules.ReviewBaselineDays]</p>
+            return;
+        }
+
+        <div class="review__new">
+            <p class="review__new-intro">@L[key, string.Empty, AnalysisRules.ReviewBaselineDays].Value.TrimEnd()</p>
+            <ul class="review__new-list">
+                @foreach (var feature in features)
+                {
+                    var off = Hidden.Contains(feature.Key);
+                    <li class="@(off ? "review__row--off" : null)" @key="feature.Key">
+                        <span class="review__name">@Text.FeatureName(feature)</span>
+                        @EyeButton(feature, off)
+                    </li>
+                }
+            </ul>
+        </div>
+    };
+
+    /// <summary>
+    /// The eye of a line: "Hide X", or after hiding "Show X" (an action, no toggle state). The button stays in place, so the focus
+    /// stays on it.
+    /// </summary>
+    private RenderFragment EyeButton(AnalysisFeature feature, bool off) => __builder =>
+    {
+        var name = Text.InlineNameOrUnnamed(feature);
+        <button type="button" class="review__hide @(off ? "review__hide--show" : null)"
+                aria-label="@(off ? Text.ShowLabel(name) : Text.HideLabel(name))" @onclick="() => ToggleAsync(feature, name, !off)">
+            @if (off)
+            {
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+            }
+            else
+            {
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18" /><path d="M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.7 7.8C4 9.5 2 12 2 12s3.5 6 10 6a9.8 9.8 0 0 0 4-.9" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>
+            }
+        </button>
+    };
+
+    /// <summary>Where a value lies on the strip axis, in percent, within the strip.</summary>
+    private static double Position(CrashReviewRow row, double value) =>
+        row.AxisMax > row.AxisMin ? Math.Clamp((value - row.AxisMin) / (row.AxisMax - row.AxisMin) * 100, 0, 100) : 50;
+
+    private static string Pos(CrashReviewRow row, double value) => Pct(Position(row, value));
+
+    private static string Pct(double percent) => percent.ToString("0.##", CultureInfo.InvariantCulture);
+}

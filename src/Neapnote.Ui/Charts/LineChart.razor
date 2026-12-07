@@ -1,0 +1,51 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@* A scale over the period on its fixed axis (it never zooms). A line never connects over a gap; a single value between
+   gaps is a dot. Up to 30 days every value also gets a dot. A measured value outside the axis (heart values) sits on
+   the edge with a ring; the ruler and the table give its true value. *@
+@{
+    var axis = Series.Axis ?? throw new InvalidOperationException("A line chart needs a fixed axis.");
+    var min = (double)axis.Min;
+    var max = (double)axis.Max;
+    var shown = ChartGeometry.Clamp(Series.Values, min, max);
+}
+<ChartFrame Title="@Title" Summary="@Summary" Facts="Facts" Help="@Help" Values="Series.Values" Ruler="Ruler" From="Series.From" Days="Series.Days" Ticks="ChartGeometry.Ticks(min, max)"
+            Bands="Bands" Culture="Culture">
+    <path class="chart__line" d="@ChartGeometry.LinePath(shown, min, max)" />
+    @if (Series.Days <= 30)
+    {
+        <path class="chart__point" d="@ChartGeometry.PointsPath(shown, min, max)" />
+    }
+    @if (ChartGeometry.HasOutside(Series.Values, min, max))
+    {
+        var outside = ChartGeometry.OutsidePath(Series.Values, min, max);
+        <path class="chart__outside" d="@outside" />
+        <path class="chart__outside chart__outside--hole" d="@outside" />
+    }
+</ChartFrame>
+
+@code {
+    [Parameter, EditorRequired]
+    public ChartSeries Series { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string Summary { get; set; } = "";
+
+    [Parameter]
+    public IReadOnlyList<ChartFact> Facts { get; set; } = [];
+
+    [Parameter]
+    public string? Help { get; set; }
+
+    [Parameter]
+    public ChartRulerInfo? Ruler { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<ChartBand> Bands { get; set; } = [];
+
+    [Parameter]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+}

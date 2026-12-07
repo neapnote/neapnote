@@ -1,0 +1,50 @@
+@using Neapnote.Core.Analysis
+@using Neapnote.Core.Report
+@using Neapnote.Ui.Analysis
+@* The hints in the report: the period analysed (up to 730 days, not only the period of the excerpt)
+   and the self-check once at the top, then the cards printed (AnalysisHintCard Report); the note on frequent features
+   stays with the last card. Hints that name a module left out of the report
+   are already filtered (ReportBuilder.Hints). *@
+@{
+    var first = Run.Result.FirstRecordedDay ?? Data.To;
+}
+@if (Data.Hints.Count == 0)
+{
+    @* Nothing stands out: the sentence names the period analysed itself; the self-check has nothing to refer to. *@
+    <div class="report-block report-block--head">
+        <h2 class="report-section">@L["Report_Hints"]</h2>
+    </div>
+    <div class="report-block">
+        <p>@L["Report_NoHints", ReportDates.ShortWithYear(first, Text.Culture), ReportDates.ShortWithYear(Data.To, Text.Culture)]</p>
+        <p class="report-muted report-footnote">@L["Report_FrequentFeatures"]</p>
+    </div>
+}
+else
+{
+    <div class="report-block report-block--head">
+        <h2 class="report-section">@L["Report_Hints"]</h2>
+        <p class="report-intro">@L["Report_HintsPeriod", ReportDates.ShortWithYear(first, Text.Culture), ReportDates.ShortWithYear(Data.To, Text.Culture)]</p>
+        <p class="report-intro">@L["Report_HintsSelfCheck"]</p>
+    </div>
+}
+@for (var i = 0; i < Data.Hints.Count; i++)
+{
+    var hint = Data.Hints[i];
+    <div class="report-block" @key="hint.Key">
+        <AnalysisHintCard Hint="hint" Text="Text" UsableDays="Run.Result.UsableDays" Report="true" AnalysedFrom="first" AnalysedTo="Data.To" />
+        @if (i == Data.Hints.Count - 1)
+        {
+            <p class="report-muted report-footnote">@L["Report_FrequentFeatures"]</p>
+        }
+    </div>
+}
+@code {
+    [Parameter, EditorRequired]
+    public ReportData Data { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public AnalysisRun Run { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+}

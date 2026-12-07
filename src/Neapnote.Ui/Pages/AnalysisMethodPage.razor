@@ -1,0 +1,140 @@
+@page "/analysis/method"
+@using System.Globalization
+@using Neapnote.Core.Analysis
+@using Neapnote.Ui.Analysis
+@inject IAppSettingsService Settings
+@* "How the analysis works" in plain words for people without a statistical background: one made-up
+   example, the comparison as two rows of dots, no technical term before the folded "Technical terms". Figures come from
+   AnalysisRules and AnalysisExample; figures said in words are held to them by AnalysisExampleTests. *@
+
+<PageTitle>@L["AnalysisMethod_Title"]</PageTitle>
+
+<main class="page analysis-method">
+    <a class="button button--quiet" href="@BackHref">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        @L["Common_Back"]
+    </a>
+    <h1>@L["AnalysisMethod_Title"]</h1>
+    <p>@L["AnalysisMethod_Intro"]</p>
+
+    <h2>@L["AnalysisMethod_CompareTitle"]</h2>
+    <p>@L["AnalysisMethod_CompareText", AnalysisRules.WindowDays]</p>
+    <div class="analysis-method__compare">
+        @Dots(Hint.CrashesWith, Hint.Crashes, null)
+        <p>@L["AnalysisMethod_CompareCrashes", Hint.CrashesWith, Hint.Crashes]</p>
+        @Dots(Expected, Hint.Crashes, "analysis-method__other")
+        <p>@L["AnalysisMethod_CompareOther", Percent(Hint.Expected), Expected, Hint.Crashes]</p>
+    </div>
+
+    <h2>@L["AnalysisMethod_ChanceTitle"]</h2>
+    <p>@L["AnalysisMethod_ChanceText", Expected, Hint.Crashes, Hint.CrashesWith, Whole(Hint.P * 10_000)]</p>
+
+    <h2>@L["AnalysisMethod_ManyTitle"]</h2>
+    <p>@L["AnalysisMethod_ManyText", AnalysisExample.Checks]</p>
+
+    <h2>@L["AnalysisMethod_StrengthTitle"]</h2>
+    <p>@L["AnalysisMethod_StrengthText", Percent(Hint.Share), Percent(Hint.Expected), Text.Strength(Hint.Strength)]</p>
+    <StrengthChip Strength="Hint.Strength" Text="Text" />
+
+    <h2>@L["AnalysisMethod_NoHintTitle"]</h2>
+    <p>@L["AnalysisMethod_NoHintText", NoHint.CrashesWith, NoHint.Crashes, AnalysisRules.WindowDays, Percent(NoHint.Expected), Percent(NoHint.Share)]</p>
+    <p>@L["AnalysisMethod_NoHintChance", AnalysisExample.Checks]</p>
+    <div class="analysis-method__checks" aria-hidden="true">
+        @for (var i = 0; i < AnalysisExample.Checks; i++)
+        {
+            <i class="@(i == ChanceHitAt ? "on" : null)"></i>
+        }
+    </div>
+    <p class="muted">@L["AnalysisMethod_NoHintDots", AnalysisExample.Checks]</p>
+    <p>@L["AnalysisMethod_NoHintResult", Hint.CrashesWith, Hint.Crashes, AnalysisExample.Checks]</p>
+
+    <h2>@L["AnalysisMethod_FrequentTitle"]</h2>
+    <p>@L["AnalysisMethod_FrequentText", Whole(AnalysisExample.FrequentDayShare * 10), AnalysisRules.WindowDays, Percent(Frequent.Expected), Frequent.Crashes]</p>
+
+    <h2>@L["AnalysisMethod_ReviewTitle"]</h2>
+    <p>@L["AnalysisMethod_ReviewText", AnalysisRules.WindowDays]</p>
+
+    <h2>@L["AnalysisMethod_LimitsTitle"]</h2>
+    <ul>
+        <li>@L["AnalysisMethod_LimitsFew", AnalysisRules.UnlockRecordedDays, AnalysisRules.UnlockCrashes, AnalysisRules.RangeDays]</li>
+        <li>@L["AnalysisMethod_LimitsTogether"]</li>
+        <li>@L["AnalysisMethod_LimitsNone"]</li>
+    </ul>
+
+    <LinkedSentence Key="AnalysisMethod_Docs" Address="@ProjectAddresses.Statistics(UiCulture)" Class="muted analysis-method__docs" />
+
+    <button type="button" class="button button--quiet hint__toggle" aria-expanded="@(_open ? "true" : "false")"
+            aria-controls="analysis-method-terms" @onclick="() => _open = !_open">
+        @L["AnalysisMethod_TermsTitle"]
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </button>
+    @if (_open)
+    {
+        <div class="hint__details" id="analysis-method-terms">
+            @Term("Binomial", Number(Hint.P, "F4"))
+            @Term("Bh", Number(Hint.Q, "F2"))
+            @Term("Lift", Percent(Hint.Share), Percent(Hint.Expected), Number(Hint.Lift, "0.##"))
+            @Term("Strength", StrengthArguments())
+            @Term("Fisher", AnalysisExample.DaysWith.Hits, AnalysisExample.DaysWith.Days, AnalysisExample.DaysWithout.Hits, AnalysisExample.DaysWithout.Days,
+                AnalysisRules.WindowDays)
+            @Term("MannWhitney")
+            <p>@L["AnalysisMethod_TermOther"]</p>
+            <p>@L["AnalysisMethod_TermDays", AnalysisRules.AfterCrashDays]</p>
+            <p>@L["AnalysisMethod_TermNumbers"]</p>
+        </div>
+    }
+</main>
+
+@code {
+    /// <summary>The place of the one coloured dot among the checks; any place but the ends.</summary>
+    private const int ChanceHitAt = 37;
+
+    private static readonly AnalysisExample Hint = AnalysisExample.Hint;
+    private static readonly AnalysisExample NoHint = AnalysisExample.NoHint;
+    private static readonly AnalysisExample Frequent = AnalysisExample.Frequent;
+
+    private bool _open;
+
+    /// <summary>Where the page was opened from: <c>explanations</c> or the analysis (default).</summary>
+    [SupplyParameterFromQuery(Name = "from")]
+    public string? From { get; set; }
+
+    private string BackHref => From == "explanations" ? "settings/explanations" : "analysis";
+
+    private AnalysisText Text => new(L, UiCulture, Settings.Current);
+
+    private static int Expected => Whole(Hint.ExpectedCrashes);
+
+    protected override Task OnInitializedAsync() => Settings.EnsureLoadedAsync();
+
+    private static int Whole(double value) => (int)Math.Round(value, MidpointRounding.AwayFromZero);
+
+    private static int Percent(double share) => Whole(share * 100);
+
+    private string Number(double value, string format) => value.ToString(format, UiCulture);
+
+    private static RenderFragment Dots(int filled, int all, string? extraClass) => __builder =>
+    {
+        <ol class="hint__dots @extraClass" aria-hidden="true">
+            @for (var i = 0; i < all; i++)
+            {
+                <li class="@(i < filled ? "with" : null)"></li>
+            }
+        </ol>
+    };
+
+    private RenderFragment Term(string name, params object[] arguments) => __builder =>
+    {
+        <p><strong>@L[$"AnalysisMethod_Term{name}"]:</strong> @L[$"AnalysisMethod_Term{name}Text", arguments]</p>
+    };
+
+    /// <summary>Per strength, the highest first: its name, the q limit and the lift limit; then the crashes needed.</summary>
+    private object[] StrengthArguments() =>
+    [
+        .. AnalysisRules.Strengths.SelectMany(s => new object[]
+        {
+            Text.Strength(s.Strength), Number(s.MaxQ, "F2"), Number(s.MinLift, "0.##"),
+        }),
+        AnalysisRules.MinAffectedCrashes,
+    ];
+}

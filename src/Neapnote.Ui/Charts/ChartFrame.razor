@@ -1,0 +1,122 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@* The shared frame of the history charts: a title that folds the details open, y labels, the plot with guides and crash
+   bands behind the content, x labels. Parameters only, no services and no input beyond folding, so the report can use the
+   same markup. The plot is an SVG that stretches (preserveAspectRatio none) with non-scaling strokes;
+   every label is HTML around it, so large text works. Colours come from the --chart-* tokens of the stylesheet only.
+   The figure carries the values for the day ruler (chartruler.js) as data attributes; the summary sentence stays in the
+   page for screen readers even while the details are folded. *@
+<figure class="chart" data-ruler-label="@Ruler?.Label" data-ruler-unit="@Ruler?.Unit" data-ruler-values="@RulerValues"
+        data-ruler-notes="@RulerNotes">
+    <button type="button" class="chart__head" aria-expanded="@(_open ? "true" : "false")" aria-controls="@_factsId"
+            data-help="@Help" @onclick="() => _open = !_open">
+        <span class="chart__title" id="@_titleId">@Title</span>
+        <svg class="chart__chevron @(_open ? "chart__chevron--open" : null)" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+    </button>
+    <div id="@_factsId">
+        @if (_open && Facts.Count > 0)
+        {
+            <dl class="chart__facts">
+                @foreach (var fact in Facts)
+                {
+                    <div class="chart__fact">
+                        <dt>@fact.Label</dt>
+                        <dd>@fact.Value</dd>
+                    </div>
+                }
+            </dl>
+        }
+    </div>
+    <div class="chart__body">
+        <div class="chart__y" aria-hidden="true">
+            @foreach (var tick in Ticks)
+            {
+                <span style="top: @ChartGeometry.Number(tick.Y)%">@tick.Value.ToString("#,0.##", Culture)</span>
+            }
+        </div>
+        <div class="chart__plotbox" data-ruler-plot>
+            <svg class="chart__plot" viewBox="0 0 @ChartGeometry.Number(ChartGeometry.Width(Days)) @ChartGeometry.Number(ChartGeometry.Height)"
+                 preserveAspectRatio="none" role="img" aria-labelledby="@_titleId @_summaryId">
+                <path class="chart__grid" d="@ChartGeometry.GridPath(Ticks, Days)" />
+                @foreach (var band in Bands)
+                {
+                    <rect class="chart__band" x="@ChartGeometry.Number(band.X)" y="0" width="@ChartGeometry.Number(band.Width)" height="@ChartGeometry.Number(ChartGeometry.Height)" />
+                    <path class="chart__band-edge" d="M@(ChartGeometry.Number(band.X)) 0H@(ChartGeometry.Number(band.X + band.Width))" />
+                }
+                @ChildContent
+            </svg>
+            <div class="ruler" hidden aria-hidden="true"></div>
+        </div>
+    </div>
+    <div class="chart__x" aria-hidden="true">
+        <span>@Label(0)</span>
+        @if (Days >= 14)
+        {
+            <span>@Label(Days / 2)</span>
+        }
+        <span>@Label(Days - 1)</span>
+    </div>
+    <p class="chart__summary" id="@_summaryId">@Summary</p>
+</figure>
+
+@code {
+    private static int _instances;
+    private readonly int _instance = Interlocked.Increment(ref _instances);
+    private bool _open;
+    private string _titleId => $"chart-title-{_instance}";
+    private string _summaryId => $"chart-summary-{_instance}";
+    private string _factsId => $"chart-facts-{_instance}";
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = "";
+
+    /// <summary>The sentence for screen readers: days recorded, lowest, highest, mean. Always in the page, visually hidden.</summary>
+    [Parameter, EditorRequired]
+    public string Summary { get; set; } = "";
+
+    /// <summary>The figures shown when the title is unfolded.</summary>
+    [Parameter]
+    public IReadOnlyList<ChartFact> Facts { get; set; } = [];
+
+    /// <summary>Help key of the title; a long press on it explains the series.</summary>
+    [Parameter]
+    public string? Help { get; set; }
+
+    [Parameter, EditorRequired]
+    public DateOnly From { get; set; }
+
+    [Parameter, EditorRequired]
+    public int Days { get; set; }
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ChartTick> Ticks { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyList<ChartBand> Bands { get; set; } = [];
+
+    [Parameter]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+
+    /// <summary>The values behind the plot, for the day ruler; null leaves the chart without a ruler.</summary>
+    [Parameter]
+    public IReadOnlyList<double?>? Values { get; set; }
+
+    [Parameter]
+    public ChartRulerInfo? Ruler { get; set; }
+
+    /// <summary>The plot content: lines, bars. Drawn above guides and crash bands.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    // The culture's own short pattern: "3. Feb." / "Feb 3" / "3. feb".
+    private string Label(int index) => Neapnote.Ui.Report.ReportDates.Short(From.AddDays(index), Culture);
+
+    // Invariant on purpose: the script reads these numbers.
+    private string? RulerValues => Values is null || Ruler is null
+        ? null
+        : string.Join(',', Values.Select(v => v is { } n ? ChartGeometry.Number(n) : ""));
+
+    private string? RulerNotes => Ruler?.Notes is { } notes && notes.Any(n => n.Length > 0)
+        ? System.Text.Json.JsonSerializer.Serialize(notes)
+        : null;
+}

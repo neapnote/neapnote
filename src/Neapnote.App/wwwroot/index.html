@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <!-- No external sources: everything is served from the app itself. img-src: data: for the icons in the stylesheet, blob: for the own wallpaper, which lives in memory only. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <title>neapnote</title>
+    <base href="/" />
+    <style>html, body { background: #13151a; margin: 0; }</style>
+    <link rel="stylesheet" href="_content/Neapnote.Ui/css/app.css" />
+    <link rel="icon" href="data:," />
+</head>
+
+<body>
+    <div id="app"></div>
+    <script src="_framework/blazor.webview.js" autostart="false"></script>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@using Neapnote.Ui.Charts
+@* The heart values from Health Connect (no module), after the modules, as in the history. *@
+<div class="report-block report-block--head">
+    <h3 class="report-module">@L["History_Heart"]</h3>
+    <p class="report-muted">@L["History_HeartSubtitle"]</p>
+</div>
+<ReportSeriesRows Series="Series" Bands="Bands" Culture="Culture" />
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ChartSeries> Series { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyList<ChartBand> Bands { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+}

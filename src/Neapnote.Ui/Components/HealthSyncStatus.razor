@@ -1,0 +1,91 @@
+@using Neapnote.Core.Health
+@using Neapnote.Ui.Health
+@inject HealthSyncCoordinator Sync
+@inject HealthDayStore Days
+@* One line for the whole run, whoever started it (a tap, the app start, a source change): that the app is reading
+   values, or preparing them while every day value is computed again. It shows only after a short wait, so a usual
+   sync does not flash it, and then stays until the run ends; after a longer wait it adds that this can take a while. The live region is always there for screen readers. *@
+
+<p class="health-sync-status" role="status">
+    @if (_visible)
+    {
+        <span class="health-sync-status__line">
+            <span class="health-readout__spinner" aria-hidden="true"></span><span>@HealthWaitText.For(L, Sync.IsPreparing, _long)</span>
+        </span>
+    }
+</p>
+
+@code {
+    private bool _visible;
+    private bool _long;
+    private bool _disposed;
+    private int _run;
+
+    /// <summary>How long a run must take before the line shows.</summary>
+    [Parameter]
+    public TimeSpan HintDelay { get; set; } = TimeSpan.FromSeconds(0.5);
+
+    /// <summary>How long a run must take before the line adds that it can take a while (a first import: 30–40 s).</summary>
+    [Parameter]
+    public TimeSpan LongHintDelay { get; set; } = HealthWaitText.LongAfter;
+
+    protected override void OnInitialized()
+    {
+        Sync.Started += OnStarted;
+        Sync.Completed += OnCompleted;
+        Days.RebuildingChanged += OnRebuildingChanged;
+        if (Sync.IsRunning)
+        {
+            Start();
+        }
+    }
+
+    private void OnStarted() => _ = InvokeAsync(Start);
+
+    private void Start()
+    {
+        var run = ++_run;
+        _long = false;
+        _ = ShowLaterAsync(run);
+        _ = MarkLongLaterAsync(run);
+    }
+
+    private void OnCompleted() => _ = InvokeAsync(() =>
+    {
+        _run++;
+        _visible = false;
+        _long = false;
+        StateHasChanged();
+    });
+
+    private void OnRebuildingChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private async Task ShowLaterAsync(int run)
+    {
+        await Task.Delay(HintDelay);
+        if (!_disposed && run == _run && Sync.IsRunning)
+        {
+            _visible = true;
+            StateHasChanged();
+        }
+    }
+
+    private async Task MarkLongLaterAsync(int run)
+    {
+        await Task.Delay(LongHintDelay);
+        if (!_disposed && run == _run && Sync.IsRunning)
+        {
+            _long = true;
+            StateHasChanged();
+        }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        _disposed = true;
+        Sync.Started -= OnStarted;
+        Sync.Completed -= OnCompleted;
+        Days.RebuildingChanged -= OnRebuildingChanged;
+        base.Dispose(disposing);
+    }
+}

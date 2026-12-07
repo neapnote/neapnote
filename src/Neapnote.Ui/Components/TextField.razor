@@ -1,0 +1,52 @@
+@* Free text with a length limit. Every keystroke is reported, the card saves after a pause; leaving the field
+   (blur) asks for an immediate save. The counter appears near the limit. The text is never logged. *@
+<div class="text-field">
+    <label class="text-field__label" for="@_id">@Label</label>
+    @if (Multiline)
+    {
+        <textarea id="@_id" class="text-field__input" rows="4" maxlength="@MaxLength" placeholder="@Placeholder"
+                  value="@Value" @oninput="OnInputAsync" @onblur="OnBlur"></textarea>
+    }
+    else
+    {
+        <input id="@_id" type="text" class="text-field__input" maxlength="@MaxLength" placeholder="@Placeholder"
+               value="@Value" @oninput="OnInputAsync" @onblur="OnBlur" />
+    }
+    @if ((Value?.Length ?? 0) >= MaxLength * 8 / 10)
+    {
+        <p class="text-field__count muted" aria-live="polite">@L["TextField_Count", Value?.Length ?? 0, MaxLength]</p>
+    }
+</div>
+
+@code {
+    private readonly string _id = "text-" + Guid.NewGuid().ToString("N");
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<string?> ValueChanged { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public int MaxLength { get; set; }
+
+    [Parameter]
+    public bool Multiline { get; set; }
+
+    [Parameter]
+    public string? Placeholder { get; set; }
+
+    [Parameter]
+    public EventCallback OnBlur { get; set; }
+
+    private Task OnInputAsync(ChangeEventArgs e)
+    {
+        // Whitespace alone is "not recorded"; text with content is kept exactly as typed.
+        var text = e.Value?.ToString();
+        Value = string.IsNullOrWhiteSpace(text) ? null : text;
+        return ValueChanged.InvokeAsync(Value);
+    }
+}

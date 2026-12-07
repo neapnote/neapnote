@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Neapnote.Core.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Backup\wordlist.txt" LogicalName="Neapnote.Core.Backup.wordlist.txt" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,25 @@
+@using System.Reflection
+<StartupGate>
+    <Router AppAssembly="typeof(Neapnote.Ui.Pages.Home).Assembly" AdditionalAssemblies="Additional">
+        <Found Context="routeData">
+            <RouteView RouteData="routeData" DefaultLayout="typeof(ShellLayout)" />
+            <FocusOnNavigate RouteData="routeData" Selector="h1" />
+        </Found>
+    </Router>
+    @if (DevTools)
+    {
+        @* Debug builds only: the way to the sample data page, since the app has no address bar. *@
+        <a href="dev/seed" aria-label="Sample data"
+           style="position:fixed;top:calc(var(--safe-top) + 4px);right:8px;z-index:20;font-size:11px;padding:4px 8px;border-radius:8px;background:var(--color-surface-raised);color:var(--color-text-muted);text-decoration:none">DEV</a>
+    }
+</StartupGate>
+
+@code {
+#if DEBUG
+    private static readonly bool DevTools = true;
+    private static readonly Assembly[] Additional = [typeof(Neapnote.DevTools.Seed.SeedWriter).Assembly];
+#else
+    private static readonly bool DevTools = false;
+    private static readonly Assembly[] Additional = [];
+#endif
+}

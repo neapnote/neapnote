@@ -1,0 +1,3867 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>neapnote</value>
+  </data>
+  <data name="DetailLevel_Minimal" xml:space="preserve">
+    <value>Mínimo</value>
+  </data>
+  <data name="DetailLevel_Standard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="DetailLevel_Detailed" xml:space="preserve">
+    <value>Detallado</value>
+  </data>
+  <data name="Intensity_None" xml:space="preserve">
+    <value>Ninguna</value>
+  </data>
+  <data name="Intensity_Mild" xml:space="preserve">
+    <value>Leve</value>
+  </data>
+  <data name="Intensity_Moderate" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="Intensity_Severe" xml:space="preserve">
+    <value>Fuerte</value>
+  </data>
+  <data name="Module_Energy" xml:space="preserve">
+    <value>Bienestar</value>
+  </data>
+  <data name="Module_Sleep" xml:space="preserve">
+    <value>Sueño</value>
+  </data>
+  <data name="Module_Pain" xml:space="preserve">
+    <value>Dolor</value>
+  </data>
+  <data name="Module_Symptoms" xml:space="preserve">
+    <value>Síntomas</value>
+  </data>
+  <data name="Module_Strain" xml:space="preserve">
+    <value>Esfuerzo</value>
+  </data>
+  <data name="Module_Movement" xml:space="preserve">
+    <value>Movimiento</value>
+  </data>
+  <data name="Module_Nutrition" xml:space="preserve">
+    <value>Alimentación</value>
+  </data>
+  <data name="Module_Hydration" xml:space="preserve">
+    <value>Líquidos y sal</value>
+  </data>
+  <data name="Module_Medication" xml:space="preserve">
+    <value>Medicamentos y suplementos</value>
+  </data>
+  <data name="Module_Cycle" xml:space="preserve">
+    <value>Ciclo</value>
+  </data>
+  <data name="Module_Crash" xml:space="preserve">
+    <value>Crash</value>
+  </data>
+  <data name="Module_Note" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="Energy_Overall" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Energy_Energy" xml:space="preserve">
+    <value>Energía</value>
+  </data>
+  <data name="Energy_Mood" xml:space="preserve">
+    <value>Ánimo</value>
+  </data>
+  <data name="Sleep_Quality" xml:space="preserve">
+    <value>Calidad del sueño</value>
+  </data>
+  <data name="Sleep_DurationMinutes" xml:space="preserve">
+    <value>Duración del sueño</value>
+  </data>
+  <data name="Sleep_Awakenings" xml:space="preserve">
+    <value>Despertares nocturnos</value>
+  </data>
+  <data name="Pain_Regions" xml:space="preserve">
+    <value>Zonas de dolor</value>
+  </data>
+  <data name="Pain_Intensity" xml:space="preserve">
+    <value>Intensidad</value>
+  </data>
+  <data name="Pain_Kinds" xml:space="preserve">
+    <value>Tipo de dolor</value>
+  </data>
+  <data name="Symptoms_Items" xml:space="preserve">
+    <value>Síntomas</value>
+  </data>
+  <data name="Symptoms_Intensity" xml:space="preserve">
+    <value>Intensidad</value>
+  </data>
+  <data name="Strain_Overall" xml:space="preserve">
+    <value>Esfuerzo general</value>
+  </data>
+  <data name="Strain_Physical" xml:space="preserve">
+    <value>Físico</value>
+  </data>
+  <data name="Strain_Cognitive" xml:space="preserve">
+    <value>Cognitivo</value>
+  </data>
+  <data name="Strain_Emotional" xml:space="preserve">
+    <value>Emocional</value>
+  </data>
+  <data name="Movement_Rating" xml:space="preserve">
+    <value>¿Cómo te fue después de moverte?</value>
+  </data>
+  <data name="Movement_Activities" xml:space="preserve">
+    <value>Actividad y duración</value>
+  </data>
+  <data name="Movement_DurationMinutes" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="Nutrition_Tags" xml:space="preserve">
+    <value>Comida y bebida</value>
+  </data>
+  <data name="Nutrition_MealCount" xml:space="preserve">
+    <value>Comidas</value>
+  </data>
+  <data name="Nutrition_LastMealUtc" xml:space="preserve">
+    <value>Última comida</value>
+  </data>
+  <data name="Hydration_FluidSufficient" xml:space="preserve">
+    <value>Suficiente líquido</value>
+  </data>
+  <data name="Hydration_SaltSufficient" xml:space="preserve">
+    <value>Suficiente sal</value>
+  </data>
+  <data name="Hydration_FluidMilliliters" xml:space="preserve">
+    <value>Cantidad bebida (ml)</value>
+  </data>
+  <data name="Medication_Items" xml:space="preserve">
+    <value>Medicamentos y suplementos</value>
+  </data>
+  <data name="Medication_DoseNote" xml:space="preserve">
+    <value>Nota sobre la dosis</value>
+  </data>
+  <data name="Cycle_Menstruating" xml:space="preserve">
+    <value>Regla</value>
+  </data>
+  <data name="Cycle_Phase" xml:space="preserve">
+    <value>Fase del ciclo</value>
+  </data>
+  <data name="Crash_StartUtc" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Crash_EndUtc" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="Crash_Severity" xml:space="preserve">
+    <value>Gravedad</value>
+  </data>
+  <data name="Crash_SuspectedTrigger" xml:space="preserve">
+    <value>¿Qué hubo antes? (opcional)</value>
+  </data>
+  <data name="Note_Text" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="SymptomsTag_Fatigue" xml:space="preserve">
+    <value>Fatiga</value>
+  </data>
+  <data name="SymptomsTag_BrainFog" xml:space="preserve">
+    <value>Niebla mental</value>
+  </data>
+  <data name="SymptomsTag_Palpitations" xml:space="preserve">
+    <value>Palpitaciones</value>
+  </data>
+  <data name="SymptomsTag_Breathlessness" xml:space="preserve">
+    <value>Falta de aire</value>
+  </data>
+  <data name="SymptomsTag_Dizziness" xml:space="preserve">
+    <value>Mareo</value>
+  </data>
+  <data name="SymptomsTag_SensorySensitivity" xml:space="preserve">
+    <value>Sensibilidad a estímulos</value>
+  </data>
+  <data name="SymptomsTag_FluLike" xml:space="preserve">
+    <value>Sensación gripal</value>
+  </data>
+  <data name="SymptomsTag_SoreThroat" xml:space="preserve">
+    <value>Dolor de garganta</value>
+  </data>
+  <data name="SymptomsTag_Nausea" xml:space="preserve">
+    <value>Náuseas</value>
+  </data>
+  <data name="PainKind_Burning" xml:space="preserve">
+    <value>Ardiente</value>
+  </data>
+  <data name="PainKind_Stabbing" xml:space="preserve">
+    <value>Punzante</value>
+  </data>
+  <data name="PainKind_Dull" xml:space="preserve">
+    <value>Sordo</value>
+  </data>
+  <data name="PainKind_Muscle" xml:space="preserve">
+    <value>Muscular</value>
+  </data>
+  <data name="PainKind_Joint" xml:space="preserve">
+    <value>Articular</value>
+  </data>
+  <data name="PainKind_Headache" xml:space="preserve">
+    <value>Dolor de cabeza</value>
+  </data>
+  <data name="PainKind_Tingling" xml:space="preserve">
+    <value>Hormigueo</value>
+  </data>
+  <data name="MovementTag_Walking" xml:space="preserve">
+    <value>Pasear</value>
+  </data>
+  <data name="MovementTag_Cycling" xml:space="preserve">
+    <value>Bicicleta</value>
+  </data>
+  <data name="MovementTag_Stretching" xml:space="preserve">
+    <value>Estiramientos</value>
+  </data>
+  <data name="MovementTag_Physiotherapy" xml:space="preserve">
+    <value>Fisioterapia</value>
+  </data>
+  <data name="MovementTag_Household" xml:space="preserve">
+    <value>Tareas de casa</value>
+  </data>
+  <data name="NutritionTag_Coffee" xml:space="preserve">
+    <value>Café</value>
+  </data>
+  <data name="NutritionTag_Alcohol" xml:space="preserve">
+    <value>Alcohol</value>
+  </data>
+  <data name="NutritionTag_HistamineRich" xml:space="preserve">
+    <value>Rico en histamina</value>
+  </data>
+  <data name="NutritionTag_Sugar" xml:space="preserve">
+    <value>Azúcar</value>
+  </data>
+  <data name="CyclePhase_Menstrual" xml:space="preserve">
+    <value>Menstruación</value>
+  </data>
+  <data name="CyclePhase_Follicular" xml:space="preserve">
+    <value>Fase folicular</value>
+  </data>
+  <data name="CyclePhase_Ovulation" xml:space="preserve">
+    <value>Ovulación</value>
+  </data>
+  <data name="CyclePhase_Luteal" xml:space="preserve">
+    <value>Fase lútea</value>
+  </data>
+  <data name="Nav_Label" xml:space="preserve">
+    <value>Navegación principal</value>
+  </data>
+  <data name="Nav_Today" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>Historial</value>
+  </data>
+  <data name="Nav_Analysis" xml:space="preserve">
+    <value>Análisis</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Common_Recommended" xml:space="preserve">
+    <value>Recomendado</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="Language_En" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_De" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="Language_Es" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Language_Bs" xml:space="preserve">
+    <value>Bosanski / Hrvatski / Srpski</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Idioma y apariencia</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema de color</value>
+  </data>
+  <data name="Settings_LargeText" xml:space="preserve">
+    <value>Letra grande</value>
+  </data>
+  <data name="Settings_Modules" xml:space="preserve">
+    <value>Módulos</value>
+  </data>
+  <data name="Settings_ModulesHint" xml:space="preserve">
+    <value>Elige qué quieres anotar y en qué orden. El nivel de detalle define cuántos campos muestra cada área.</value>
+  </data>
+  <data name="Settings_MoveUp" xml:space="preserve">
+    <value>Subir {0}</value>
+  </data>
+  <data name="Settings_MoveDown" xml:space="preserve">
+    <value>Bajar {0}</value>
+  </data>
+  <data name="Settings_DetailLevelFor" xml:space="preserve">
+    <value>Nivel de detalle de {0}</value>
+  </data>
+  <data name="Settings_ShowIntroduction" xml:space="preserve">
+    <value>Ver la introducción de nuevo</value>
+  </data>
+  <data name="Onboarding_Step" xml:space="preserve">
+    <value>Paso {0} de {1}</value>
+  </data>
+  <data name="Onboarding_WelcomeTitle" xml:space="preserve">
+    <value>Te damos la bienvenida</value>
+  </data>
+  <data name="Onboarding_WelcomeText" xml:space="preserve">
+    <value>Neapnote te ayuda a anotar cada día cómo estás, para que puedas buscar patrones por tu cuenta.</value>
+  </data>
+  <data name="Onboarding_PointLocal" xml:space="preserve">
+    <value>Tus entradas se quedan cifradas en este dispositivo.</value>
+  </data>
+  <data name="Onboarding_PointNoAccount" xml:space="preserve">
+    <value>Sin cuenta, sin rastreo, sin acceso a internet.</value>
+  </data>
+  <data name="Onboarding_PointQuick" xml:space="preserve">
+    <value>Entradas rápidas: pocos toques al día.</value>
+  </data>
+  <data name="Onboarding_LookTitle" xml:space="preserve">
+    <value>Idioma y apariencia</value>
+  </data>
+  <data name="Onboarding_DisclaimerTitle" xml:space="preserve">
+    <value>Antes de empezar</value>
+  </data>
+  <data name="Onboarding_DisclaimerText" xml:space="preserve">
+    <value>Neapnote es un diario personal para observarte. No es un producto sanitario y no da ninguna valoración médica ni recomendación de tratamiento. Habla de tus preguntas sobre salud con tu médica o tu médico. Su uso es voluntario y bajo tu propia responsabilidad, sin garantía.</value>
+  </data>
+  <data name="Onboarding_DisclaimerAccept" xml:space="preserve">
+    <value>Lo he leído y estoy de acuerdo.</value>
+  </data>
+  <data name="Consent_GateTitle" xml:space="preserve">
+    <value>Hace falta tu consentimiento</value>
+  </data>
+  <data name="Consent_GateText" xml:space="preserve">
+    <value>neapnote está en pausa hasta que des tu consentimiento. No se ha borrado nada; tus entradas y ajustes siguen como están.</value>
+  </data>
+  <data name="Consent_GateAccept" xml:space="preserve">
+    <value>Aceptar y continuar</value>
+  </data>
+  <data name="Consent_SaveFailed" xml:space="preserve">
+    <value>No se pudo guardar tu elección. Inténtalo de nuevo.</value>
+  </data>
+  <data name="SettingsError_Title" xml:space="preserve">
+    <value>No se pueden leer los ajustes</value>
+  </data>
+  <data name="SettingsError_Text" xml:space="preserve">
+    <value>neapnote no pudo leer tus ajustes en este momento. No se ha cambiado ni borrado nada.</value>
+  </data>
+  <data name="SettingsError_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="Onboarding_ModulesTitle" xml:space="preserve">
+    <value>¿Qué quieres anotar?</value>
+  </data>
+  <data name="Onboarding_ModulesHint" xml:space="preserve">
+    <value>Sugerencia: bienestar, sueño, esfuerzo y crash. Es lo mínimo con lo que la app puede comparar patrones, y cada uno necesita solo uno o dos toques.</value>
+  </data>
+  <data name="Onboarding_Suggested" xml:space="preserve">
+    <value>Sugerido</value>
+  </data>
+  <data name="Onboarding_Finish" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Common_Done" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Settings_Reorder" xml:space="preserve">
+    <value>Cambiar orden</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Más opciones de apariencia</value>
+  </data>
+  <data name="Advanced_Font" xml:space="preserve">
+    <value>Tipo de letra</value>
+  </data>
+  <data name="Font_Nunito" xml:space="preserve">
+    <value>Nunito</value>
+  </data>
+  <data name="Font_Atkinson" xml:space="preserve">
+    <value>Atkinson Hyperlegible</value>
+  </data>
+  <data name="Font_Figtree" xml:space="preserve">
+    <value>Figtree</value>
+  </data>
+  <data name="FontNote_Nunito" xml:space="preserve">
+    <value>Suave y tranquila (estándar)</value>
+  </data>
+  <data name="FontNote_Atkinson" xml:space="preserve">
+    <value>Máxima legibilidad</value>
+  </data>
+  <data name="FontNote_Figtree" xml:space="preserve">
+    <value>Moderna y neutra</value>
+  </data>
+  <data name="Common_Reset" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="Common_NotSet" xml:space="preserve">
+    <value>Sin valor</value>
+  </data>
+  <data name="EmojiScale_Level1" xml:space="preserve">
+    <value>Muy mal</value>
+  </data>
+  <data name="EmojiScale_Level2" xml:space="preserve">
+    <value>Mal</value>
+  </data>
+  <data name="EmojiScale_Level3" xml:space="preserve">
+    <value>Regular</value>
+  </data>
+  <data name="EmojiScale_Level4" xml:space="preserve">
+    <value>Bien</value>
+  </data>
+  <data name="EmojiScale_Level5" xml:space="preserve">
+    <value>Muy bien</value>
+  </data>
+  <data name="Number_Decrease" xml:space="preserve">
+    <value>Disminuir {0}</value>
+  </data>
+  <data name="Number_Increase" xml:space="preserve">
+    <value>Aumentar {0}</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="TagPicker_Favorites" xml:space="preserve">
+    <value>Usados a menudo</value>
+  </data>
+  <data name="TagPicker_Others" xml:space="preserve">
+    <value>Más</value>
+  </data>
+  <data name="TagPicker_AddOwn" xml:space="preserve">
+    <value>+ Entrada propia</value>
+  </data>
+  <data name="TagPicker_Add" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="TagPicker_ErrorEmpty" xml:space="preserve">
+    <value>Escribe un nombre.</value>
+  </data>
+  <data name="TagPicker_ErrorTooLong" xml:space="preserve">
+    <value>Usa como máximo {0} caracteres.</value>
+  </data>
+  <data name="TagPicker_ErrorDuplicate" xml:space="preserve">
+    <value>Esta entrada ya existe.</value>
+  </data>
+  <data name="Symptoms_IntensityFor" xml:space="preserve">
+    <value>Intensidad de {0}</value>
+  </data>
+  <data name="Autosave_Saving" xml:space="preserve">
+    <value>Guardando …</value>
+  </data>
+  <data name="Autosave_Saved" xml:space="preserve">
+    <value>Guardado</value>
+  </data>
+  <data name="Autosave_Failed" xml:space="preserve">
+    <value>No se pudo guardar.</value>
+  </data>
+  <data name="Autosave_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="Today_SameAsYesterday" xml:space="preserve">
+    <value>Igual que ayer</value>
+  </data>
+  <data name="Today_PreviousDay" xml:space="preserve">
+    <value>Día anterior</value>
+  </data>
+  <data name="Today_NextDay" xml:space="preserve">
+    <value>Día siguiente</value>
+  </data>
+  <data name="Today_PickDay" xml:space="preserve">
+    <value>Elegir día</value>
+  </data>
+  <data name="Today_ChooseMonth" xml:space="preserve">
+    <value>{0}, elegir mes y año</value>
+  </data>
+  <data name="Today_PreviousYear" xml:space="preserve">
+    <value>Año anterior</value>
+  </data>
+  <data name="Today_NextYear" xml:space="preserve">
+    <value>Año siguiente</value>
+  </data>
+  <data name="Today_GoToToday" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="Today_NoModules" xml:space="preserve">
+    <value>No hay módulos activos. Puedes elegirlos en los ajustes.</value>
+  </data>
+  <data name="Today_UnreadableEntries" xml:space="preserve">
+    <value>No se {0:plural:pudo leer # entrada|pudieron leer # entradas} de este día.</value>
+  </data>
+  <data name="Advanced_Wallpaper" xml:space="preserve">
+    <value>Fondo</value>
+  </data>
+  <data name="Wallpaper_None" xml:space="preserve">
+    <value>Sencillo</value>
+  </data>
+  <data name="Wallpaper_Dusk" xml:space="preserve">
+    <value>Anochecer</value>
+  </data>
+  <data name="Wallpaper_Mist" xml:space="preserve">
+    <value>Niebla</value>
+  </data>
+  <data name="Wallpaper_Dawn" xml:space="preserve">
+    <value>Aurora</value>
+  </data>
+  <data name="WallpaperNote_None" xml:space="preserve">
+    <value>En pantallas OLED ahorra batería (estándar)</value>
+  </data>
+  <data name="WallpaperNote_Dusk" xml:space="preserve">
+    <value>Azul profundo y tranquilo</value>
+  </data>
+  <data name="WallpaperNote_Mist" xml:space="preserve">
+    <value>Verde salvia suave</value>
+  </data>
+  <data name="WallpaperNote_Dawn" xml:space="preserve">
+    <value>Tono cálido de arena y rosa</value>
+  </data>
+  <data name="ModuleHelp_Energy" xml:space="preserve">
+    <value>Cómo estás hoy. «General» es tu impresión global. En el nivel de detalle Estándar anotas además la energía y el ánimo por separado, porque a menudo no van juntos: se puede estar de buen humor y aun así sin ninguna fuerza.</value>
+  </data>
+  <data name="ModuleHelp_Sleep" xml:space="preserve">
+    <value>Qué tal fue el sueño de la noche que termina hoy.</value>
+  </data>
+  <data name="ModuleHelp_Pain" xml:space="preserve">
+    <value>Dónde sientes dolor en el cuerpo y con qué intensidad.</value>
+  </data>
+  <data name="ModuleHelp_Symptoms" xml:space="preserve">
+    <value>Molestias que notas hoy. Elige las que correspondan y, si quieres, su intensidad.</value>
+  </data>
+  <data name="ModuleHelp_Strain" xml:space="preserve">
+    <value>Cuánto esfuerzo te supuso el día: físico, mental o emocional.</value>
+  </data>
+  <data name="ModuleHelp_Movement" xml:space="preserve">
+    <value>Cómo te fue hoy después de moverte. Desde el nivel Estándar, también qué hiciste y durante cuánto tiempo. Basta con una de las dos cosas.</value>
+  </data>
+  <data name="ModuleHelp_Nutrition" xml:space="preserve">
+    <value>Lo que comiste o bebiste hoy y quieres anotar, por ejemplo café o azúcar.</value>
+  </data>
+  <data name="ModuleHelp_Hydration" xml:space="preserve">
+    <value>Si hoy bebiste suficiente y tomaste suficiente sal.</value>
+  </data>
+  <data name="ModuleHelp_Medication" xml:space="preserve">
+    <value>Medicamentos y suplementos de hoy. La dosis es solo una nota libre; la app no comprueba ni calcula dosis.</value>
+  </data>
+  <data name="ModuleHelp_Cycle" xml:space="preserve">
+    <value>En qué parte de tu ciclo estás, si eso es importante para ti.</value>
+  </data>
+  <data name="ModuleHelp_Crash" xml:space="preserve">
+    <value>Un empeoramiento claro de las molestias, a menudo después de un esfuerzo y a veces con retraso (malestar post-esfuerzo, PEM). Un toque anota el inicio; el fin y la gravedad puedes añadirlos después.</value>
+  </data>
+  <data name="ModuleHelp_Note" xml:space="preserve">
+    <value>Todo lo demás que quieras recordar de hoy, con tus propias palabras.</value>
+  </data>
+  <data name="SymptomsTagHelp_Fatigue" xml:space="preserve">
+    <value>Cansancio o agotamiento profundo que no mejora del todo con el descanso.</value>
+  </data>
+  <data name="SymptomsTagHelp_BrainFog" xml:space="preserve">
+    <value>Dificultad para pensar con claridad: pensamientos lentos, problemas de concentración o de memoria.</value>
+  </data>
+  <data name="SymptomsTagHelp_Palpitations" xml:space="preserve">
+    <value>Notar el latido del corazón acelerado, fuerte o irregular.</value>
+  </data>
+  <data name="SymptomsTagHelp_Breathlessness" xml:space="preserve">
+    <value>La sensación de no recibir suficiente aire o de tener que respirar con más fuerza que de costumbre.</value>
+  </data>
+  <data name="SymptomsTagHelp_Dizziness" xml:space="preserve">
+    <value>Sensación de aturdimiento, inestabilidad o de que todo da vueltas.</value>
+  </data>
+  <data name="SymptomsTagHelp_SensorySensitivity" xml:space="preserve">
+    <value>La luz, los ruidos, los olores o el contacto se sienten más fuertes o cuesta más soportarlos que de costumbre.</value>
+  </data>
+  <data name="SymptomsTagHelp_FluLike" xml:space="preserve">
+    <value>Sensación como al empezar una gripe: dolor de cuerpo, escalofríos, malestar general.</value>
+  </data>
+  <data name="SymptomsTagHelp_SoreThroat" xml:space="preserve">
+    <value>Dolor, picor o ardor en la garganta, sobre todo al tragar.</value>
+  </data>
+  <data name="SymptomsTagHelp_Nausea" xml:space="preserve">
+    <value>Náuseas o una sensación de estómago revuelto.</value>
+  </data>
+  <data name="PainKindHelp_Burning" xml:space="preserve">
+    <value>Una sensación caliente, de ardor.</value>
+  </data>
+  <data name="PainKindHelp_Stabbing" xml:space="preserve">
+    <value>Dolor repentino, agudo, punzante.</value>
+  </data>
+  <data name="PainKindHelp_Dull" xml:space="preserve">
+    <value>Un dolor constante y pesado, difícil de localizar.</value>
+  </data>
+  <data name="PainKindHelp_Muscle" xml:space="preserve">
+    <value>Dolor o rigidez que parece venir de los músculos.</value>
+  </data>
+  <data name="PainKindHelp_Joint" xml:space="preserve">
+    <value>Dolor en una articulación o a su alrededor, por ejemplo rodilla, cadera o dedos.</value>
+  </data>
+  <data name="PainKindHelp_Headache" xml:space="preserve">
+    <value>Dolor en la cabeza, en las sienes o detrás de los ojos.</value>
+  </data>
+  <data name="PainKindHelp_Tingling" xml:space="preserve">
+    <value>Hormigueo, cosquilleo o zonas adormecidas.</value>
+  </data>
+  <data name="MovementTagHelp_Walking" xml:space="preserve">
+    <value>Caminar, dentro o fuera de casa.</value>
+  </data>
+  <data name="MovementTagHelp_Cycling" xml:space="preserve">
+    <value>Ir en bicicleta, también en bicicleta estática.</value>
+  </data>
+  <data name="MovementTagHelp_Stretching" xml:space="preserve">
+    <value>Estiramientos suaves o ejercicios de movilidad.</value>
+  </data>
+  <data name="MovementTagHelp_Physiotherapy" xml:space="preserve">
+    <value>Ejercicios o tratamiento dentro de una fisioterapia.</value>
+  </data>
+  <data name="MovementTagHelp_Household" xml:space="preserve">
+    <value>Tareas cotidianas como cocinar, limpiar o hacer la compra.</value>
+  </data>
+  <data name="NutritionTagHelp_Coffee" xml:space="preserve">
+    <value>Café u otras bebidas con cafeína.</value>
+  </data>
+  <data name="NutritionTagHelp_Alcohol" xml:space="preserve">
+    <value>Cualquier bebida alcohólica.</value>
+  </data>
+  <data name="NutritionTagHelp_HistamineRich" xml:space="preserve">
+    <value>Alimentos con mucha histamina, por ejemplo queso curado, embutido crudo o vino tinto.</value>
+  </data>
+  <data name="NutritionTagHelp_Sugar" xml:space="preserve">
+    <value>Dulces, bebidas azucaradas u otros alimentos con mucho azúcar.</value>
+  </data>
+  <data name="CyclePhaseHelp_Menstrual" xml:space="preserve">
+    <value>Los días de sangrado al inicio del ciclo.</value>
+  </data>
+  <data name="CyclePhaseHelp_Follicular" xml:space="preserve">
+    <value>El tiempo desde el fin del sangrado hasta la ovulación.</value>
+  </data>
+  <data name="CyclePhaseHelp_Ovulation" xml:space="preserve">
+    <value>Los días alrededor de la ovulación, más o menos a mitad del ciclo.</value>
+  </data>
+  <data name="CyclePhaseHelp_Luteal" xml:space="preserve">
+    <value>El tiempo desde la ovulación hasta el siguiente sangrado.</value>
+  </data>
+  <data name="Settings_Explanations" xml:space="preserve">
+    <value>Explicaciones</value>
+  </data>
+  <data name="Explanations_Intro" xml:space="preserve">
+    <value>Mantén pulsado el nombre de un módulo o una entrada en cualquier parte de la app para ver su explicación. Aquí están todas juntas.</value>
+  </data>
+  <data name="Settings_LevelAdds" xml:space="preserve">
+    <value>Además: {0}</value>
+  </data>
+  <data name="Settings_LevelSlider" xml:space="preserve">
+    <value>intensidad con control deslizante</value>
+  </data>
+  <data name="Onboarding_PointHelp" xml:space="preserve">
+    <value>Mantén pulsado un término para ver qué significa.</value>
+  </data>
+  <data name="Today_HelpTip" xml:space="preserve">
+    <value>Consejo: mantén pulsado un título o una entrada para ver qué significa.</value>
+  </data>
+  <data name="Today_HelpTipDismiss" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
+  <data name="TagPicker_ErrorDescriptionTooLong" xml:space="preserve">
+    <value>La descripción puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="BodyMap_Front" xml:space="preserve">
+    <value>Delante</value>
+  </data>
+  <data name="BodyMap_Back" xml:space="preserve">
+    <value>Detrás</value>
+  </data>
+  <data name="BodyMap_SideLeftShort" xml:space="preserve">
+    <value>I</value>
+  </data>
+  <data name="BodyMap_SideRightShort" xml:space="preserve">
+    <value>D</value>
+  </data>
+  <data name="BodyRegion_Head" xml:space="preserve">
+    <value>Cabeza</value>
+  </data>
+  <data name="BodyRegion_BackOfHead" xml:space="preserve">
+    <value>Nuca</value>
+  </data>
+  <data name="BodyRegion_Neck" xml:space="preserve">
+    <value>Cuello</value>
+  </data>
+  <data name="BodyRegion_Chest" xml:space="preserve">
+    <value>Pecho</value>
+  </data>
+  <data name="BodyRegion_UpperBack" xml:space="preserve">
+    <value>Parte alta de la espalda</value>
+  </data>
+  <data name="BodyRegion_Abdomen" xml:space="preserve">
+    <value>Abdomen</value>
+  </data>
+  <data name="BodyRegion_LowerBack" xml:space="preserve">
+    <value>Parte baja de la espalda</value>
+  </data>
+  <data name="BodyRegion_ShoulderLeft" xml:space="preserve">
+    <value>Hombro izquierdo</value>
+  </data>
+  <data name="BodyRegion_ShoulderRight" xml:space="preserve">
+    <value>Hombro derecho</value>
+  </data>
+  <data name="BodyRegion_UpperArmLeft" xml:space="preserve">
+    <value>Brazo izquierdo (parte superior)</value>
+  </data>
+  <data name="BodyRegion_UpperArmRight" xml:space="preserve">
+    <value>Brazo derecho (parte superior)</value>
+  </data>
+  <data name="BodyRegion_ElbowLeft" xml:space="preserve">
+    <value>Codo izquierdo</value>
+  </data>
+  <data name="BodyRegion_ElbowRight" xml:space="preserve">
+    <value>Codo derecho</value>
+  </data>
+  <data name="BodyRegion_ForearmLeft" xml:space="preserve">
+    <value>Antebrazo izquierdo</value>
+  </data>
+  <data name="BodyRegion_ForearmRight" xml:space="preserve">
+    <value>Antebrazo derecho</value>
+  </data>
+  <data name="BodyRegion_HandLeft" xml:space="preserve">
+    <value>Mano izquierda</value>
+  </data>
+  <data name="BodyRegion_HandRight" xml:space="preserve">
+    <value>Mano derecha</value>
+  </data>
+  <data name="BodyRegion_HipLeft" xml:space="preserve">
+    <value>Cadera izquierda</value>
+  </data>
+  <data name="BodyRegion_HipRight" xml:space="preserve">
+    <value>Cadera derecha</value>
+  </data>
+  <data name="BodyRegion_ThighLeft" xml:space="preserve">
+    <value>Muslo izquierdo</value>
+  </data>
+  <data name="BodyRegion_ThighRight" xml:space="preserve">
+    <value>Muslo derecho</value>
+  </data>
+  <data name="BodyRegion_KneeLeft" xml:space="preserve">
+    <value>Rodilla izquierda</value>
+  </data>
+  <data name="BodyRegion_KneeRight" xml:space="preserve">
+    <value>Rodilla derecha</value>
+  </data>
+  <data name="BodyRegion_LowerLegLeft" xml:space="preserve">
+    <value>Pierna izquierda (parte inferior)</value>
+  </data>
+  <data name="BodyRegion_LowerLegRight" xml:space="preserve">
+    <value>Pierna derecha (parte inferior)</value>
+  </data>
+  <data name="BodyRegion_FootLeft" xml:space="preserve">
+    <value>Pie izquierdo</value>
+  </data>
+  <data name="BodyRegion_FootRight" xml:space="preserve">
+    <value>Pie derecho</value>
+  </data>
+  <data name="Pain_View" xml:space="preserve">
+    <value>Vista</value>
+  </data>
+  <data name="Pain_ViewFront" xml:space="preserve">
+    <value>Delante</value>
+  </data>
+  <data name="Pain_ViewBack" xml:space="preserve">
+    <value>Detrás</value>
+  </data>
+  <data name="Pain_ViewList" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="Pain_Hint" xml:space="preserve">
+    <value>Toca las zonas que duelen, o mantén pulsado y desliza sobre varias.</value>
+  </data>
+  <data name="Pain_Remove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="Pain_IntensityFor" xml:space="preserve">
+    <value>Intensidad de {0}</value>
+  </data>
+  <data name="Pain_IntensityValue" xml:space="preserve">
+    <value>Intensidad {0}</value>
+  </data>
+  <data name="BodyRegionGroup_HeadAndTorso" xml:space="preserve">
+    <value>Cabeza y tronco</value>
+  </data>
+  <data name="BodyRegionGroup_Arms" xml:space="preserve">
+    <value>Brazos</value>
+  </data>
+  <data name="BodyRegionGroup_Legs" xml:space="preserve">
+    <value>Piernas</value>
+  </data>
+  <data name="BodySide_Left" xml:space="preserve">
+    <value>Izquierda</value>
+  </data>
+  <data name="BodySide_Right" xml:space="preserve">
+    <value>Derecha</value>
+  </data>
+  <data name="BodyPart_Shoulder" xml:space="preserve">
+    <value>Hombro</value>
+  </data>
+  <data name="BodyPart_UpperArm" xml:space="preserve">
+    <value>Brazo (parte superior)</value>
+  </data>
+  <data name="BodyPart_Elbow" xml:space="preserve">
+    <value>Codo</value>
+  </data>
+  <data name="BodyPart_Forearm" xml:space="preserve">
+    <value>Antebrazo</value>
+  </data>
+  <data name="BodyPart_Hand" xml:space="preserve">
+    <value>Mano</value>
+  </data>
+  <data name="BodyPart_Hip" xml:space="preserve">
+    <value>Cadera</value>
+  </data>
+  <data name="BodyPart_Thigh" xml:space="preserve">
+    <value>Muslo</value>
+  </data>
+  <data name="BodyPart_Knee" xml:space="preserve">
+    <value>Rodilla</value>
+  </data>
+  <data name="BodyPart_LowerLeg" xml:space="preserve">
+    <value>Pierna (parte inferior)</value>
+  </data>
+  <data name="BodyPart_Foot" xml:space="preserve">
+    <value>Pie</value>
+  </data>
+  <data name="BodyArea_ArmLeft" xml:space="preserve">
+    <value>Brazo izquierdo</value>
+  </data>
+  <data name="BodyArea_ArmRight" xml:space="preserve">
+    <value>Brazo derecho</value>
+  </data>
+  <data name="BodyArea_LegLeft" xml:space="preserve">
+    <value>Pierna izquierda</value>
+  </data>
+  <data name="BodyArea_LegRight" xml:space="preserve">
+    <value>Pierna derecha</value>
+  </data>
+  <data name="BodyArea_Back" xml:space="preserve">
+    <value>Espalda</value>
+  </data>
+  <data name="Pain_AddArea" xml:space="preserve">
+    <value>Toda la zona: {0}</value>
+  </data>
+  <data name="Pain_SelectionCount" xml:space="preserve">
+    <value>{0} zonas</value>
+  </data>
+  <data name="Pain_SelectionHint" xml:space="preserve">
+    <value>Toca más zonas, o mantén pulsado y desliza, para ajustarlas juntas.</value>
+  </data>
+  <data name="BodyMap_RegionValue" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Settings_Tags" xml:space="preserve">
+    <value>Gestionar opciones</value>
+  </data>
+  <data name="Tags_Intro" xml:space="preserve">
+    <value>Aquí decides qué opciones aparecen en los módulos de «Hoy». Las opciones ocultas ya no se ven allí. Los días que ya anotaste no cambian.</value>
+  </data>
+  <data name="Tags_Shown" xml:space="preserve">
+    <value>Visibles</value>
+  </data>
+  <data name="Tags_Hidden" xml:space="preserve">
+    <value>Ocultas ({0})</value>
+  </data>
+  <data name="Tags_NoneShown" xml:space="preserve">
+    <value>No hay opciones visibles.</value>
+  </data>
+  <data name="Tags_HideFor" xml:space="preserve">
+    <value>Ocultar {0}</value>
+  </data>
+  <data name="Tags_ShowFor" xml:space="preserve">
+    <value>Mostrar {0}</value>
+  </data>
+  <data name="Tags_EditFor" xml:space="preserve">
+    <value>Editar {0}</value>
+  </data>
+  <data name="Tags_Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Tags_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="TagPicker_More" xml:space="preserve">
+    <value>Más ({0})</value>
+  </data>
+  <data name="TagPicker_Less" xml:space="preserve">
+    <value>Mostrar menos</value>
+  </data>
+  <data name="TagPicker_HiddenExists" xml:space="preserve">
+    <value>«{0}» está oculta.</value>
+  </data>
+  <data name="TagPicker_Restore" xml:space="preserve">
+    <value>Mostrar y elegir</value>
+  </data>
+  <data name="Today_SameAsDay" xml:space="preserve">
+    <value>Igual que el {0}</value>
+  </data>
+  <data name="TagDialog_NewTitle" xml:space="preserve">
+    <value>Nueva entrada</value>
+  </data>
+  <data name="TagDialog_EditTitle" xml:space="preserve">
+    <value>Editar entrada</value>
+  </data>
+  <data name="TagDialog_Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="TagDialog_Description" xml:space="preserve">
+    <value>Descripción (opcional)</value>
+  </data>
+  <data name="TagDialog_Count" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Common_Now" xml:space="preserve">
+    <value>Ahora</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Volume_Liters" xml:space="preserve">
+    <value>{0} l</value>
+  </data>
+  <data name="TextField_Count" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="TimeField_Future" xml:space="preserve">
+    <value>Esta hora todavía está en el futuro.</value>
+  </data>
+  <data name="Medication_Empty" xml:space="preserve">
+    <value>Añade aquí tus propios medicamentos o suplementos. Los nombres se quedan cifrados en este dispositivo.</value>
+  </data>
+  <data name="Medication_DoseNotePlaceholder" xml:space="preserve">
+    <value>Con tus palabras, p. ej. hora o cantidad</value>
+  </data>
+  <data name="Note_Placeholder" xml:space="preserve">
+    <value>Todo lo que quieras recordar de este día</value>
+  </data>
+  <data name="Pain_ShowAll" xml:space="preserve">
+    <value>Mostrar todas ({0})</value>
+  </data>
+  <data name="Pain_ShowLess" xml:space="preserve">
+    <value>Mostrar menos</value>
+  </data>
+  <data name="SelectedItem_Remove" xml:space="preserve">
+    <value>Quitar {0}</value>
+  </data>
+  <data name="AddOwn_Symptom" xml:space="preserve">
+    <value>+ Síntoma propio</value>
+  </data>
+  <data name="AddOwn_Activity" xml:space="preserve">
+    <value>+ Actividad propia</value>
+  </data>
+  <data name="AddOwn_Medication" xml:space="preserve">
+    <value>+ Medicamento o suplemento</value>
+  </data>
+  <data name="AddOwn_PainKind" xml:space="preserve">
+    <value>+ Tipo de dolor propio</value>
+  </data>
+  <data name="Tags_Builtin" xml:space="preserve">
+    <value>Predefinidas</value>
+  </data>
+  <data name="Tags_Own" xml:space="preserve">
+    <value>Propias</value>
+  </data>
+  <data name="Crash_Start" xml:space="preserve">
+    <value>Estoy en un crash</value>
+  </data>
+  <data name="Crash_RunningSince" xml:space="preserve">
+    <value>Crash desde las {0}</value>
+  </data>
+  <data name="Crash_RunningSinceYesterday" xml:space="preserve">
+    <value>Crash desde ayer</value>
+  </data>
+  <data name="Crash_RunningDays" xml:space="preserve">
+    <value>Crash desde hace {0} días</value>
+  </data>
+  <data name="Crash_End" xml:space="preserve">
+    <value>Terminar ahora</value>
+  </data>
+  <data name="Crash_StillRunning" xml:space="preserve">
+    <value>¿Sigue en curso? También puedes anotar el fin más tarde.</value>
+  </data>
+  <data name="Crash_HowSevere" xml:space="preserve">
+    <value>¿Qué gravedad tuvo? (opcional)</value>
+  </data>
+  <data name="Crash_AddForDay" xml:space="preserve">
+    <value>Anotar un crash en este día</value>
+  </data>
+  <data name="Crash_RowRunning" xml:space="preserve">
+    <value>desde {0}, en curso</value>
+  </data>
+  <data name="Crash_RowWithSeverity" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Crash_NewTitle" xml:space="preserve">
+    <value>Anotar crash</value>
+  </data>
+  <data name="Crash_EditTitle" xml:space="preserve">
+    <value>Crash</value>
+  </data>
+  <data name="Crash_Add" xml:space="preserve">
+    <value>Anotar</value>
+  </data>
+  <data name="Crash_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Crash_Delete" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="Crash_DeleteAsk" xml:space="preserve">
+    <value>¿Borrar este crash?</value>
+  </data>
+  <data name="Crash_DeleteYes" xml:space="preserve">
+    <value>Borrar crash</value>
+  </data>
+  <data name="Crash_Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="Crash_Time" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="Crash_RunningKept" xml:space="preserve">
+    <value>Hay un crash en curso. Se queda guardado.</value>
+  </data>
+  <data name="CrashError_EndBeforeStart" xml:space="preserve">
+    <value>El fin no puede ser anterior al inicio.</value>
+  </data>
+  <data name="CrashError_StartInFuture" xml:space="preserve">
+    <value>El inicio no puede estar en el futuro.</value>
+  </data>
+  <data name="CrashError_EndInFuture" xml:space="preserve">
+    <value>El fin no puede estar en el futuro.</value>
+  </data>
+  <data name="CrashError_Overlap" xml:space="preserve">
+    <value>Se solapa con el crash {0}.</value>
+  </data>
+  <data name="CrashError_LaterCrashExists" xml:space="preserve">
+    <value>Sin fin, este crash llegaría hasta el crash {0}. Pon un fin antes de ese.</value>
+  </data>
+  <data name="CrashError_AnotherRunning" xml:space="preserve">
+    <value>Hay otro crash en curso ({0}). Termínalo primero.</value>
+  </data>
+  <data name="CrashError_NotFound" xml:space="preserve">
+    <value>Este crash ya no existe.</value>
+  </data>
+  <data name="CrashError_StorageFailed" xml:space="preserve">
+    <value>No se pudo guardar. Inténtalo de nuevo.</value>
+  </data>
+  <data name="CrashError_Invalid" xml:space="preserve">
+    <value>Estos datos no se pueden guardar.</value>
+  </data>
+  <data name="Crash_ChangeEnd" xml:space="preserve">
+    <value>Cambiar el fin</value>
+  </data>
+  <data name="Crash_Ongoing" xml:space="preserve">
+    <value>En curso</value>
+  </data>
+  <data name="Crash_SetEnd" xml:space="preserve">
+    <value>Poner fin</value>
+  </data>
+  <data name="CrashError_NotSavedExisting" xml:space="preserve">
+    <value>No se guardó; se mantiene la versión anterior.</value>
+  </data>
+  <data name="Crash_DiscardTimes" xml:space="preserve">
+    <value>Descartar horas y cerrar</value>
+  </data>
+  <data name="Crash_EndShort" xml:space="preserve">
+    <value>Terminar</value>
+  </data>
+  <data name="CrashError_StorageFailedClose" xml:space="preserve">
+    <value>No se pudo guardar. Inténtalo de nuevo, o cierra otra vez para descartar el cambio.</value>
+  </data>
+  <data name="CrashError_DeleteFailed" xml:space="preserve">
+    <value>No se pudo borrar. Inténtalo de nuevo.</value>
+  </data>
+  <data name="CrashError_LoadFailed" xml:space="preserve">
+    <value>No se pudieron leer los crashes. Inténtalo de nuevo.</value>
+  </data>
+  <data name="Onboarding_WelcomeLead" xml:space="preserve">
+    <value>Qué bien que estés aquí. Tú decides qué anotas y cuándo.</value>
+  </data>
+  <data name="Onboarding_PointLocalTitle" xml:space="preserve">
+    <value>Privado</value>
+  </data>
+  <data name="Onboarding_PointNoAccountTitle" xml:space="preserve">
+    <value>Sin cuenta</value>
+  </data>
+  <data name="Onboarding_PointQuickTitle" xml:space="preserve">
+    <value>Rápido</value>
+  </data>
+  <data name="Onboarding_PointHelpTitle" xml:space="preserve">
+    <value>Explicado</value>
+  </data>
+  <data name="Onboarding_GroupSuggested" xml:space="preserve">
+    <value>Sugerencia para empezar</value>
+  </data>
+  <data name="Onboarding_GroupOthers" xml:space="preserve">
+    <value>Más módulos</value>
+  </data>
+  <data name="Onboarding_ModulesMore" xml:space="preserve">
+    <value>Cuanto más anotes, mejor podrá la app comparar patrones más adelante. Tú decides cuánto registras y puedes cambiarlo cuando quieras.</value>
+  </data>
+  <data name="Settings_ModulesDesc" xml:space="preserve">
+    <value>Activar y desactivar, orden, nivel de detalle</value>
+  </data>
+  <data name="Settings_TagsDesc" xml:space="preserve">
+    <value>Mostrar u ocultar opciones, editar las tuyas</value>
+  </data>
+  <data name="Settings_AdvancedDesc" xml:space="preserve">
+    <value>Tipo de letra, fondo y vibración</value>
+  </data>
+  <data name="Settings_ResetOrder" xml:space="preserve">
+    <value>Orden predeterminado</value>
+  </data>
+  <data name="Settings_ResetOrderHint" xml:space="preserve">
+    <value>Primero los módulos sugeridos, el resto en el orden habitual. Los interruptores y niveles de detalle se quedan como están.</value>
+  </data>
+  <data name="History_PreviousMonth" xml:space="preserve">
+    <value>Mes anterior</value>
+  </data>
+  <data name="History_NextMonth" xml:space="preserve">
+    <value>Mes siguiente</value>
+  </data>
+  <data name="History_DayOverall" xml:space="preserve">
+    <value>{0}, general: {1} de 5</value>
+  </data>
+  <data name="History_DayNoValue" xml:space="preserve">
+    <value>{0}, sin valor</value>
+  </data>
+  <data name="History_CrashOne" xml:space="preserve">
+    <value>crash</value>
+  </data>
+  <data name="History_CrashMany" xml:space="preserve">
+    <value>{0} crashes</value>
+  </data>
+  <data name="History_Legend" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="History_LegendNone" xml:space="preserve">
+    <value>Sin valor</value>
+  </data>
+  <data name="History_LegendCrash" xml:space="preserve">
+    <value>Crash</value>
+  </data>
+  <data name="History_Crashes" xml:space="preserve">
+    <value>Crashes en los últimos {0} días</value>
+  </data>
+  <data name="History_NoCrashes" xml:space="preserve">
+    <value>No hay ningún crash anotado en este periodo.</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Todavía no hay nada anotado. Las entradas de «Hoy» aparecen aquí.</value>
+  </data>
+  <data name="History_UnreadableEntries" xml:space="preserve">
+    <value>No se {0:plural:pudo leer # entrada|pudieron leer # entradas}.</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>No se pudo cargar el historial.</value>
+  </data>
+  <data name="History_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="History_Calendar" xml:space="preserve">
+    <value>Calendario</value>
+  </data>
+  <data name="History_NoValue" xml:space="preserve">
+    <value>Sin valor</value>
+  </data>
+  <data name="History_CrashBar" xml:space="preserve">
+    <value>Barra de crash</value>
+  </data>
+  <data name="HistoryHelp_Calendar" xml:space="preserve">
+    <value>El color de un día muestra tu valor «General» de Bienestar: de 1 😣 a 5 😄, un tono propio por nivel. No se calcula nada y el color no es una valoración.</value>
+  </data>
+  <data name="HistoryHelp_NoValue" xml:space="preserve">
+    <value>Una casilla con borde discontinuo y sin relleno no tiene valor «General» para ese día. O no se anotó nada, o solo otros campos. No significa que el valor fuera bajo.</value>
+  </data>
+  <data name="HistoryHelp_CrashBar" xml:space="preserve">
+    <value>Una banda fina al pie de un día marca un crash. Un crash de varios días es una banda continua; donde sigue en la fila siguiente, el extremo acaba en punta. Un crash que sigue en curso termina con guiones. Un número pequeño indica varios crashes en un día. La lista bajo el calendario los nombra uno por uno.</value>
+  </data>
+  <data name="History_CrashRunning" xml:space="preserve">
+    <value>crash, sigue en curso</value>
+  </data>
+  <data name="History_Range" xml:space="preserve">
+    <value>Periodo</value>
+  </data>
+  <data name="History_RangeDays" xml:space="preserve">
+    <value>{0} días</value>
+  </data>
+  <data name="History_NoValues" xml:space="preserve">
+    <value>No hay valores anotados en este periodo.</value>
+  </data>
+  <data name="History_Summary" xml:space="preserve">
+    <value>Anotado {0} de {1} días · mínimo {2} · máximo {3} · media {4}</value>
+  </data>
+  <data name="History_SummaryNone" xml:space="preserve">
+    <value>No hay ningún valor anotado en estos {0} días.</value>
+  </data>
+  <data name="History_UnitShortHours" xml:space="preserve">
+    <value>h</value>
+  </data>
+  <data name="History_UnitShortMinutes" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="History_UnitShortLiters" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="History_UnitShortKilometers" xml:space="preserve">
+    <value>km</value>
+  </data>
+  <data name="History_UnitShortMeters" xml:space="preserve">
+    <value>m</value>
+  </data>
+  <data name="History_UnitShortKilocalories" xml:space="preserve">
+    <value>kcal</value>
+  </data>
+  <data name="History_UnitShortBpm" xml:space="preserve">
+    <value>lpm</value>
+  </data>
+  <data name="History_UnitShortMilliseconds" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="History_HealthSection" xml:space="preserve">
+    <value>De Health Connect</value>
+  </data>
+  <data name="History_HealthRuler" xml:space="preserve">
+    <value>{0} (Health Connect)</value>
+  </data>
+  <data name="History_TableStages" xml:space="preserve">
+    <value>Fases del sueño</value>
+  </data>
+  <data name="History_Heart" xml:space="preserve">
+    <value>Pulso</value>
+  </data>
+  <data name="History_HeartSubtitle" xml:space="preserve">
+    <value>Automático desde Health Connect</value>
+  </data>
+  <data name="HistoryHelp_Heart" xml:space="preserve">
+    <value>Valores que tu reloj guarda en Health Connect; aquí no anotas nada. El pulso en reposo es el valor más bajo del día, la VFC la media del día y el pulso máximo la medición más alta del día.</value>
+  </data>
+  <data name="History_OutsideHint" xml:space="preserve">
+    <value>Un anillo en el borde marca un valor fuera de la escala. Toca el día para verlo.</value>
+  </data>
+  <data name="HistorySeries_HealthSleep" xml:space="preserve">
+    <value>Sueño</value>
+  </data>
+  <data name="HistorySeriesHelp_HealthSleep" xml:space="preserve">
+    <value>Tiempo dormido según Health Connect, sin fases despierto. Toca un día para ver sus fases del sueño.</value>
+  </data>
+  <data name="HistorySeries_HealthSteps" xml:space="preserve">
+    <value>Pasos</value>
+  </data>
+  <data name="HistorySeries_HealthPushes" xml:space="preserve">
+    <value>Impulsos en silla de ruedas</value>
+  </data>
+  <data name="HistorySeries_HealthActiveMinutes" xml:space="preserve">
+    <value>Minutos activos</value>
+  </data>
+  <data name="HistorySeries_HealthDistance" xml:space="preserve">
+    <value>Distancia</value>
+  </data>
+  <data name="HistorySeries_HealthElevation" xml:space="preserve">
+    <value>Desnivel subido</value>
+  </data>
+  <data name="HistorySeries_HealthFloors" xml:space="preserve">
+    <value>Pisos subidos</value>
+  </data>
+  <data name="HistorySeries_HealthActiveCalories" xml:space="preserve">
+    <value>Calorías activas</value>
+  </data>
+  <data name="HistorySeries_HealthEnergyEaten" xml:space="preserve">
+    <value>Energía ingerida</value>
+  </data>
+  <data name="HistorySeries_HealthFluid" xml:space="preserve">
+    <value>Cantidad bebida</value>
+  </data>
+  <data name="HistorySeries_HealthRestingHeartRate" xml:space="preserve">
+    <value>Pulso en reposo</value>
+  </data>
+  <data name="HistorySeries_HealthHrv" xml:space="preserve">
+    <value>VFC</value>
+  </data>
+  <data name="HistorySeries_HealthMaxHeartRate" xml:space="preserve">
+    <value>Pulso máximo</value>
+  </data>
+  <data name="HistorySeries_PainMax" xml:space="preserve">
+    <value>Dolor más fuerte</value>
+  </data>
+  <data name="HistorySeries_PainCount" xml:space="preserve">
+    <value>Número de zonas con dolor</value>
+  </data>
+  <data name="HistorySeries_SymptomsMax" xml:space="preserve">
+    <value>Intensidad del síntoma más fuerte</value>
+  </data>
+  <data name="HistorySeries_SymptomsCount" xml:space="preserve">
+    <value>Número de síntomas</value>
+  </data>
+  <data name="HistorySeries_MovementMinutes" xml:space="preserve">
+    <value>Tiempo en movimiento</value>
+  </data>
+  <data name="HistorySeries_SymptomChosen" xml:space="preserve">
+    <value>{0}: intensidad</value>
+  </data>
+  <data name="History_SymptomChoose" xml:space="preserve">
+    <value>Añadir la intensidad de un síntoma</value>
+  </data>
+  <data name="History_SymptomNoValues" xml:space="preserve">
+    <value>Para este síntoma no hay ninguna intensidad anotada en este periodo.</value>
+  </data>
+  <data name="History_UnknownTag" xml:space="preserve">
+    <value>Entrada desconocida</value>
+  </data>
+  <data name="History_NotePresent" xml:space="preserve">
+    <value>Hay una nota</value>
+  </data>
+  <data name="History_MarkerSummary" xml:space="preserve">
+    <value>{0}: marcado {1} de {2} días</value>
+  </data>
+  <data name="History_MarkerSummaryYesNo" xml:space="preserve">
+    <value>{0}: sí {1:plural:# día|# días}, no {2} de {3} días</value>
+  </data>
+  <data name="History_More" xml:space="preserve">
+    <value>Más ({0})</value>
+  </data>
+  <data name="History_Fewer" xml:space="preserve">
+    <value>Menos</value>
+  </data>
+  <data name="History_HollowHint" xml:space="preserve">
+    <value>Un punto hueco significa «no».</value>
+  </data>
+  <data name="History_TableShow" xml:space="preserve">
+    <value>Valores como tabla</value>
+  </data>
+  <data name="History_TableHide" xml:space="preserve">
+    <value>Ocultar tabla</value>
+  </data>
+  <data name="History_TableCaption" xml:space="preserve">
+    <value>{0}: valores por día, los más recientes primero</value>
+  </data>
+  <data name="History_TableDay" xml:space="preserve">
+    <value>Día</value>
+  </data>
+  <data name="History_TableCrash" xml:space="preserve">
+    <value>Crash</value>
+  </data>
+  <data name="History_Yes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="History_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="HistorySeries_FluidLiters" xml:space="preserve">
+    <value>Cantidad bebida</value>
+  </data>
+  <data name="History_SmallDotHint" xml:space="preserve">
+    <value>Un punto pequeño significa «no».</value>
+  </data>
+  <data name="EnergyHelp_Overall" xml:space="preserve">
+    <value>Tu impresión general del día, todo junto. No hay respuestas correctas ni incorrectas.</value>
+  </data>
+  <data name="EnergyHelp_Energy" xml:space="preserve">
+    <value>Tu reserva de fuerzas: cuánta energía física y mental tienes disponible hoy. 0 = ninguna, 10 = llena. Lo que has gastado va en Esfuerzo.</value>
+  </data>
+  <data name="EnergyHelp_Mood" xml:space="preserve">
+    <value>Tu ánimo, sin importar cuánta fuerza tengas. 0 = muy bajo, 10 = muy bueno.</value>
+  </data>
+  <data name="SleepHelp_Awakenings" xml:space="preserve">
+    <value>Cuántas veces te despertaste por la noche, aunque fuera un momento. Se refiere a la noche que termina hoy.</value>
+  </data>
+  <data name="StrainHelp_Physical" xml:space="preserve">
+    <value>Cuánto te exigió el día en lo físico, por ejemplo caminar, tareas de casa o ducharte. 0 = nada, 10 = muchísimo.</value>
+  </data>
+  <data name="StrainHelp_Cognitive" xml:space="preserve">
+    <value>Cuánto te exigió el día en lo mental, por ejemplo pensar, concentrarte, leer, pantallas o conversaciones. 0 = nada, 10 = muchísimo.</value>
+  </data>
+  <data name="StrainHelp_Emotional" xml:space="preserve">
+    <value>Cuánto te exigió el día en lo emocional, por ejemplo preocupaciones, estrés o conflictos, pero también alegrías intensas. 0 = nada, 10 = muchísimo.</value>
+  </data>
+  <data name="MovementHelp_Rating" xml:space="preserve">
+    <value>Cómo te fue después de moverte, no cuánto fue. La actividad y la duración son una entrada aparte desde el nivel Estándar.</value>
+  </data>
+  <data name="NutritionHelp_MealCount" xml:space="preserve">
+    <value>Cuántas comidas hiciste hoy. Si un tentempié pequeño cuenta, lo decides tú.</value>
+  </data>
+  <data name="HydrationHelp_FluidSufficient" xml:space="preserve">
+    <value>Tu propia impresión de si hoy bebiste lo suficiente. No hay un valor fijo de referencia.</value>
+  </data>
+  <data name="HydrationHelp_SaltSufficient" xml:space="preserve">
+    <value>Tu propia impresión de si hoy tuviste suficiente sal. No hay un valor fijo de referencia.</value>
+  </data>
+  <data name="History_Charts" xml:space="preserve">
+    <value>Gráficos</value>
+  </data>
+  <data name="History_FactRecorded" xml:space="preserve">
+    <value>Días anotados</value>
+  </data>
+  <data name="History_FactRecordedValue" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="History_FactLowest" xml:space="preserve">
+    <value>Mínimo</value>
+  </data>
+  <data name="History_FactHighest" xml:space="preserve">
+    <value>Máximo</value>
+  </data>
+  <data name="History_FactAverage" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="History_RulerEmpty" xml:space="preserve">
+    <value>Nada anotado</value>
+  </data>
+  <data name="History_TableWhich" xml:space="preserve">
+    <value>Cuál</value>
+  </data>
+  <data name="History_DotHint" xml:space="preserve">
+    <value>Un punto marca un día con entrada. Toca un día para verlo.</value>
+  </data>
+  <data name="HistorySeriesHelp_PainMax" xml:space="preserve">
+    <value>La intensidad más alta anotada ese día entre todas las zonas con dolor. Toca un día en el gráfico para ver qué zona fue.</value>
+  </data>
+  <data name="HistorySeriesHelp_PainCount" xml:space="preserve">
+    <value>Cuántas zonas con dolor se anotaron ese día.</value>
+  </data>
+  <data name="HistorySeriesHelp_SymptomsMax" xml:space="preserve">
+    <value>La intensidad más alta entre todos los síntomas anotados ese día. Toca un día en el gráfico para ver qué síntoma fue. Con la etiqueta de un síntoma ves el curso de un solo síntoma.</value>
+  </data>
+  <data name="HistorySeriesHelp_SymptomsCount" xml:space="preserve">
+    <value>Cuántos síntomas se anotaron ese día.</value>
+  </data>
+  <data name="HistorySeriesHelp_MovementMinutes" xml:space="preserve">
+    <value>La suma de la duración de todas las actividades con duración anotada.</value>
+  </data>
+  <data name="Startup_Loading" xml:space="preserve">
+    <value>Abriendo tus datos …</value>
+  </data>
+  <data name="Startup_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="Startup_KeyMismatchTitle" xml:space="preserve">
+    <value>No se pueden abrir tus datos</value>
+  </data>
+  <data name="Startup_KeyMismatchText" xml:space="preserve">
+    <value>La clave de este dispositivo no corresponde a los datos guardados, por eso no se pueden leer tus entradas. No se ha borrado ni cambiado nada. Puedes intentarlo de nuevo o empezar desde cero con una base de datos vacía; los datos ilegibles se quedan apartados en este dispositivo.</value>
+  </data>
+  <data name="Startup_KeyStoreTitle" xml:space="preserve">
+    <value>Almacén de claves no disponible</value>
+  </data>
+  <data name="Startup_KeyStoreText" xml:space="preserve">
+    <value>El almacén seguro de claves de este dispositivo no ha respondido. No se ha borrado ni cambiado nada. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="Startup_SchemaTitle" xml:space="preserve">
+    <value>Datos de una versión más nueva</value>
+  </data>
+  <data name="Startup_SchemaText" xml:space="preserve">
+    <value>Tus datos se guardaron con una versión más nueva de la app. Actualiza la app. No se ha borrado ni cambiado nada.</value>
+  </data>
+  <data name="Startup_FailedTitle" xml:space="preserve">
+    <value>La app no pudo iniciarse</value>
+  </data>
+  <data name="Startup_FailedText" xml:space="preserve">
+    <value>No se pudieron abrir tus datos. No se ha borrado ni cambiado nada. Puedes intentarlo de nuevo.</value>
+  </data>
+  <data name="HistorySeries_MovementRating" xml:space="preserve">
+    <value>Bienestar después de moverte</value>
+  </data>
+  <data name="Today_DayCompleteTitle" xml:space="preserve">
+    <value>Lo básico de este día está anotado. ¡Bien hecho!</value>
+  </data>
+  <data name="Today_DayCompleteNote" xml:space="preserve">
+    <value>Puedes añadir más o cambiar algo cuando quieras.</value>
+  </data>
+  <data name="Settings_StartTour" xml:space="preserve">
+    <value>Iniciar el recorrido</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>Acerca de neapnote</value>
+  </data>
+  <data name="Tour_ChooseTitle" xml:space="preserve">
+    <value>¿Quieres un recorrido?</value>
+  </data>
+  <data name="Tour_ChooseText" xml:space="preserve">
+    <value>Pasa por las pantallas reales y no anota nada. Puedes terminarlo cuando quieras y volver a iniciarlo en los ajustes.</value>
+  </data>
+  <data name="Tour_Short" xml:space="preserve">
+    <value>Corto</value>
+  </data>
+  <data name="Tour_ShortNote" xml:space="preserve">
+    <value>Unos 5 pasos</value>
+  </data>
+  <data name="Tour_Detailed" xml:space="preserve">
+    <value>Detallado</value>
+  </data>
+  <data name="Tour_DetailedNote" xml:space="preserve">
+    <value>Unos 12 pasos</value>
+  </data>
+  <data name="Tour_Later" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="Tour_Step" xml:space="preserve">
+    <value>Paso {0} de {1}</value>
+  </data>
+  <data name="Tour_End" xml:space="preserve">
+    <value>Terminar</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="Tour_DaysTitle" xml:space="preserve">
+    <value>Elegir el día</value>
+  </data>
+  <data name="Tour_DaysText" xml:space="preserve">
+    <value>Arriba en «Hoy» eliges el día. Con las flechas pasas un día adelante o atrás; un toque en la fecha abre el calendario.</value>
+  </data>
+  <data name="Tour_CardTitle" xml:space="preserve">
+    <value>Módulos y tarjetas</value>
+  </data>
+  <data name="Tour_CardText" xml:space="preserve">
+    <value>Se anota en módulos, por ejemplo Sueño o Bienestar. Cada módulo es una tarjeta en «Hoy». Lo que introduces se guarda solo, y todo puede quedar vacío.</value>
+  </data>
+  <data name="Tour_HelpTitle" xml:space="preserve">
+    <value>Explicaciones</value>
+  </data>
+  <data name="Tour_HelpText" xml:space="preserve">
+    <value>Mantén pulsado un título o una entrada para ver qué significa. Las explicaciones están reunidas en Ajustes &gt; Explicaciones.</value>
+  </data>
+  <data name="Tour_CrashTitle" xml:space="preserve">
+    <value>Anotar un crash</value>
+  </data>
+  <data name="Tour_CrashText" xml:space="preserve">
+    <value>Cuando empieza un crash, basta con un toque aquí. Mientras dura, hay una barra arriba; ahí lo terminas, también con un toque.</value>
+  </data>
+  <data name="Tour_CalendarTitle" xml:space="preserve">
+    <value>Historial</value>
+  </data>
+  <data name="Tour_CalendarText" xml:space="preserve">
+    <value>El calendario muestra tus días de un vistazo. Un toque en un día lo abre.</value>
+  </data>
+  <data name="Tour_ChartsTitle" xml:space="preserve">
+    <value>Gráficos</value>
+  </data>
+  <data name="Tour_ChartsText" xml:space="preserve">
+    <value>Los gráficos muestran tus entradas por módulo. Aquí eliges el periodo: 7, 30 o 90 días.</value>
+  </data>
+  <data name="Tour_AnalysisTitle" xml:space="preserve">
+    <value>Análisis</value>
+  </data>
+  <data name="Tour_AnalysisText" xml:space="preserve">
+    <value>Cuando hay suficientes entradas, la app busca aquí posibles relaciones con los crashes. La revisión del crash muestra qué fue distinto antes de un crash. «Cómo funciona el análisis» explica ambas cosas.</value>
+  </data>
+  <data name="Tour_ReportText" xml:space="preserve">
+    <value>En Ajustes &gt; Informe preparas un extracto, para imprimir, como PDF o CSV, por ejemplo para tu próxima cita médica.</value>
+  </data>
+  <data name="Tour_AppearanceText" xml:space="preserve">
+    <value>Aquí cambias el idioma, el tema de color y el tamaño de letra. Más abajo, en «Ayuda», puedes volver a iniciar este recorrido cuando quieras.</value>
+  </data>
+  <data name="Tour_ModulesTitle" xml:space="preserve">
+    <value>Ajustar módulos</value>
+  </data>
+  <data name="Tour_ModulesText" xml:space="preserve">
+    <value>En Ajustes &gt; Módulos decides qué tarjetas aparecen en «Hoy» y con cuánto detalle. Así el esfuerzo se adapta a tu energía: menos es más rápido, más da al análisis más puntos de apoyo.</value>
+  </data>
+  <data name="Tour_AreasTitle" xml:space="preserve">
+    <value>Cuatro áreas</value>
+  </data>
+  <data name="Tour_AreasText" xml:space="preserve">
+    <value>Esta app te ayuda a anotar tu día a día y a descubrir posibles relaciones con los crashes. Tiene cuatro áreas: Hoy, Historial, Análisis y Ajustes. En «Hoy» anotas; es la parte central.</value>
+  </data>
+  <data name="Settings_Reminder" xml:space="preserve">
+    <value>Recordatorio diario</value>
+  </data>
+  <data name="Settings_ReminderDesc" xml:space="preserve">
+    <value>Una notificación silenciosa a la hora que elijas, sin sonido ni vibración.</value>
+  </data>
+  <data name="Settings_ReminderTime" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="Settings_ReminderExplainTitle" xml:space="preserve">
+    <value>¿Permitir notificaciones?</value>
+  </data>
+  <data name="Settings_ReminderExplainText" xml:space="preserve">
+    <value>Para el recordatorio, Android pide permiso para mostrar notificaciones. El texto es siempre el mismo y nunca contiene nada de lo que has anotado.</value>
+  </data>
+  <data name="Settings_ReminderContinue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Settings_ReminderBlocked" xml:space="preserve">
+    <value>Las notificaciones están desactivadas para esta app, por eso no puede aparecer ningún recordatorio. Puedes cambiarlo en los ajustes del sistema.</value>
+  </data>
+  <data name="Settings_ReminderOpenSystem" xml:space="preserve">
+    <value>Abrir los ajustes del sistema</value>
+  </data>
+  <data name="Reminder_NotificationTitle" xml:space="preserve">
+    <value>neapnote</value>
+  </data>
+  <data name="Reminder_NotificationText" xml:space="preserve">
+    <value>Si te apetece, puedes anotar el día de hoy.</value>
+  </data>
+  <data name="Reminder_ChannelName" xml:space="preserve">
+    <value>Recordatorio diario</value>
+  </data>
+  <data name="Reminder_ChannelDesc" xml:space="preserve">
+    <value>Un recordatorio diario silencioso, sin sonido ni vibración.</value>
+  </data>
+  <data name="Advanced_Input" xml:space="preserve">
+    <value>Manejo</value>
+  </data>
+  <data name="Advanced_Haptics" xml:space="preserve">
+    <value>Respuesta háptica</value>
+  </data>
+  <data name="Advanced_HapticsNote" xml:space="preserve">
+    <value>Una vibración breve al poner un valor. Además sigue el ajuste de respuesta táctil de Android: si está desactivado, la app también se queda en silencio.</value>
+  </data>
+  <data name="Common_BackToTop" xml:space="preserve">
+    <value>Volver arriba</value>
+  </data>
+  <data name="Wallpaper_Custom" xml:space="preserve">
+    <value>Imagen propia</value>
+  </data>
+  <data name="WallpaperNote_Custom" xml:space="preserve">
+    <value>Tu imagen, atenuada para leer mejor</value>
+  </data>
+  <data name="WallpaperNote_CustomEmpty" xml:space="preserve">
+    <value>Elegir una imagen de la galería o de los archivos</value>
+  </data>
+  <data name="Wallpaper_Preparing" xml:space="preserve">
+    <value>Preparando la imagen …</value>
+  </data>
+  <data name="Wallpaper_Dim" xml:space="preserve">
+    <value>Atenuar la imagen</value>
+  </data>
+  <data name="Wallpaper_DimValue" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Wallpaper_Replace" xml:space="preserve">
+    <value>Elegir otra imagen</value>
+  </data>
+  <data name="Wallpaper_Remove" xml:space="preserve">
+    <value>Quitar imagen</value>
+  </data>
+  <data name="Wallpaper_PrivacyNote" xml:space="preserve">
+    <value>La imagen se guarda más pequeña y solo cifrada en este dispositivo.</value>
+  </data>
+  <data name="Wallpaper_PickUnreadable" xml:space="preserve">
+    <value>Este archivo no se pudo abrir como imagen.</value>
+  </data>
+  <data name="Wallpaper_PickFailed" xml:space="preserve">
+    <value>No se pudo guardar la imagen. Inténtalo otra vez.</value>
+  </data>
+  <data name="Wallpaper_RemoveFailed" xml:space="preserve">
+    <value>No se pudo quitar la imagen. Inténtalo otra vez.</value>
+  </data>
+  <data name="Startup_RecoveryStart" xml:space="preserve">
+    <value>Empezar de nuevo…</value>
+  </data>
+  <data name="Startup_RecoveryBack" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="Startup_RecoveryContinue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Startup_RecoveryExplainTitle" xml:space="preserve">
+    <value>¿Empezar de nuevo con una base de datos vacía?</value>
+  </data>
+  <data name="Startup_RecoveryExplainText" xml:space="preserve">
+    <value>Tus entradas anteriores ya no se pueden leer en este dispositivo. No se borra nada: los datos ilegibles se quedan apartados en este dispositivo y se conservan las tres versiones más recientes. Después la app empieza vacía con una clave nueva. Si tienes un archivo de copia de seguridad (.neapbak), puedes restaurarlo después.</value>
+  </data>
+  <data name="Startup_RecoveryConfirmTitle" xml:space="preserve">
+    <value>¿De verdad empezar de nuevo?</value>
+  </data>
+  <data name="Startup_RecoveryConfirmText" xml:space="preserve">
+    <value>Después ya no verás tus entradas anteriores en la app. Esto no se puede deshacer desde la app.</value>
+  </data>
+  <data name="Startup_RecoveryCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Startup_RecoveryConfirm" xml:space="preserve">
+    <value>Empezar de nuevo</value>
+  </data>
+  <data name="Startup_KeyStoreRepeated" xml:space="preserve">
+    <value>Ha fallado varias veces. El almacén de claves de tu dispositivo no responde. Tus datos no se han cambiado. A menudo ayuda reiniciar el dispositivo.</value>
+  </data>
+  <data name="SettingsError_Reset" xml:space="preserve">
+    <value>Valores predeterminados para el ajuste ilegible…</value>
+  </data>
+  <data name="SettingsError_ResetTitle" xml:space="preserve">
+    <value>¿Usar los valores predeterminados?</value>
+  </data>
+  <data name="SettingsError_ResetText" xml:space="preserve">
+    <value>El ajuste que no se puede leer se aparta y se aplica su valor predeterminado. Tus entradas no se ven afectadas. No se borra nada: el valor ilegible se queda apartado en este dispositivo y se conservan los tres más recientes.</value>
+  </data>
+  <data name="SettingsError_Back" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="SettingsError_Continue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="SettingsError_ConfirmTitle" xml:space="preserve">
+    <value>¿De verdad usar los valores predeterminados?</value>
+  </data>
+  <data name="SettingsError_ConfirmText" xml:space="preserve">
+    <value>Lo que elegiste en la app, como el idioma, el tema o la lista de módulos, puede volver a su valor predeterminado.</value>
+  </data>
+  <data name="SettingsError_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="SettingsError_Confirm" xml:space="preserve">
+    <value>Usar valores predeterminados</value>
+  </data>
+  <data name="SettingsError_ResetFailed" xml:space="preserve">
+    <value>No ha funcionado. No se ha cambiado nada. Inténtalo de nuevo.</value>
+  </data>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>Copia de seguridad</value>
+  </data>
+  <data name="Settings_BackupDesc" xml:space="preserve">
+    <value>Guardar los datos en un archivo cifrado</value>
+  </data>
+  <data name="Backup_Intro" xml:space="preserve">
+    <value>Una copia de seguridad es un archivo cifrado con todas las entradas y ajustes. Puedes guardarlo o compartirlo, por ejemplo al cambiar de teléfono. Solo se puede abrir con su frase de contraseña.</value>
+  </data>
+  <data name="Backup_Responsibility" xml:space="preserve">
+    <value>La responsabilidad de tus copias de seguridad es tuya.</value>
+  </data>
+  <data name="Backup_Create" xml:space="preserve">
+    <value>Crear copia de seguridad</value>
+  </data>
+  <data name="Backup_NotAvailable" xml:space="preserve">
+    <value>Aquí no se pueden guardar archivos.</value>
+  </data>
+  <data name="Backup_PassphraseTitle" xml:space="preserve">
+    <value>Frase de contraseña</value>
+  </data>
+  <data name="Backup_PassphraseKind" xml:space="preserve">
+    <value>Tipo de frase de contraseña</value>
+  </data>
+  <data name="Backup_UseSuggestion" xml:space="preserve">
+    <value>Sugerencia</value>
+  </data>
+  <data name="Backup_UseOwn" xml:space="preserve">
+    <value>Propia</value>
+  </data>
+  <data name="Backup_SuggestionHint" xml:space="preserve">
+    <value>Seis palabras al azar. Anótalas exactamente como aparecen aquí.</value>
+  </data>
+  <data name="Backup_NewSuggestion" xml:space="preserve">
+    <value>Otras palabras</value>
+  </data>
+  <data name="Backup_Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Backup_CopyNote" xml:space="preserve">
+    <value>Se borra del portapapeles después de un minuto. Algunas apps de teclado guardan su propio historial.</value>
+  </data>
+  <data name="Backup_Copied" xml:space="preserve">
+    <value>Copiado. Se borra del portapapeles después de un minuto. Algunas apps de teclado guardan su propio historial.</value>
+  </data>
+  <data name="Backup_CopyFailed" xml:space="preserve">
+    <value>No se pudo copiar.</value>
+  </data>
+  <data name="Backup_Passphrase" xml:space="preserve">
+    <value>Frase de contraseña</value>
+  </data>
+  <data name="Backup_PassphraseRepeat" xml:space="preserve">
+    <value>Repetir la frase de contraseña</value>
+  </data>
+  <data name="Backup_PassphraseMinLength" xml:space="preserve">
+    <value>Al menos {0} caracteres.</value>
+  </data>
+  <data name="Backup_PassphraseMismatch" xml:space="preserve">
+    <value>Las dos entradas no coinciden.</value>
+  </data>
+  <data name="Backup_Show" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="Backup_ClearPassphrase" xml:space="preserve">
+    <value>Borrar la frase de contraseña</value>
+  </data>
+  <data name="Backup_Hide" xml:space="preserve">
+    <value>Ocultar</value>
+  </data>
+  <data name="Backup_Strength" xml:space="preserve">
+    <value>Fuerza: {0}</value>
+  </data>
+  <data name="BackupStrength_TooShort" xml:space="preserve">
+    <value>demasiado corta</value>
+  </data>
+  <data name="BackupStrength_Weak" xml:space="preserve">
+    <value>débil</value>
+  </data>
+  <data name="BackupStrength_Fair" xml:space="preserve">
+    <value>media</value>
+  </data>
+  <data name="BackupStrength_Good" xml:space="preserve">
+    <value>buena</value>
+  </data>
+  <data name="BackupStrength_Strong" xml:space="preserve">
+    <value>fuerte</value>
+  </data>
+  <data name="Backup_WarningTitle" xml:space="preserve">
+    <value>Frase perdida, datos perdidos</value>
+  </data>
+  <data name="Backup_WarningText" xml:space="preserve">
+    <value>Sin la frase de contraseña nadie puede abrir la copia, ni siquiera neapnote. No hay forma de recuperarla.</value>
+  </data>
+  <data name="Backup_WarningAccept" xml:space="preserve">
+    <value>He anotado la frase de contraseña.</value>
+  </data>
+  <data name="Backup_IncludeWallpaper" xml:space="preserve">
+    <value>Incluir la imagen de fondo propia</value>
+  </data>
+  <data name="Backup_IncludeWallpaperNote" xml:space="preserve">
+    <value>Unos {0} KB. Tu imagen es privada, por eso se queda fuera si no la eliges.</value>
+  </data>
+  <data name="Backup_Working" xml:space="preserve">
+    <value>Creando la copia de seguridad. Tarda unos segundos …</value>
+  </data>
+  <data name="Backup_ResultTitle" xml:space="preserve">
+    <value>Copia de seguridad creada</value>
+  </data>
+  <data name="Backup_ResultEntries" xml:space="preserve">
+    <value>Entradas en la copia: {0}</value>
+  </data>
+  <data name="Backup_ResultIncomplete" xml:space="preserve">
+    <value>Esta copia está incompleta. Faltan registros guardados que no se pudieron leer: {0}</value>
+  </data>
+  <data name="Backup_ResultHint" xml:space="preserve">
+    <value>La copia de seguridad aún no está guardada en ningún sitio. El archivo solo se crea al elegir «Guardar» o «Compartir».</value>
+  </data>
+  <data name="Backup_Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Backup_Share" xml:space="preserve">
+    <value>Compartir</value>
+  </data>
+  <data name="Backup_Saved" xml:space="preserve">
+    <value>Guardado.</value>
+  </data>
+  <data name="Backup_SaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el archivo. La copia sigue aquí, inténtalo de nuevo.</value>
+  </data>
+  <data name="Backup_ShareFailed" xml:space="preserve">
+    <value>No se pudo compartir. La copia sigue aquí, inténtalo de nuevo.</value>
+  </data>
+  <data name="Backup_ErrorTooLarge" xml:space="preserve">
+    <value>Hay demasiados datos para un archivo de copia de seguridad. No se ha creado ningún archivo.</value>
+  </data>
+  <data name="Backup_ErrorFailed" xml:space="preserve">
+    <value>No se pudo crear la copia de seguridad. No se ha cambiado nada. Inténtalo de nuevo.</value>
+  </data>
+  <data name="Backup_TryAgain" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="Advanced_Data" xml:space="preserve">
+    <value>Datos</value>
+  </data>
+  <data name="Common_Explanation" xml:space="preserve">
+    <value>Explicación</value>
+  </data>
+  <data name="BackupHelp_Passphrase" xml:space="preserve">
+    <value>La frase de contraseña es la llave de tu copia de seguridad. El archivo se cifra con ella y no se puede abrir sin ella, ni siquiera desde neapnote. Seis palabras al azar son más fáciles de anotar y más difíciles de adivinar que una contraseña corta. Guárdala en un lugar seguro, separada del archivo.</value>
+  </data>
+  <data name="Today_Restored" xml:space="preserve">
+    <value>Copia restaurada. Entradas: {0}.</value>
+  </data>
+  <data name="Restore_Title" xml:space="preserve">
+    <value>Restaurar desde una copia de seguridad</value>
+  </data>
+  <data name="Restore_Intro" xml:space="preserve">
+    <value>Elige un archivo de copia de seguridad (.neapbak) y escribe su frase de contraseña. Antes de que cambie nada, verás lo que contiene.</value>
+  </data>
+  <data name="Restore_Pick" xml:space="preserve">
+    <value>Elegir archivo</value>
+  </data>
+  <data name="Restore_PickAnother" xml:space="preserve">
+    <value>Elegir otro archivo</value>
+  </data>
+  <data name="Restore_PickFailed" xml:space="preserve">
+    <value>No se pudo leer el archivo. No se ha cambiado nada.</value>
+  </data>
+  <data name="Restore_File" xml:space="preserve">
+    <value>Archivo: {0}</value>
+  </data>
+  <data name="Restore_Passphrase" xml:space="preserve">
+    <value>Frase de contraseña de esta copia</value>
+  </data>
+  <data name="Restore_Open" xml:space="preserve">
+    <value>Abrir copia</value>
+  </data>
+  <data name="Restore_Opening" xml:space="preserve">
+    <value>Abriendo la copia de seguridad. Tarda unos segundos.</value>
+  </data>
+  <data name="Restore_Reading" xml:space="preserve">
+    <value>Cargando el archivo …</value>
+  </data>
+  <data name="Restore_Replacing" xml:space="preserve">
+    <value>Restaurando la copia de seguridad …</value>
+  </data>
+  <data name="Restore_ErrorWrongOrDamaged" xml:space="preserve">
+    <value>La frase de contraseña no es correcta o el archivo está dañado. No se ha cambiado nada.</value>
+  </data>
+  <data name="Restore_ErrorNotABackup" xml:space="preserve">
+    <value>Este archivo no es una copia de seguridad de neapnote. No se ha cambiado nada.</value>
+  </data>
+  <data name="Restore_ErrorNewerVersion" xml:space="preserve">
+    <value>Esta copia viene de una versión más nueva de la app. Actualiza primero la app. No se ha cambiado nada.</value>
+  </data>
+  <data name="Restore_ErrorTooLarge" xml:space="preserve">
+    <value>Este archivo es demasiado grande para una copia de seguridad. No se ha cambiado nada.</value>
+  </data>
+  <data name="Restore_ErrorInvalid" xml:space="preserve">
+    <value>El contenido de esta copia no es válido. No se ha cambiado nada.</value>
+  </data>
+  <data name="Restore_ErrorNotEnoughSpace" xml:space="preserve">
+    <value>No hay suficiente espacio libre en el teléfono. No se ha cambiado nada.</value>
+  </data>
+  <data name="Restore_ErrorSafetyCopy" xml:space="preserve">
+    <value>No se pudo crear la copia de respaldo de los datos actuales. No se ha cambiado nada.</value>
+  </data>
+  <data name="Restore_ErrorFailed" xml:space="preserve">
+    <value>No se pudo restaurar. No se ha cambiado nada.</value>
+  </data>
+  <data name="Restore_TryAgain" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="Restore_PreviewTitle" xml:space="preserve">
+    <value>Esta copia contiene</value>
+  </data>
+  <data name="Restore_PreviewCreated" xml:space="preserve">
+    <value>Creada: {0}</value>
+  </data>
+  <data name="Restore_PreviewRange" xml:space="preserve">
+    <value>Periodo: del {0} al {1}</value>
+  </data>
+  <data name="Restore_PreviewNoEntries" xml:space="preserve">
+    <value>Ninguna entrada</value>
+  </data>
+  <data name="Restore_PreviewEntries" xml:space="preserve">
+    <value>Entradas: {0}</value>
+  </data>
+  <data name="Restore_PreviewCrashes" xml:space="preserve">
+    <value>Crashes: {0}</value>
+  </data>
+  <data name="Restore_PreviewWallpaperYes" xml:space="preserve">
+    <value>Imagen de fondo: incluida</value>
+  </data>
+  <data name="Restore_PreviewWallpaperNo" xml:space="preserve">
+    <value>Imagen de fondo: no incluida (se queda la imagen de este dispositivo)</value>
+  </data>
+  <data name="Restore_Replace" xml:space="preserve">
+    <value>Sustituir los datos de este dispositivo …</value>
+  </data>
+  <data name="Restore_ExplainTitle" xml:space="preserve">
+    <value>¿Sustituir todos los datos?</value>
+  </data>
+  <data name="Restore_ExplainText" xml:space="preserve">
+    <value>La copia sustituye todo lo que hay en este dispositivo: entradas y ajustes, también entradas que ya no se pueden abrir. Antes, la app crea una copia cifrada de los datos actuales y la borra a los siete días. Tu consentimiento al aviso se mantiene.</value>
+  </data>
+  <data name="Restore_ExplainContinue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Restore_ConfirmTitle" xml:space="preserve">
+    <value>¿De verdad sustituir?</value>
+  </data>
+  <data name="Restore_ConfirmText" xml:space="preserve">
+    <value>Después ya no verás los datos actuales en la app. Esto no se puede deshacer desde la app.</value>
+  </data>
+  <data name="Restore_ConfirmReplace" xml:space="preserve">
+    <value>Sustituir</value>
+  </data>
+  <data name="Backup_Restore" xml:space="preserve">
+    <value>Restaurar una copia</value>
+  </data>
+  <data name="Onboarding_Restore" xml:space="preserve">
+    <value>Restaurar desde una copia de seguridad</value>
+  </data>
+  <data name="Restore_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Restore_Merge" xml:space="preserve">
+    <value>Combinar con los datos de este dispositivo …</value>
+  </data>
+  <data name="Restore_MergeHint" xml:space="preserve">
+    <value>Combinar conserva todo lo de este dispositivo y solo añade lo que falta aquí.</value>
+  </data>
+  <data name="Restore_MergeTitle" xml:space="preserve">
+    <value>¿Combinar la copia?</value>
+  </data>
+  <data name="Restore_MergeAdded" xml:space="preserve">
+    <value>Entradas nuevas: {0}</value>
+  </data>
+  <data name="Restore_MergeNothingToAdd" xml:space="preserve">
+    <value>La copia no contiene nada que falte en este dispositivo.</value>
+  </data>
+  <data name="Restore_MergeTags" xml:space="preserve">
+    <value>Etiquetas propias nuevas: {0}</value>
+  </data>
+  <data name="Restore_MergeDisabledModules" xml:space="preserve">
+    <value>De ellas, en módulos desactivados aquí: {0}. Aparecen cuando el módulo esté activado.</value>
+  </data>
+  <data name="Restore_MergeSkipped" xml:space="preserve">
+    <value>Omitidas: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedAlreadyThere" xml:space="preserve">
+    <value>Ya en este dispositivo: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedDayTaken" xml:space="preserve">
+    <value>Día ya anotado aquí: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedCrashOverlap" xml:space="preserve">
+    <value>Se solapa con un crash de este dispositivo: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedUnreadable" xml:space="preserve">
+    <value>Ocupado por un registro ilegible aquí: {0}</value>
+  </data>
+  <data name="Restore_MergeSkippedOlderInFile" xml:space="preserve">
+    <value>Versión anterior dentro de la copia: {0}</value>
+  </data>
+  <data name="Restore_MergeText" xml:space="preserve">
+    <value>En este dispositivo no se cambia ni se quita nada, y los ajustes se quedan como están. Antes, la app crea una copia de respaldo cifrada de los datos actuales en este dispositivo.</value>
+  </data>
+  <data name="Restore_ConfirmMerge" xml:space="preserve">
+    <value>Combinar</value>
+  </data>
+  <data name="Restore_Merging" xml:space="preserve">
+    <value>Combinando la copia …</value>
+  </data>
+  <data name="Today_Merged" xml:space="preserve">
+    <value>Copia combinada. Entradas nuevas: {0}, omitidas: {1}.</value>
+  </data>
+  <data name="Settings_Capture" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="Settings_Help" xml:space="preserve">
+    <value>Ayuda</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Health_Title" xml:space="preserve">
+    <value>Health Connect</value>
+  </data>
+  <data name="Health_Intro" xml:space="preserve">
+    <value>Con Health Connect, neapnote lee valores que registran tu reloj u otras apps. Para eso no anotas nada.</value>
+  </data>
+  <data name="Health_ReadTitle" xml:space="preserve">
+    <value>Se lee según tus módulos</value>
+  </data>
+  <data name="HealthGroup_Sleep" xml:space="preserve">
+    <value>Sueño</value>
+  </data>
+  <data name="HealthGroup_Movement" xml:space="preserve">
+    <value>Movimiento</value>
+  </data>
+  <data name="HealthGroup_Nutrition" xml:space="preserve">
+    <value>Alimentación</value>
+  </data>
+  <data name="HealthGroup_Hydration" xml:space="preserve">
+    <value>Líquidos</value>
+  </data>
+  <data name="HealthGroupDesc_Sleep" xml:space="preserve">
+    <value>Duración y fases del sueño</value>
+  </data>
+  <data name="HealthGroupDesc_Movement" xml:space="preserve">
+    <value>Pasos o impulsos en silla de ruedas, entrenamientos, distancia, desnivel, pisos, calorías activas</value>
+  </data>
+  <data name="HealthGroupDesc_Nutrition" xml:space="preserve">
+    <value>Calorías ingeridas</value>
+  </data>
+  <data name="HealthGroupDesc_Hydration" xml:space="preserve">
+    <value>Cantidad bebida</value>
+  </data>
+  <data name="Health_Heart" xml:space="preserve">
+    <value>Leer valores de pulso</value>
+  </data>
+  <data name="Health_HeartDesc" xml:space="preserve">
+    <value>Pulso en reposo, VFC y pulso máximo. Aparecen en el historial y más adelante ayudan en el análisis a ver posibles relaciones con los crashes.</value>
+  </data>
+  <data name="Health_Promise" xml:space="preserve">
+    <value>Solo lectura, no se escribe nada de vuelta. Los valores se quedan cifrados en este dispositivo. La primera vez, los últimos 30 días; después, solo cuando la app está abierta.</value>
+  </data>
+  <data name="Health_Allow" xml:space="preserve">
+    <value>Permitir acceso</value>
+  </data>
+  <data name="Health_Privacy" xml:space="preserve">
+    <value>Cómo usa neapnote estos datos</value>
+  </data>
+  <data name="Health_PrivacyDesc" xml:space="preserve">
+    <value>Qué se lee y que se queda en el dispositivo</value>
+  </data>
+  <data name="Health_LearnMore" xml:space="preserve">
+    <value>Saber más</value>
+  </data>
+  <data name="Health_NothingToRead" xml:space="preserve">
+    <value>Activa Sueño, Movimiento, Alimentación o Líquidos, o lee valores de pulso.</value>
+  </data>
+  <data name="Health_ToModules" xml:space="preserve">
+    <value>Abrir módulos</value>
+  </data>
+  <data name="Health_Denied" xml:space="preserve">
+    <value>No se ha dado acceso. Puedes darlo en Health Connect.</value>
+  </data>
+  <data name="Health_OpenHealthConnect" xml:space="preserve">
+    <value>Abrir Health Connect</value>
+  </data>
+  <data name="Health_LastSync" xml:space="preserve">
+    <value>Última sincronización: {0}</value>
+  </data>
+  <data name="Health_NotSyncedYet" xml:space="preserve">
+    <value>Todavía sin sincronizar</value>
+  </data>
+  <data name="Health_TodayAt" xml:space="preserve">
+    <value>hoy, {0}</value>
+  </data>
+  <data name="Health_YesterdayAt" xml:space="preserve">
+    <value>ayer, {0}</value>
+  </data>
+  <data name="Health_DateAt" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Health_SyncNow" xml:space="preserve">
+    <value>Sincronizar ahora</value>
+  </data>
+  <data name="Health_Syncing" xml:space="preserve">
+    <value>Sincronizando …</value>
+  </data>
+  <data name="Health_SyncFailed" xml:space="preserve">
+    <value>Ahora no se puede sincronizar. Inténtalo más tarde.</value>
+  </data>
+  <data name="Health_AllowNew" xml:space="preserve">
+    <value>Permitir acceso a valores nuevos</value>
+  </data>
+  <data name="Health_Values" xml:space="preserve">
+    <value>Valores</value>
+  </data>
+  <data name="Health_Automatic" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="Health_AutomaticFrom" xml:space="preserve">
+    <value>Automático · {0}</value>
+  </data>
+  <data name="Health_ManageAccess" xml:space="preserve">
+    <value>Cambiar el acceso en Health Connect</value>
+  </data>
+  <data name="Health_Delete" xml:space="preserve">
+    <value>Borrar los valores leídos …</value>
+  </data>
+  <data name="Health_DeleteTitle" xml:space="preserve">
+    <value>¿Borrar los valores leídos?</value>
+  </data>
+  <data name="Health_DeleteText" xml:space="preserve">
+    <value>Esto quita los valores que neapnote ha leído de Health Connect. El acceso se mantiene, y la próxima sincronización trae de vuelta los últimos 30 días. Los valores más antiguos solo vuelven desde una copia de seguridad.</value>
+  </data>
+  <data name="Health_DeleteConfirm" xml:space="preserve">
+    <value>Borrar valores</value>
+  </data>
+  <data name="Health_Deleting" xml:space="preserve">
+    <value>Borrando los valores.</value>
+  </data>
+  <data name="Health_Deleted" xml:space="preserve">
+    <value>Valores leídos borrados.</value>
+  </data>
+  <data name="Health_SourceTitle" xml:space="preserve">
+    <value>Fuente para {0}</value>
+  </data>
+  <data name="Health_SourceAutomaticNote" xml:space="preserve">
+    <value>La app con más días con datos</value>
+  </data>
+  <data name="Health_SourceDays" xml:space="preserve">
+    <value>{0:plural:# día|# días} con datos</value>
+  </data>
+  <data name="Health_SourceDaysOne" xml:space="preserve">
+    <value>1 día con datos</value>
+  </data>
+  <data name="Health_NotAvailable" xml:space="preserve">
+    <value>Health Connect no está disponible en este dispositivo.</value>
+  </data>
+  <data name="Health_Unreadable" xml:space="preserve">
+    <value>No se pudieron leer los ajustes de Health Connect. No se ha cambiado nada.</value>
+  </data>
+  <data name="Health_HubNotConnected" xml:space="preserve">
+    <value>Sin conectar</value>
+  </data>
+  <data name="HealthKind_SleepSession" xml:space="preserve">
+    <value>Sueño</value>
+  </data>
+  <data name="HealthKind_Steps" xml:space="preserve">
+    <value>Pasos</value>
+  </data>
+  <data name="HealthKind_ExerciseSession" xml:space="preserve">
+    <value>Entrenamientos</value>
+  </data>
+  <data name="HealthKind_Distance" xml:space="preserve">
+    <value>Distancia</value>
+  </data>
+  <data name="HealthKind_ElevationGained" xml:space="preserve">
+    <value>Desnivel subido</value>
+  </data>
+  <data name="HealthKind_FloorsClimbed" xml:space="preserve">
+    <value>Pisos subidos</value>
+  </data>
+  <data name="HealthKind_ActiveCaloriesBurned" xml:space="preserve">
+    <value>Calorías activas</value>
+  </data>
+  <data name="HealthKind_WheelchairPushes" xml:space="preserve">
+    <value>Impulsos en silla de ruedas</value>
+  </data>
+  <data name="HealthKind_HeartRate" xml:space="preserve">
+    <value>Frecuencia cardiaca</value>
+  </data>
+  <data name="HealthKind_RestingHeartRate" xml:space="preserve">
+    <value>Pulso en reposo</value>
+  </data>
+  <data name="HealthKind_HeartRateVariabilityRmssd" xml:space="preserve">
+    <value>Variabilidad de la frecuencia cardiaca (VFC)</value>
+  </data>
+  <data name="HealthKind_Nutrition" xml:space="preserve">
+    <value>Calorías ingeridas</value>
+  </data>
+  <data name="HealthKind_Hydration" xml:space="preserve">
+    <value>Cantidad bebida</value>
+  </data>
+  <data name="Onboarding_HealthHint" xml:space="preserve">
+    <value>¿Llevas un reloj? Puedes conectar valores de Health Connect más adelante en los ajustes.</value>
+  </data>
+  <data name="Health_NoAccessList" xml:space="preserve">
+    <value>Sin acceso: {0}.</value>
+  </data>
+  <data name="Health_UnknownApp" xml:space="preserve">
+    <value>Otra app</value>
+  </data>
+  <data name="Health_ReadoutSource" xml:space="preserve">
+    <value>Según {0}</value>
+  </data>
+  <data name="Health_Reading" xml:space="preserve">
+    <value>Leyendo valores de Health Connect …</value>
+  </data>
+  <data name="Health_Preparing" xml:space="preserve">
+    <value>Preparando los valores de Health Connect …</value>
+  </data>
+  <data name="Health_TakesAWhile" xml:space="preserve">
+    <value>Esto puede tardar un poco.</value>
+  </data>
+  <data name="Health_SourceChangeNote" xml:space="preserve">
+    <value>Tras un cambio, todos los días se vuelven a calcular con la fuente elegida. Puede tardar unos segundos.</value>
+  </data>
+  <data name="Health_StageDeep" xml:space="preserve">
+    <value>Profundo {0}</value>
+  </data>
+  <data name="Health_StageRem" xml:space="preserve">
+    <value>REM {0}</value>
+  </data>
+  <data name="Health_StageLight" xml:space="preserve">
+    <value>Ligero {0}</value>
+  </data>
+  <data name="Health_StageAwake" xml:space="preserve">
+    <value>Despierto {0}</value>
+  </data>
+  <data name="Health_Steps" xml:space="preserve">
+    <value>{0:plural:# paso|# pasos}</value>
+  </data>
+  <data name="Health_Pushes" xml:space="preserve">
+    <value>{0:plural:# impulso|# impulsos}</value>
+  </data>
+  <data name="Health_ActiveMinutes" xml:space="preserve">
+    <value>{0} min activo</value>
+  </data>
+  <data name="Sleep_TakeOverDuration" xml:space="preserve">
+    <value>Usar como duración del sueño</value>
+  </data>
+  <data name="Hydration_TakeOverFluid" xml:space="preserve">
+    <value>Usar como cantidad bebida</value>
+  </data>
+  <data name="Health_Use" xml:space="preserve">
+    <value>Usar Health Connect</value>
+  </data>
+  <data name="Health_UseDesc" xml:space="preserve">
+    <value>Lee valores que un reloj, una pulsera de actividad, el teléfono u otras apps guardan en Health Connect. Desactivado por defecto.</value>
+  </data>
+  <data name="Health_AboutLink" xml:space="preserve">
+    <value>Así funciona Health Connect</value>
+  </data>
+  <data name="Health_AboutLinkDesc" xml:space="preserve">
+    <value>Qué es Health Connect y cómo llegan los valores a neapnote</value>
+  </data>
+  <data name="Health_EmptyMore" xml:space="preserve">
+    <value>Sin valores ({0})</value>
+  </data>
+  <data name="Health_EmptyLess" xml:space="preserve">
+    <value>Mostrar menos</value>
+  </data>
+  <data name="Health_EmptyNote" xml:space="preserve">
+    <value>Health Connect todavía no tiene valores para estos. Aparecen aquí en cuanto un dispositivo o una app los guarda allí.</value>
+  </data>
+  <data name="Health_HubOff" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="Health_HubConnected" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="Health_OffTitle" xml:space="preserve">
+    <value>¿Desactivar Health Connect?</value>
+  </data>
+  <data name="Health_OffText" xml:space="preserve">
+    <value>neapnote ya no lee nada y no muestra valores de Health Connect. Android retira el permiso en cuanto cierras la app.</value>
+  </data>
+  <data name="Health_OffKeptNote" xml:space="preserve">
+    <value>Los valores conservados vuelven a verse cuando activas Health Connect.</value>
+  </data>
+  <data name="Health_OffKeep" xml:space="preserve">
+    <value>Desactivar y conservar los valores</value>
+  </data>
+  <data name="Health_OffDelete" xml:space="preserve">
+    <value>Desactivar y borrar los valores</value>
+  </data>
+  <data name="HealthAbout_Intro" xml:space="preserve">
+    <value>Health Connect es parte de Android. Guarda valores de salud en tu teléfono y regula qué app puede leerlos.</value>
+  </data>
+  <data name="HealthAbout_FlowLabel" xml:space="preserve">
+    <value>Camino de los valores</value>
+  </data>
+  <data name="HealthAbout_Device" xml:space="preserve">
+    <value>Un dispositivo mide</value>
+  </data>
+  <data name="HealthAbout_DeviceDesc" xml:space="preserve">
+    <value>Un reloj, una pulsera de actividad o el propio teléfono, por ejemplo pasos o sueño.</value>
+  </data>
+  <data name="HealthAbout_Phone" xml:space="preserve">
+    <value>En tu teléfono</value>
+  </data>
+  <data name="HealthAbout_DeviceApp" xml:space="preserve">
+    <value>La app del dispositivo</value>
+  </data>
+  <data name="HealthAbout_DeviceAppDesc" xml:space="preserve">
+    <value>Por ejemplo Garmin Connect. Pasa los valores a Health Connect si lo has activado en ella. Algunas apps también guardan valores sin dispositivo.</value>
+  </data>
+  <data name="HealthAbout_PartOfAndroid" xml:space="preserve">
+    <value>Parte de Android</value>
+  </data>
+  <data name="HealthAbout_HcDesc" xml:space="preserve">
+    <value>Guarda los valores y te pregunta qué app puede leer qué valores.</value>
+  </data>
+  <data name="HealthAbout_AppDesc" xml:space="preserve">
+    <value>Lee solo lo que permites y no escribe nada de vuelta.</value>
+  </data>
+  <data name="HealthAbout_NeedsTitle" xml:space="preserve">
+    <value>Qué hace falta</value>
+  </data>
+  <data name="HealthAbout_Needs1" xml:space="preserve">
+    <value>Android 14 o más reciente. Ahí Health Connect viene integrado.</value>
+  </data>
+  <data name="HealthAbout_Needs2" xml:space="preserve">
+    <value>En la app de tu dispositivo, la opción de Health Connect está activada.</value>
+  </data>
+  <data name="HealthAbout_Needs3" xml:space="preserve">
+    <value>El dispositivo mide el valor. No todos los dispositivos miden todo.</value>
+  </data>
+  <data name="HealthAbout_Needs4" xml:space="preserve">
+    <value>La app de tu dispositivo se ha sincronizado. Por eso los valores nuevos a veces llegan un poco más tarde.</value>
+  </data>
+  <data name="HealthAbout_UseTitle" xml:space="preserve">
+    <value>Qué hace neapnote con ello</value>
+  </data>
+  <data name="HealthAbout_Use1" xml:space="preserve">
+    <value>Lee solo valores de tus módulos activos; los valores de pulso, solo con su propio interruptor.</value>
+  </data>
+  <data name="HealthAbout_Use2" xml:space="preserve">
+    <value>La primera vez, los últimos 30 días; después, solo cuando la app está abierta.</value>
+  </data>
+  <data name="HealthAbout_Use3" xml:space="preserve">
+    <value>Todo se queda cifrado en este teléfono. No se escribe nada de vuelta ni se envía nada.</value>
+  </data>
+  <data name="HealthAbout_MissingTitle" xml:space="preserve">
+    <value>Por qué pueden faltar valores</value>
+  </data>
+  <data name="HealthAbout_MissingText" xml:space="preserve">
+    <value>Qué valores hay depende de lo que miden tus dispositivos y de qué apps los pasan a Health Connect. Si falta un valor, todavía ningún dispositivo ni ninguna app lo ha guardado allí.</value>
+  </data>
+  <data name="HealthAbout_OffTitle" xml:space="preserve">
+    <value>Desactivar</value>
+  </data>
+  <data name="HealthAbout_OffText" xml:space="preserve">
+    <value>Puedes desactivar Health Connect en neapnote cuando quieras. neapnote ya no lee nada, y Android retira el permiso en cuanto cierras la app.</value>
+  </data>
+  <data name="Health_LostAccessTitle" xml:space="preserve">
+    <value>Ya no hay acceso</value>
+  </data>
+  <data name="Health_LostAccessText" xml:space="preserve">
+    <value>Health Connect está activado, pero Android ha retirado el permiso, por ejemplo tras desactivarlo. Vuelve a permitir el acceso y llegarán valores de nuevo.</value>
+  </data>
+  <data name="Health_RevokePending" xml:space="preserve">
+    <value>Acabas de desactivar Health Connect. Android retira el permiso en cuanto cierras la app. Después, permite el acceso aquí una vez más.</value>
+  </data>
+  <data name="Health_HubNoAccess" xml:space="preserve">
+    <value>Sin acceso</value>
+  </data>
+  <data name="Tour_HealthTitle" xml:space="preserve">
+    <value>Health Connect</value>
+  </data>
+  <data name="Tour_HealthText" xml:space="preserve">
+    <value>En Health Connect, neapnote puede leer valores de tu reloj, tu pulsera de actividad u otras apps, como sueño y pasos. Está desactivado por defecto; tú decides.</value>
+  </data>
+  <data name="HealthPrompt_Title" xml:space="preserve">
+    <value>Health Connect sin acceso</value>
+  </data>
+  <data name="HealthPrompt_Lost" xml:space="preserve">
+    <value>Health Connect está activado, pero Android ha retirado el permiso. Hasta que vuelvas a permitirlo, neapnote no lee valores.</value>
+  </data>
+  <data name="HealthPrompt_Never" xml:space="preserve">
+    <value>Health Connect está activado, pero el acceso todavía no está permitido. Hasta entonces, neapnote no lee valores.</value>
+  </data>
+  <data name="HealthPrompt_Last" xml:space="preserve">
+    <value>Este es el último aviso sobre esto. En Ajustes › Health Connect puedes permitir el acceso cuando quieras.</value>
+  </data>
+  <data name="HealthPrompt_SwitchOff" xml:space="preserve">
+    <value>Desactivar Health Connect</value>
+  </data>
+  <data name="HealthPrompt_Later" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="Health_StepTitle" xml:space="preserve">
+    <value>Un paso más</value>
+  </data>
+  <data name="Health_StepText" xml:space="preserve">
+    <value>Permite el acceso a neapnote; si no, no lee ningún valor. Luego Android te pregunta qué valores puede leer neapnote.</value>
+  </data>
+  <data name="Health_DeleteCopyNote" xml:space="preserve">
+    <value>También se borra la copia de respaldo de la última restauración de una copia de seguridad.</value>
+  </data>
+  <data name="Health_OffCopyNote" xml:space="preserve">
+    <value>«Desactivar y borrar los valores» quita también la copia de respaldo de la última restauración de una copia de seguridad.</value>
+  </data>
+  <data name="Restore_PreviewHealthDays" xml:space="preserve">
+    <value>Valores de Health Connect: {0:plural:# día|# días}</value>
+  </data>
+  <data name="Restore_ExplainTextHealth" xml:space="preserve">
+    <value>La copia sustituye todo lo que hay en este dispositivo: entradas, ajustes y valores de Health Connect, también entradas que ya no se pueden abrir. Antes, la app crea una copia cifrada de los datos actuales y la borra a los siete días. Tu consentimiento al aviso se mantiene.</value>
+  </data>
+  <data name="Restore_ConfirmHealthFromFile" xml:space="preserve">
+    <value>Los ajustes de Health Connect vienen de la copia. La próxima sincronización añade los valores de Health Connect.</value>
+  </data>
+  <data name="Restore_ConfirmHealthRemoved" xml:space="preserve">
+    <value>La copia no contiene valores de Health Connect. Los valores guardados en este dispositivo se quitan. Si Health Connect está activado después, la próxima sincronización vuelve a leer los últimos 30 días.</value>
+  </data>
+  <data name="Restore_MergeHealthDays" xml:space="preserve">
+    <value>Valores de Health Connect: nuevos en {0:plural:# día|# días}</value>
+  </data>
+  <data name="Restore_TakesAWhile" xml:space="preserve">
+    <value>Esto puede tardar un poco.</value>
+  </data>
+  <data name="Restore_ErrorNotEnoughSpaceAbout" xml:space="preserve">
+    <value>No hay suficiente espacio libre en el teléfono. No se ha cambiado nada. Libera unos {0} MB e inténtalo de nuevo.</value>
+  </data>
+  <data name="Today_RestoredHealth" xml:space="preserve">
+    <value>Copia restaurada. Entradas: {0}, valores de Health Connect: {1:plural:# día|# días}.</value>
+  </data>
+  <data name="Today_MergedHealth" xml:space="preserve">
+    <value>Copia combinada. Entradas nuevas: {0}, omitidas: {1}, valores de Health Connect: nuevos en {2:plural:# día|# días}.</value>
+  </data>
+  <data name="Backup_HealthNote" xml:space="preserve">
+    <value>De Health Connect, la copia guarda los valores diarios de todos los días y las mediciones individuales de los últimos 12 meses.</value>
+  </data>
+  <data name="Backup_RawFrom" xml:space="preserve">
+    <value>Contiene mediciones individuales de Health Connect desde el {0}; para días anteriores, solo los valores diarios.</value>
+  </data>
+  <data name="Backup_RawNone" xml:space="preserve">
+    <value>De Health Connect solo contiene los valores diarios.</value>
+  </data>
+  <data name="AnalysisName_EnergyOverallLow" xml:space="preserve">
+    <value>bienestar general bajo</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyOverallLow" xml:space="preserve">
+    <value>bienestar general bajo</value>
+  </data>
+  <data name="AnalysisName_EnergyOverallHigh" xml:space="preserve">
+    <value>bienestar general alto</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyOverallHigh" xml:space="preserve">
+    <value>bienestar general alto</value>
+  </data>
+  <data name="AnalysisName_EnergyEnergyLow" xml:space="preserve">
+    <value>poca energía</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyEnergyLow" xml:space="preserve">
+    <value>poca energía</value>
+  </data>
+  <data name="AnalysisName_EnergyEnergyHigh" xml:space="preserve">
+    <value>mucha energía</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyEnergyHigh" xml:space="preserve">
+    <value>mucha energía</value>
+  </data>
+  <data name="AnalysisName_EnergyMoodLow" xml:space="preserve">
+    <value>ánimo bajo</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyMoodLow" xml:space="preserve">
+    <value>ánimo bajo</value>
+  </data>
+  <data name="AnalysisName_EnergyMoodHigh" xml:space="preserve">
+    <value>ánimo alto</value>
+  </data>
+  <data name="AnalysisPhrase_EnergyMoodHigh" xml:space="preserve">
+    <value>ánimo alto</value>
+  </data>
+  <data name="AnalysisName_SleepQualityLow" xml:space="preserve">
+    <value>calidad del sueño baja</value>
+  </data>
+  <data name="AnalysisPhrase_SleepQualityLow" xml:space="preserve">
+    <value>calidad del sueño baja</value>
+  </data>
+  <data name="AnalysisName_SleepQualityHigh" xml:space="preserve">
+    <value>calidad del sueño alta</value>
+  </data>
+  <data name="AnalysisPhrase_SleepQualityHigh" xml:space="preserve">
+    <value>calidad del sueño alta</value>
+  </data>
+  <data name="AnalysisName_SleepDurationMinutesLow" xml:space="preserve">
+    <value>poco sueño</value>
+  </data>
+  <data name="AnalysisPhrase_SleepDurationMinutesLow" xml:space="preserve">
+    <value>poco sueño</value>
+  </data>
+  <data name="AnalysisName_SleepDurationMinutesHigh" xml:space="preserve">
+    <value>mucho sueño</value>
+  </data>
+  <data name="AnalysisPhrase_SleepDurationMinutesHigh" xml:space="preserve">
+    <value>mucho sueño</value>
+  </data>
+  <data name="AnalysisName_SleepAwakeningsLow" xml:space="preserve">
+    <value>pocos despertares</value>
+  </data>
+  <data name="AnalysisPhrase_SleepAwakeningsLow" xml:space="preserve">
+    <value>pocos despertares</value>
+  </data>
+  <data name="AnalysisName_SleepAwakeningsHigh" xml:space="preserve">
+    <value>muchos despertares</value>
+  </data>
+  <data name="AnalysisPhrase_SleepAwakeningsHigh" xml:space="preserve">
+    <value>muchos despertares</value>
+  </data>
+  <data name="AnalysisName_StrainOverallLow" xml:space="preserve">
+    <value>esfuerzo bajo</value>
+  </data>
+  <data name="AnalysisPhrase_StrainOverallLow" xml:space="preserve">
+    <value>esfuerzo bajo</value>
+  </data>
+  <data name="AnalysisName_StrainOverallHigh" xml:space="preserve">
+    <value>esfuerzo alto</value>
+  </data>
+  <data name="AnalysisPhrase_StrainOverallHigh" xml:space="preserve">
+    <value>esfuerzo alto</value>
+  </data>
+  <data name="AnalysisName_StrainPhysicalLow" xml:space="preserve">
+    <value>esfuerzo físico bajo</value>
+  </data>
+  <data name="AnalysisPhrase_StrainPhysicalLow" xml:space="preserve">
+    <value>esfuerzo físico bajo</value>
+  </data>
+  <data name="AnalysisName_StrainPhysicalHigh" xml:space="preserve">
+    <value>esfuerzo físico alto</value>
+  </data>
+  <data name="AnalysisPhrase_StrainPhysicalHigh" xml:space="preserve">
+    <value>esfuerzo físico alto</value>
+  </data>
+  <data name="AnalysisName_StrainCognitiveLow" xml:space="preserve">
+    <value>esfuerzo cognitivo bajo</value>
+  </data>
+  <data name="AnalysisPhrase_StrainCognitiveLow" xml:space="preserve">
+    <value>esfuerzo cognitivo bajo</value>
+  </data>
+  <data name="AnalysisName_StrainCognitiveHigh" xml:space="preserve">
+    <value>esfuerzo cognitivo alto</value>
+  </data>
+  <data name="AnalysisPhrase_StrainCognitiveHigh" xml:space="preserve">
+    <value>esfuerzo cognitivo alto</value>
+  </data>
+  <data name="AnalysisName_StrainEmotionalLow" xml:space="preserve">
+    <value>esfuerzo emocional bajo</value>
+  </data>
+  <data name="AnalysisPhrase_StrainEmotionalLow" xml:space="preserve">
+    <value>esfuerzo emocional bajo</value>
+  </data>
+  <data name="AnalysisName_StrainEmotionalHigh" xml:space="preserve">
+    <value>esfuerzo emocional alto</value>
+  </data>
+  <data name="AnalysisPhrase_StrainEmotionalHigh" xml:space="preserve">
+    <value>esfuerzo emocional alto</value>
+  </data>
+  <data name="AnalysisName_MovementRatingLow" xml:space="preserve">
+    <value>poco bienestar después del movimiento</value>
+  </data>
+  <data name="AnalysisPhrase_MovementRatingLow" xml:space="preserve">
+    <value>poco bienestar después del movimiento</value>
+  </data>
+  <data name="AnalysisName_MovementRatingHigh" xml:space="preserve">
+    <value>mucho bienestar después del movimiento</value>
+  </data>
+  <data name="AnalysisPhrase_MovementRatingHigh" xml:space="preserve">
+    <value>mucho bienestar después del movimiento</value>
+  </data>
+  <data name="AnalysisName_MovementDurationMinutesLow" xml:space="preserve">
+    <value>poco movimiento</value>
+  </data>
+  <data name="AnalysisPhrase_MovementDurationMinutesLow" xml:space="preserve">
+    <value>poco movimiento</value>
+  </data>
+  <data name="AnalysisName_MovementDurationMinutesHigh" xml:space="preserve">
+    <value>mucho movimiento</value>
+  </data>
+  <data name="AnalysisPhrase_MovementDurationMinutesHigh" xml:space="preserve">
+    <value>mucho movimiento</value>
+  </data>
+  <data name="AnalysisName_NutritionMealCountLow" xml:space="preserve">
+    <value>pocas comidas</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionMealCountLow" xml:space="preserve">
+    <value>pocas comidas</value>
+  </data>
+  <data name="AnalysisName_NutritionMealCountHigh" xml:space="preserve">
+    <value>muchas comidas</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionMealCountHigh" xml:space="preserve">
+    <value>muchas comidas</value>
+  </data>
+  <data name="AnalysisName_HydrationFluidMillilitersLow" xml:space="preserve">
+    <value>poca cantidad bebida</value>
+  </data>
+  <data name="AnalysisPhrase_HydrationFluidMillilitersLow" xml:space="preserve">
+    <value>poca cantidad bebida</value>
+  </data>
+  <data name="AnalysisName_HydrationFluidMillilitersHigh" xml:space="preserve">
+    <value>mucha cantidad bebida</value>
+  </data>
+  <data name="AnalysisPhrase_HydrationFluidMillilitersHigh" xml:space="preserve">
+    <value>mucha cantidad bebida</value>
+  </data>
+  <data name="AnalysisName_HcSleepLow" xml:space="preserve">
+    <value>poco sueño según Health Connect</value>
+  </data>
+  <data name="AnalysisPhrase_HcSleepLow" xml:space="preserve">
+    <value>poco sueño según Health Connect</value>
+  </data>
+  <data name="AnalysisName_HcSleepHigh" xml:space="preserve">
+    <value>mucho sueño según Health Connect</value>
+  </data>
+  <data name="AnalysisPhrase_HcSleepHigh" xml:space="preserve">
+    <value>mucho sueño según Health Connect</value>
+  </data>
+  <data name="AnalysisName_HcStepsLow" xml:space="preserve">
+    <value>pocos pasos</value>
+  </data>
+  <data name="AnalysisPhrase_HcStepsLow" xml:space="preserve">
+    <value>pocos pasos</value>
+  </data>
+  <data name="AnalysisName_HcStepsHigh" xml:space="preserve">
+    <value>muchos pasos</value>
+  </data>
+  <data name="AnalysisPhrase_HcStepsHigh" xml:space="preserve">
+    <value>muchos pasos</value>
+  </data>
+  <data name="AnalysisName_HcRestingHeartRateLow" xml:space="preserve">
+    <value>pulso en reposo bajo</value>
+  </data>
+  <data name="AnalysisPhrase_HcRestingHeartRateLow" xml:space="preserve">
+    <value>un pulso en reposo bajo</value>
+  </data>
+  <data name="AnalysisName_HcRestingHeartRateHigh" xml:space="preserve">
+    <value>pulso en reposo alto</value>
+  </data>
+  <data name="AnalysisPhrase_HcRestingHeartRateHigh" xml:space="preserve">
+    <value>un pulso en reposo alto</value>
+  </data>
+  <data name="AnalysisName_HcHrvLow" xml:space="preserve">
+    <value>VFC baja</value>
+  </data>
+  <data name="AnalysisPhrase_HcHrvLow" xml:space="preserve">
+    <value>VFC baja</value>
+  </data>
+  <data name="AnalysisName_HcHrvHigh" xml:space="preserve">
+    <value>VFC alta</value>
+  </data>
+  <data name="AnalysisPhrase_HcHrvHigh" xml:space="preserve">
+    <value>VFC alta</value>
+  </data>
+  <data name="AnalysisName_HcMaxHeartRateLow" xml:space="preserve">
+    <value>pulso máximo bajo</value>
+  </data>
+  <data name="AnalysisPhrase_HcMaxHeartRateLow" xml:space="preserve">
+    <value>un pulso máximo bajo</value>
+  </data>
+  <data name="AnalysisName_HcMaxHeartRateHigh" xml:space="preserve">
+    <value>pulso máximo alto</value>
+  </data>
+  <data name="AnalysisPhrase_HcMaxHeartRateHigh" xml:space="preserve">
+    <value>un pulso máximo alto</value>
+  </data>
+  <data name="AnalysisName_HcWheelchairPushesLow" xml:space="preserve">
+    <value>pocos impulsos en silla de ruedas</value>
+  </data>
+  <data name="AnalysisPhrase_HcWheelchairPushesLow" xml:space="preserve">
+    <value>pocos impulsos en silla de ruedas</value>
+  </data>
+  <data name="AnalysisName_HcWheelchairPushesHigh" xml:space="preserve">
+    <value>muchos impulsos en silla de ruedas</value>
+  </data>
+  <data name="AnalysisPhrase_HcWheelchairPushesHigh" xml:space="preserve">
+    <value>muchos impulsos en silla de ruedas</value>
+  </data>
+  <data name="AnalysisName_HcActiveMinutesLow" xml:space="preserve">
+    <value>pocos minutos activos</value>
+  </data>
+  <data name="AnalysisPhrase_HcActiveMinutesLow" xml:space="preserve">
+    <value>pocos minutos activos</value>
+  </data>
+  <data name="AnalysisName_HcActiveMinutesHigh" xml:space="preserve">
+    <value>muchos minutos activos</value>
+  </data>
+  <data name="AnalysisPhrase_HcActiveMinutesHigh" xml:space="preserve">
+    <value>muchos minutos activos</value>
+  </data>
+  <data name="AnalysisName_HcActiveCaloriesLow" xml:space="preserve">
+    <value>poca energía activa</value>
+  </data>
+  <data name="AnalysisPhrase_HcActiveCaloriesLow" xml:space="preserve">
+    <value>poca energía activa</value>
+  </data>
+  <data name="AnalysisName_HcActiveCaloriesHigh" xml:space="preserve">
+    <value>mucha energía activa</value>
+  </data>
+  <data name="AnalysisPhrase_HcActiveCaloriesHigh" xml:space="preserve">
+    <value>mucha energía activa</value>
+  </data>
+  <data name="AnalysisName_HcNutritionCaloriesLow" xml:space="preserve">
+    <value>poca energía ingerida</value>
+  </data>
+  <data name="AnalysisPhrase_HcNutritionCaloriesLow" xml:space="preserve">
+    <value>poca energía ingerida</value>
+  </data>
+  <data name="AnalysisName_HcNutritionCaloriesHigh" xml:space="preserve">
+    <value>mucha energía ingerida</value>
+  </data>
+  <data name="AnalysisPhrase_HcNutritionCaloriesHigh" xml:space="preserve">
+    <value>mucha energía ingerida</value>
+  </data>
+  <data name="AnalysisName_HcHydrationLow" xml:space="preserve">
+    <value>poca cantidad bebida según Health Connect</value>
+  </data>
+  <data name="AnalysisPhrase_HcHydrationLow" xml:space="preserve">
+    <value>poca cantidad bebida según Health Connect</value>
+  </data>
+  <data name="AnalysisName_HcHydrationHigh" xml:space="preserve">
+    <value>mucha cantidad bebida según Health Connect</value>
+  </data>
+  <data name="AnalysisPhrase_HcHydrationHigh" xml:space="preserve">
+    <value>mucha cantidad bebida según Health Connect</value>
+  </data>
+  <data name="AnalysisName_HydrationFluidSufficientNo" xml:space="preserve">
+    <value>líquido insuficiente</value>
+  </data>
+  <data name="AnalysisPhrase_HydrationFluidSufficientNo" xml:space="preserve">
+    <value>líquido insuficiente</value>
+  </data>
+  <data name="AnalysisName_HydrationSaltSufficientNo" xml:space="preserve">
+    <value>sal insuficiente</value>
+  </data>
+  <data name="AnalysisPhrase_HydrationSaltSufficientNo" xml:space="preserve">
+    <value>sal insuficiente</value>
+  </data>
+  <data name="AnalysisName_CycleMenstruatingYes" xml:space="preserve">
+    <value>regla</value>
+  </data>
+  <data name="AnalysisPhrase_CycleMenstruatingYes" xml:space="preserve">
+    <value>la regla</value>
+  </data>
+  <data name="AnalysisName_CyclePhaseMenstrual" xml:space="preserve">
+    <value>fase menstrual</value>
+  </data>
+  <data name="AnalysisPhrase_CyclePhaseMenstrual" xml:space="preserve">
+    <value>la fase menstrual</value>
+  </data>
+  <data name="AnalysisName_CyclePhaseFollicular" xml:space="preserve">
+    <value>fase folicular</value>
+  </data>
+  <data name="AnalysisPhrase_CyclePhaseFollicular" xml:space="preserve">
+    <value>la fase folicular</value>
+  </data>
+  <data name="AnalysisName_CyclePhaseOvulation" xml:space="preserve">
+    <value>ovulación</value>
+  </data>
+  <data name="AnalysisPhrase_CyclePhaseOvulation" xml:space="preserve">
+    <value>la ovulación</value>
+  </data>
+  <data name="AnalysisName_CyclePhaseLuteal" xml:space="preserve">
+    <value>fase lútea</value>
+  </data>
+  <data name="AnalysisPhrase_CyclePhaseLuteal" xml:space="preserve">
+    <value>la fase lútea</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesWalking" xml:space="preserve">
+    <value>paseos</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesWalking" xml:space="preserve">
+    <value>paseos</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesCycling" xml:space="preserve">
+    <value>bicicleta</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesCycling" xml:space="preserve">
+    <value>bicicleta</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesStretching" xml:space="preserve">
+    <value>estiramientos</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesStretching" xml:space="preserve">
+    <value>estiramientos</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesPhysiotherapy" xml:space="preserve">
+    <value>fisioterapia</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesPhysiotherapy" xml:space="preserve">
+    <value>fisioterapia</value>
+  </data>
+  <data name="AnalysisName_MovementActivitiesHousehold" xml:space="preserve">
+    <value>tareas de casa</value>
+  </data>
+  <data name="AnalysisPhrase_MovementActivitiesHousehold" xml:space="preserve">
+    <value>tareas de casa</value>
+  </data>
+  <data name="AnalysisName_NutritionTagsCoffee" xml:space="preserve">
+    <value>café</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionTagsCoffee" xml:space="preserve">
+    <value>café</value>
+  </data>
+  <data name="AnalysisName_NutritionTagsAlcohol" xml:space="preserve">
+    <value>alcohol</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionTagsAlcohol" xml:space="preserve">
+    <value>alcohol</value>
+  </data>
+  <data name="AnalysisName_NutritionTagsHistamineRich" xml:space="preserve">
+    <value>comida rica en histamina</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionTagsHistamineRich" xml:space="preserve">
+    <value>comida rica en histamina</value>
+  </data>
+  <data name="AnalysisName_NutritionTagsSugar" xml:space="preserve">
+    <value>azúcar</value>
+  </data>
+  <data name="AnalysisPhrase_NutritionTagsSugar" xml:space="preserve">
+    <value>azúcar</value>
+  </data>
+  <data name="AnalysisName_Entry" xml:space="preserve">
+    <value>entrada «{0}»</value>
+  </data>
+  <data name="AnalysisPhrase_Entry" xml:space="preserve">
+    <value>una entrada «{0}»</value>
+  </data>
+  <data name="AnalysisName_UnnamedEntry" xml:space="preserve">
+    <value>entrada sin nombre</value>
+  </data>
+  <data name="AnalysisPhrase_UnnamedEntry" xml:space="preserve">
+    <value>una entrada sin nombre</value>
+  </data>
+  <data name="Analysis_Disclaimer" xml:space="preserve">
+    <value>Son patrones estadísticos de tus propias entradas, no una valoración médica. Habla de las posibles relaciones con tu médica o tu médico.</value>
+  </data>
+  <data name="Analysis_LockedIntro" xml:space="preserve">
+    <value>Las observaciones aparecen en cuanto haya suficientes entradas.</value>
+  </data>
+  <data name="Analysis_DaysLabel" xml:space="preserve">
+    <value>Días anotados</value>
+  </data>
+  <data name="Analysis_DaysProgress" xml:space="preserve">
+    <value>Días anotados: {0} de {1}</value>
+  </data>
+  <data name="Analysis_DaysExplained" xml:space="preserve">
+    <value>Un día cuenta cuando tiene anotado algo más que un crash o una nota.</value>
+  </data>
+  <data name="Analysis_DaysReached" xml:space="preserve">
+    <value>{0} días anotados, suficientes para observaciones.</value>
+  </data>
+  <data name="Analysis_CrashesNone" xml:space="preserve">
+    <value>Todavía no hay ningún crash anotado. Las observaciones necesitan al menos {0}.</value>
+  </data>
+  <data name="Analysis_CrashesOne" xml:space="preserve">
+    <value>Hasta ahora hay 1 crash anotado. Las observaciones necesitan al menos {0}.</value>
+  </data>
+  <data name="Analysis_CrashesOther" xml:space="preserve">
+    <value>Hasta ahora hay {0} crashes anotados. Las observaciones necesitan al menos {1}.</value>
+  </data>
+  <data name="Analysis_CrashModuleOff" xml:space="preserve">
+    <value>Los crashes se anotan con el módulo «Crash». Está desactivado. Los crashes ya anotados siguen contando.</value>
+  </data>
+  <data name="Analysis_EmptyTitle" xml:space="preserve">
+    <value>Por ahora no destaca nada.</value>
+  </data>
+  <data name="Analysis_EmptyText" xml:space="preserve">
+    <value>A menudo las observaciones aparecen solo después de muchos meses.</value>
+  </data>
+  <data name="Analysis_FrequentFeatures" xml:space="preserve">
+    <value>Lo que anotas muy a menudo, como el café, apenas puede destacar aquí: aparece casi siempre en 3 días seguidos, también sin crash. Si no aparece ninguna observación sobre ello, eso no dice nada.</value>
+  </data>
+  <data name="Analysis_HintTitle" xml:space="preserve">
+    <value>Posible relación: {0}</value>
+  </data>
+  <data name="Analysis_Pair" xml:space="preserve">
+    <value>{0} y {1} el mismo día</value>
+  </data>
+  <data name="Analysis_WithThreshold" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Analysis_Observation" xml:space="preserve">
+    <value>Antes de {0} de {1} crashes, en los 3 días previos hubo {2} (en los demás días, antes del {3} %).</value>
+  </data>
+  <data name="Analysis_Basis" xml:space="preserve">
+    <value>{0} días analizados, {1} crashes · Fuerza: {2}</value>
+  </data>
+  <data name="Analysis_StrengthWeak" xml:space="preserve">
+    <value>débil</value>
+  </data>
+  <data name="Analysis_StrengthMedium" xml:space="preserve">
+    <value>media</value>
+  </data>
+  <data name="Analysis_StrengthClear" xml:space="preserve">
+    <value>clara</value>
+  </data>
+  <data name="Analysis_SelfCheck" xml:space="preserve">
+    <value>Comprueba por tu cuenta si te encaja y, si quieres, coméntalo con tu médica o tu médico.</value>
+  </data>
+  <data name="Analysis_Details" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="Analysis_DayViewDays" xml:space="preserve">
+    <value>Hubo {1} en {0:plural:# día|# días}.</value>
+  </data>
+  <data name="Analysis_DayViewCasesOne" xml:space="preserve">
+    <value>En 1 caso empezó un crash en los 3 días siguientes ({0} %, en los demás {1} %).</value>
+  </data>
+  <data name="Analysis_DayViewCasesOther" xml:space="preserve">
+    <value>En {0} casos empezó un crash en los 3 días siguientes ({1} %, en los demás {2} %).</value>
+  </data>
+  <data name="Analysis_TypicalLagOne" xml:space="preserve">
+    <value>Casi siempre el crash empezó 1 día después.</value>
+  </data>
+  <data name="Analysis_TypicalLagOther" xml:space="preserve">
+    <value>Casi siempre el crash empezó {0} días después.</value>
+  </data>
+  <data name="Analysis_DescriptiveOnly" xml:space="preserve">
+    <value>Solo descriptivo, no es la base de la observación</value>
+  </data>
+  <data name="Analysis_LagHeadBefore" xml:space="preserve">
+    <value>Antes del crash</value>
+  </data>
+  <data name="Analysis_LagHeadMean" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="Analysis_LagHeadOther" xml:space="preserve">
+    <value>en los demás</value>
+  </data>
+  <data name="Analysis_LagHeadD" xml:space="preserve">
+    <value>d</value>
+  </data>
+  <data name="Analysis_LagDayOne" xml:space="preserve">
+    <value>1 día antes</value>
+  </data>
+  <data name="Analysis_LagDayOther" xml:space="preserve">
+    <value>{0} días antes</value>
+  </data>
+  <data name="Analysis_MoreHints" xml:space="preserve">
+    <value>Más observaciones ({0})</value>
+  </data>
+  <data name="Analysis_Loading" xml:space="preserve">
+    <value>Analizando tus entradas …</value>
+  </data>
+  <data name="Analysis_LoadFailed" xml:space="preserve">
+    <value>No se pudo cargar el análisis.</value>
+  </data>
+  <data name="Analysis_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="Analysis_UnreadableOne" xml:space="preserve">
+    <value>No se pudo leer 1 entrada.</value>
+  </data>
+  <data name="Analysis_UnreadableOther" xml:space="preserve">
+    <value>No se pudieron leer {0} entradas.</value>
+  </data>
+  <data name="Analysis_AtMost" xml:space="preserve">
+    <value>como máximo {0}</value>
+  </data>
+  <data name="Analysis_AtLeast" xml:space="preserve">
+    <value>como mínimo {0}</value>
+  </data>
+  <data name="Analysis_Level" xml:space="preserve">
+    <value>nivel {0} de {1}</value>
+  </data>
+  <data name="Analysis_LevelRange" xml:space="preserve">
+    <value>nivel {0}–{1} de {2}</value>
+  </data>
+  <data name="Analysis_OfScale" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="Analysis_TimesOne" xml:space="preserve">
+    <value>{0} vez</value>
+  </data>
+  <data name="Analysis_TimesOther" xml:space="preserve">
+    <value>{0} veces</value>
+  </data>
+  <data name="Analysis_PercentBelowOne" xml:space="preserve">
+    <value>&lt; 1</value>
+  </data>
+  <data name="AnalysisFeature_EnergyOverall" xml:space="preserve">
+    <value>Bienestar general</value>
+  </data>
+  <data name="AnalysisFeature_EnergyEnergy" xml:space="preserve">
+    <value>Energía</value>
+  </data>
+  <data name="AnalysisFeature_EnergyMood" xml:space="preserve">
+    <value>Ánimo</value>
+  </data>
+  <data name="AnalysisFeature_SleepQuality" xml:space="preserve">
+    <value>Calidad del sueño</value>
+  </data>
+  <data name="AnalysisFeature_SleepDurationMinutes" xml:space="preserve">
+    <value>Duración del sueño</value>
+  </data>
+  <data name="AnalysisFeature_SleepAwakenings" xml:space="preserve">
+    <value>Despertares</value>
+  </data>
+  <data name="AnalysisFeature_StrainOverall" xml:space="preserve">
+    <value>Esfuerzo</value>
+  </data>
+  <data name="AnalysisFeature_StrainPhysical" xml:space="preserve">
+    <value>Esfuerzo físico</value>
+  </data>
+  <data name="AnalysisFeature_StrainCognitive" xml:space="preserve">
+    <value>Esfuerzo cognitivo</value>
+  </data>
+  <data name="AnalysisFeature_StrainEmotional" xml:space="preserve">
+    <value>Esfuerzo emocional</value>
+  </data>
+  <data name="AnalysisFeature_MovementRating" xml:space="preserve">
+    <value>Bienestar después del movimiento</value>
+  </data>
+  <data name="AnalysisFeature_MovementDurationMinutes" xml:space="preserve">
+    <value>Tiempo en movimiento</value>
+  </data>
+  <data name="AnalysisFeature_NutritionMealCount" xml:space="preserve">
+    <value>Comidas</value>
+  </data>
+  <data name="AnalysisFeature_HydrationFluidMilliliters" xml:space="preserve">
+    <value>Cantidad bebida</value>
+  </data>
+  <data name="AnalysisFeature_HcSleep" xml:space="preserve">
+    <value>Sueño según Health Connect</value>
+  </data>
+  <data name="AnalysisFeature_HcSteps" xml:space="preserve">
+    <value>Pasos</value>
+  </data>
+  <data name="AnalysisFeature_HcRestingHeartRate" xml:space="preserve">
+    <value>Pulso en reposo</value>
+  </data>
+  <data name="AnalysisFeature_HcHrv" xml:space="preserve">
+    <value>VFC</value>
+  </data>
+  <data name="AnalysisFeature_HcWheelchairPushes" xml:space="preserve">
+    <value>Impulsos en silla de ruedas</value>
+  </data>
+  <data name="AnalysisFeature_HcActiveMinutes" xml:space="preserve">
+    <value>Minutos activos</value>
+  </data>
+  <data name="AnalysisFeature_HcActiveCalories" xml:space="preserve">
+    <value>Energía activa</value>
+  </data>
+  <data name="AnalysisFeature_HcNutritionCalories" xml:space="preserve">
+    <value>Energía ingerida</value>
+  </data>
+  <data name="AnalysisFeature_HcHydration" xml:space="preserve">
+    <value>Cantidad bebida según Health Connect</value>
+  </data>
+  <data name="AnalysisFeature_HcMaxHeartRate" xml:space="preserve">
+    <value>Pulso máximo</value>
+  </data>
+  <data name="AnalysisFeature_SymptomsMax" xml:space="preserve">
+    <value>Síntoma más fuerte</value>
+  </data>
+  <data name="AnalysisFeature_PainMax" xml:space="preserve">
+    <value>Dolor más fuerte</value>
+  </data>
+  <data name="AnalysisFeature_PainCount" xml:space="preserve">
+    <value>Zonas con dolor</value>
+  </data>
+  <data name="CrashReview_Title" xml:space="preserve">
+    <value>Revisión del crash</value>
+  </data>
+  <data name="CrashReview_Intro" xml:space="preserve">
+    <value>¿Qué fue distinto antes de un crash? Se comparan los {0} días previos al crash con los {1} días anteriores (sin los días de crash ni de recuperación).</value>
+  </data>
+  <data name="CrashReview_MoreCrashes" xml:space="preserve">
+    <value>Más crashes ({0})</value>
+  </data>
+  <data name="CrashReview_MoreRows" xml:space="preserve">
+    <value>Más ({0})</value>
+  </data>
+  <data name="CrashReview_Head" xml:space="preserve">
+    <value>Los {1} días previos ({0}), comparados con lo habitual:</value>
+  </data>
+  <data name="CrashReview_DateRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="CrashReview_NumberValue" xml:space="preserve">
+    <value>de media {0} · en los demás {1}</value>
+  </data>
+  <data name="CrashReview_Above" xml:space="preserve">
+    <value>por encima de tu media</value>
+  </data>
+  <data name="CrashReview_Below" xml:space="preserve">
+    <value>por debajo de tu media</value>
+  </data>
+  <data name="CrashReview_YesNoValue" xml:space="preserve">
+    <value>{0} de {1:plural:# día|# días} · en los demás, el {2} % de los días</value>
+  </data>
+  <data name="CrashReview_New" xml:space="preserve">
+    <value>Nuevo en estos días (no anotado en los {1} días anteriores): {0}</value>
+  </data>
+  <data name="CrashReview_OnlyCrashDays" xml:space="preserve">
+    <value>Por lo demás, anotado solo en días de crash o de recuperación: {0}</value>
+  </data>
+  <data name="CrashReview_Basis" xml:space="preserve">
+    <value>Base: {0} días analizados</value>
+  </data>
+  <data name="CrashReview_SelfCheck" xml:space="preserve">
+    <value>Esto es una comparación, no una observación sobre una relación. Comprueba por tu cuenta si te encaja.</value>
+  </data>
+  <data name="CrashReview_Empty" xml:space="preserve">
+    <value>En los 3 días previos ({0}) nada quedó fuera de tu rango habitual.</value>
+  </data>
+  <data name="CrashReview_TooFewDays" xml:space="preserve">
+    <value>Para este crash no hay comparación: de los {2} días de comparación anteriores, muy pocos son analizables ({1}, hacen falta {0}). Los días de crash y de recuperación no cuentan.</value>
+  </data>
+  <data name="CrashReview_Ordinary" xml:space="preserve">
+    <value>Incluso en 3 días totalmente normales suele haber algunos valores fuera del rango habitual. Por eso una sola línea dice poco.</value>
+  </data>
+  <data name="CrashReview_YesNoValueActivity" xml:space="preserve">
+    <value>{0} de {1:plural:# día|# días} con actividad · en los demás, el {2} % de esos días</value>
+  </data>
+  <data name="CrashReview_YesNoValueNutrition" xml:space="preserve">
+    <value>{0} de {1:plural:# día|# días} con entrada de alimentación · en los demás, el {2} % de esos días</value>
+  </data>
+  <data name="CrashReview_YesNoValueMedication" xml:space="preserve">
+    <value>{0} de {1:plural:# día|# días} con entrada de medicación · en los demás, el {2} % de esos días</value>
+  </data>
+  <data name="AnalysisInline_EnergyOverall" xml:space="preserve">
+    <value>bienestar general</value>
+  </data>
+  <data name="AnalysisInline_EnergyEnergy" xml:space="preserve">
+    <value>energía</value>
+  </data>
+  <data name="AnalysisInline_EnergyMood" xml:space="preserve">
+    <value>ánimo</value>
+  </data>
+  <data name="AnalysisInline_SleepQuality" xml:space="preserve">
+    <value>calidad del sueño</value>
+  </data>
+  <data name="AnalysisInline_SleepDurationMinutes" xml:space="preserve">
+    <value>duración del sueño</value>
+  </data>
+  <data name="AnalysisInline_SleepAwakenings" xml:space="preserve">
+    <value>despertares</value>
+  </data>
+  <data name="AnalysisInline_StrainOverall" xml:space="preserve">
+    <value>esfuerzo</value>
+  </data>
+  <data name="AnalysisInline_StrainPhysical" xml:space="preserve">
+    <value>esfuerzo físico</value>
+  </data>
+  <data name="AnalysisInline_StrainCognitive" xml:space="preserve">
+    <value>esfuerzo cognitivo</value>
+  </data>
+  <data name="AnalysisInline_StrainEmotional" xml:space="preserve">
+    <value>esfuerzo emocional</value>
+  </data>
+  <data name="AnalysisInline_MovementRating" xml:space="preserve">
+    <value>bienestar después del movimiento</value>
+  </data>
+  <data name="AnalysisInline_MovementDurationMinutes" xml:space="preserve">
+    <value>tiempo en movimiento</value>
+  </data>
+  <data name="AnalysisInline_NutritionMealCount" xml:space="preserve">
+    <value>comidas</value>
+  </data>
+  <data name="AnalysisInline_HydrationFluidMilliliters" xml:space="preserve">
+    <value>cantidad bebida</value>
+  </data>
+  <data name="AnalysisInline_HcSleep" xml:space="preserve">
+    <value>sueño según Health Connect</value>
+  </data>
+  <data name="AnalysisInline_HcSteps" xml:space="preserve">
+    <value>pasos</value>
+  </data>
+  <data name="AnalysisInline_HcRestingHeartRate" xml:space="preserve">
+    <value>pulso en reposo</value>
+  </data>
+  <data name="AnalysisInline_HcHrv" xml:space="preserve">
+    <value>VFC</value>
+  </data>
+  <data name="AnalysisInline_HcWheelchairPushes" xml:space="preserve">
+    <value>impulsos en silla de ruedas</value>
+  </data>
+  <data name="AnalysisInline_HcActiveMinutes" xml:space="preserve">
+    <value>minutos activos</value>
+  </data>
+  <data name="AnalysisInline_HcActiveCalories" xml:space="preserve">
+    <value>energía activa</value>
+  </data>
+  <data name="AnalysisInline_HcNutritionCalories" xml:space="preserve">
+    <value>energía ingerida</value>
+  </data>
+  <data name="AnalysisInline_HcHydration" xml:space="preserve">
+    <value>cantidad bebida según Health Connect</value>
+  </data>
+  <data name="AnalysisInline_HcMaxHeartRate" xml:space="preserve">
+    <value>pulso máximo</value>
+  </data>
+  <data name="AnalysisInline_SymptomsMax" xml:space="preserve">
+    <value>síntoma más fuerte</value>
+  </data>
+  <data name="AnalysisInline_PainMax" xml:space="preserve">
+    <value>dolor más fuerte</value>
+  </data>
+  <data name="AnalysisInline_PainCount" xml:space="preserve">
+    <value>zonas con dolor</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsFatigue" xml:space="preserve">
+    <value>fatiga</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsBrainFog" xml:space="preserve">
+    <value>niebla mental</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsPalpitations" xml:space="preserve">
+    <value>palpitaciones</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsBreathlessness" xml:space="preserve">
+    <value>falta de aire</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsDizziness" xml:space="preserve">
+    <value>mareo</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsSensorySensitivity" xml:space="preserve">
+    <value>sensibilidad a estímulos</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsFluLike" xml:space="preserve">
+    <value>sensación gripal</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsSoreThroat" xml:space="preserve">
+    <value>dolor de garganta</value>
+  </data>
+  <data name="AnalysisInline_SymptomsItemsNausea" xml:space="preserve">
+    <value>náuseas</value>
+  </data>
+  <data name="AnalysisInline_HydrationFluidSufficientNo" xml:space="preserve">
+    <value>líquido (tu valoración)</value>
+  </data>
+  <data name="AnalysisInline_HydrationSaltSufficientNo" xml:space="preserve">
+    <value>sal (tu valoración)</value>
+  </data>
+  <data name="AnalysisInline_UnnamedNumbered" xml:space="preserve">
+    <value>entrada sin nombre {0}</value>
+  </data>
+  <data name="Analysis_NotRelevant" xml:space="preserve">
+    <value>¿No es relevante para ti?</value>
+  </data>
+  <data name="Analysis_HideFeature" xml:space="preserve">
+    <value>Ocultar {0}</value>
+  </data>
+  <data name="Analysis_ShowFeature" xml:space="preserve">
+    <value>Mostrar {0}</value>
+  </data>
+  <data name="Analysis_HiddenOne" xml:space="preserve">
+    <value>«{0}» oculto</value>
+  </data>
+  <data name="Analysis_HiddenWithOthersOne" xml:space="preserve">
+    <value>«{0}» oculto, también en 1 observación más</value>
+  </data>
+  <data name="Analysis_HiddenWithOthersOther" xml:space="preserve">
+    <value>«{0}» oculto, también en {1} observaciones más</value>
+  </data>
+  <data name="Analysis_Undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="Analysis_AllHiddenTitle" xml:space="preserve">
+    <value>No hay observaciones visibles</value>
+  </data>
+  <data name="Analysis_AllHiddenTextOne" xml:space="preserve">
+    <value>La observación se refiere a características que has ocultado.</value>
+  </data>
+  <data name="Analysis_AllHiddenTextOther" xml:space="preserve">
+    <value>Las {0} observaciones se refieren a características que has ocultado.</value>
+  </data>
+  <data name="Analysis_ShowHiddenFeatures" xml:space="preserve">
+    <value>Mostrar características ocultas</value>
+  </data>
+  <data name="Analysis_HiddenFeatures" xml:space="preserve">
+    <value>Características ocultas ({0})</value>
+  </data>
+  <data name="Analysis_HiddenFeaturesText" xml:space="preserve">
+    <value>No aparecen ni en las observaciones ni en la revisión. Se siguen analizando.</value>
+  </data>
+  <data name="Analysis_Show" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="CrashReview_Adjust" xml:space="preserve">
+    <value>Ajustar</value>
+  </data>
+  <data name="CrashReview_Done" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="CrashReview_AllHidden" xml:space="preserve">
+    <value>Todos los valores fuera del rango habitual se refieren a características ocultas.</value>
+  </data>
+  <data name="Analysis_ShownOne" xml:space="preserve">
+    <value>«{0}» visible</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Extracto de mi diario</value>
+  </data>
+  <data name="Report_Period" xml:space="preserve">
+    <value>{0} – {1} · {2} días</value>
+  </data>
+  <data name="Report_Made" xml:space="preserve">
+    <value>Creado el {0} con neapnote</value>
+  </data>
+  <data name="Report_FigureRecorded" xml:space="preserve">
+    <value>de {0} días anotados</value>
+  </data>
+  <data name="Report_FigureCrashes" xml:space="preserve">
+    <value>Crashes</value>
+  </data>
+  <data name="Report_FigureCrashDays" xml:space="preserve">
+    <value>Días en un crash</value>
+  </data>
+  <data name="Report_FigureMeanOverall" xml:space="preserve">
+    <value>General, media (1–5)</value>
+  </data>
+  <data name="Report_FigurePainDays" xml:space="preserve">
+    <value>Días con dolor</value>
+  </data>
+  <data name="Report_Calendar" xml:space="preserve">
+    <value>General por día</value>
+  </data>
+  <data name="Report_Crashes" xml:space="preserve">
+    <value>Crashes en el periodo</value>
+  </data>
+  <data name="Report_NoCrashes" xml:space="preserve">
+    <value>Ningún crash en este periodo.</value>
+  </data>
+  <data name="Report_Disclaimer" xml:space="preserve">
+    <value>Patrones estadísticos de mis propias entradas, no una valoración médica. Quiero hablar de las posibles relaciones con mi médica o mi médico.</value>
+  </data>
+  <data name="Report_UnreadableOne" xml:space="preserve">
+    <value>1 entrada guardada no se pudo leer y falta aquí.</value>
+  </data>
+  <data name="Report_UnreadableOther" xml:space="preserve">
+    <value>{0} entradas guardadas no se pudieron leer y faltan aquí.</value>
+  </data>
+  <data name="Report_Footer" xml:space="preserve">
+    <value>Entradas propias de neapnote, no una valoración médica.</value>
+  </data>
+  <data name="Report_Header" xml:space="preserve">
+    <value>neapnote · Extracto {0}</value>
+  </data>
+  <data name="Report_Page" xml:space="preserve">
+    <value>Página {0} de {1}</value>
+  </data>
+  <data name="Report_Charts" xml:space="preserve">
+    <value>Evolución</value>
+  </data>
+  <data name="Report_MarkerYesNo" xml:space="preserve">
+    <value>sí {0}, no {1:plural:# día|# días}</value>
+  </data>
+  <data name="Report_MarkerCount" xml:space="preserve">
+    <value>{0} de {1} días</value>
+  </data>
+  <data name="Report_PainRegion" xml:space="preserve">
+    <value>Zona</value>
+  </data>
+  <data name="Report_PainDays" xml:space="preserve">
+    <value>Días</value>
+  </data>
+  <data name="Report_PainMean" xml:space="preserve">
+    <value>Intensidad media</value>
+  </data>
+  <data name="Report_PainNote" xml:space="preserve">
+    <value>Color: intensidad media en los días con dolor en esta zona (0–10).</value>
+  </data>
+  <data name="Report_Hints" xml:space="preserve">
+    <value>Observaciones</value>
+  </data>
+  <data name="Report_HintsPeriod" xml:space="preserve">
+    <value>Se analizan todas mis entradas del {0} al {1}, no solo el periodo de este extracto.</value>
+  </data>
+  <data name="Report_HintsSelfCheck" xml:space="preserve">
+    <value>Cada observación describe una posible relación en mis entradas, no una valoración médica. Compruebo por mi cuenta si me encaja y lo hablo con mi médica o mi médico.</value>
+  </data>
+  <data name="Report_HintBasis" xml:space="preserve">
+    <value>{0} días analizados, {1} crashes ({2} – {3})</value>
+  </data>
+  <data name="Report_NoHints" xml:space="preserve">
+    <value>En mis entradas del {0} al {1} no destaca nada por ahora.</value>
+  </data>
+  <data name="Report_FrequentFeatures" xml:space="preserve">
+    <value>Lo que anoto muy a menudo apenas puede destacar aquí: aparece casi siempre en 3 días seguidos, también sin crash. Si no hay ninguna observación sobre ello, eso no dice nada.</value>
+  </data>
+  <data name="Report_HiddenOne" xml:space="preserve">
+    <value>1 característica está oculta y no aparece aquí.</value>
+  </data>
+  <data name="Report_HiddenOther" xml:space="preserve">
+    <value>{0} características están ocultas y no aparecen aquí.</value>
+  </data>
+  <data name="Report_Reviews" xml:space="preserve">
+    <value>Revisiones de crashes</value>
+  </data>
+  <data name="Report_ReviewsIntro" xml:space="preserve">
+    <value>Solo se muestran los crashes del periodo de este extracto ({0}): qué fue distinto de lo habitual en los {1} días previos a un crash. «Lo habitual» son los {2} días anteriores a ellos, sin los días de crash ni de recuperación. Incluso en {1} días totalmente normales suele haber algunos valores fuera del rango habitual; por eso una sola línea dice poco.</value>
+  </data>
+  <data name="Report_ReviewsSelfCheck" xml:space="preserve">
+    <value>Esto es una comparación, no una observación sobre una relación. Compruebo por mi cuenta si me encaja.</value>
+  </data>
+  <data name="Report_LegendDots" xml:space="preserve">
+    <value>Puntos de los 3 días:</value>
+  </data>
+  <data name="Report_LegendYes" xml:space="preserve">
+    <value>sí</value>
+  </data>
+  <data name="Report_LegendNo" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="Report_LegendNone" xml:space="preserve">
+    <value>sin valor</value>
+  </data>
+  <data name="Report_LegendStrip" xml:space="preserve">
+    <value>Franja:</value>
+  </data>
+  <data name="Report_LegendBand" xml:space="preserve">
+    <value>rango habitual</value>
+  </data>
+  <data name="Report_LegendMean" xml:space="preserve">
+    <value>media</value>
+  </data>
+  <data name="Report_LegendWindow" xml:space="preserve">
+    <value>media de los 3 días</value>
+  </data>
+  <data name="Report_ReviewHead" xml:space="preserve">
+    <value>3 días antes: {0}</value>
+  </data>
+  <data name="Report_ReviewEmpty" xml:space="preserve">
+    <value>En los 3 días previos ({0}) nada quedó fuera del rango habitual.</value>
+  </data>
+  <data name="Report_ReviewAbove" xml:space="preserve">
+    <value>por encima de la media</value>
+  </data>
+  <data name="Report_ReviewBelow" xml:space="preserve">
+    <value>por debajo de la media</value>
+  </data>
+  <data name="Report_Notes" xml:space="preserve">
+    <value>Anexo: notas</value>
+  </data>
+  <data name="Report_NoteBeforeCrash" xml:space="preserve">
+    <value>¿Qué hubo antes? (crash {0})</value>
+  </data>
+  <data name="Report_NoteDose" xml:space="preserve">
+    <value>Nota sobre la dosis: {0}</value>
+  </data>
+  <data name="Report_UnitMinutes" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Report_NoteKind" xml:space="preserve">
+    <value>{0}: </value>
+  </data>
+  <data name="Report_CalendarCrashes" xml:space="preserve">
+    <value>Crashes por día</value>
+  </data>
+  <data name="ReportPage_Title" xml:space="preserve">
+    <value>Informe</value>
+  </data>
+  <data name="ReportPage_Intro" xml:space="preserve">
+    <value>Un extracto de tus entradas para imprimir o como PDF, por ejemplo para una cita médica.</value>
+  </data>
+  <data name="ReportPage_Range" xml:space="preserve">
+    <value>Periodo</value>
+  </data>
+  <data name="ReportPage_Areas" xml:space="preserve">
+    <value>Áreas</value>
+  </data>
+  <data name="ReportPage_AreasAll" xml:space="preserve">
+    <value>Las {0} con entradas</value>
+  </data>
+  <data name="ReportPage_AreasSome" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="ReportPage_CrashesAlways" xml:space="preserve">
+    <value>Los crashes siempre se incluyen.</value>
+  </data>
+  <data name="ReportPage_Hints" xml:space="preserve">
+    <value>Observaciones y revisiones de crashes</value>
+  </data>
+  <data name="ReportPage_HintsNote" xml:space="preserve">
+    <value>Las observaciones se basan en todas las entradas de los últimos dos años.</value>
+  </data>
+  <data name="ReportPage_Reviews" xml:space="preserve">
+    <value>Revisiones de crashes</value>
+  </data>
+  <data name="ReportPage_ReviewsLocked" xml:space="preserve">
+    <value>Las observaciones se añaden en cuanto el análisis esté desbloqueado.</value>
+  </data>
+  <data name="ReportPage_Notes" xml:space="preserve">
+    <value>Incluir notas</value>
+  </data>
+  <data name="ReportPage_NotesOff" xml:space="preserve">
+    <value>Las notas suelen ser muy personales.</value>
+  </data>
+  <data name="ReportPage_NotesOn" xml:space="preserve">
+    <value>Las notas suelen ser muy personales. Aparecerán en el informe.</value>
+  </data>
+  <data name="ReportPage_Plain" xml:space="preserve">
+    <value>Este archivo no está cifrado. Quien lo tenga puede leerlo.</value>
+  </data>
+  <data name="ReportPage_PlainShare" xml:space="preserve">
+    <value>Este archivo no está cifrado. Quien lo tenga puede leerlo. Al compartirlo, va a la app que elijas.</value>
+  </data>
+  <data name="ReportPage_Print" xml:space="preserve">
+    <value>Imprimir o guardar como PDF</value>
+  </data>
+  <data name="ReportPage_Csv" xml:space="preserve">
+    <value>Tabla (CSV)</value>
+  </data>
+  <data name="ReportPage_SaveCsv" xml:space="preserve">
+    <value>Guardar CSV</value>
+  </data>
+  <data name="ReportPage_CsvNote" xml:space="preserve">
+    <value>Valores diarios de las áreas elegidas, sin notas.</value>
+  </data>
+  <data name="ReportPage_SharePdf" xml:space="preserve">
+    <value>Compartir PDF</value>
+  </data>
+  <data name="ReportPage_ShareCsv" xml:space="preserve">
+    <value>Compartir CSV</value>
+  </data>
+  <data name="ReportPage_MakingPdf" xml:space="preserve">
+    <value>Creando el PDF … Después eliges la app con la que compartirlo.</value>
+  </data>
+  <data name="ReportPage_PreparingPrint" xml:space="preserve">
+    <value>Preparando el informe para imprimir … Después se abre el diálogo de impresión.</value>
+  </data>
+  <data name="ReportPage_ShareFallback" xml:space="preserve">
+    <value>No se pudo crear el PDF directamente. En el diálogo de impresión puedes guardarlo como PDF y luego compartirlo desde la app de archivos.</value>
+  </data>
+  <data name="ReportPage_OpenPrintDialog" xml:space="preserve">
+    <value>Abrir el diálogo de impresión</value>
+  </data>
+  <data name="ReportPage_CsvSaved" xml:space="preserve">
+    <value>CSV guardado.</value>
+  </data>
+  <data name="ReportPage_Building" xml:space="preserve">
+    <value>Preparando el informe … Después puedes imprimirlo o guardarlo.</value>
+  </data>
+  <data name="ReportPage_Failed" xml:space="preserve">
+    <value>No se pudo preparar el informe.</value>
+  </data>
+  <data name="ReportPage_Retry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="ReportPage_ExportFailed" xml:space="preserve">
+    <value>No ha funcionado. El informe no ha cambiado; puedes intentarlo otra vez.</value>
+  </data>
+  <data name="ReportPage_Preview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="ReportPage_PreviewPages" xml:space="preserve">
+    <value>Vista previa · {0} páginas</value>
+  </data>
+  <data name="ReportPage_PreviewOnePage" xml:space="preserve">
+    <value>Vista previa · 1 página</value>
+  </data>
+  <data name="ReportPage_PreviewTitle" xml:space="preserve">
+    <value>Vista previa del informe</value>
+  </data>
+  <data name="Settings_Report" xml:space="preserve">
+    <value>Informe</value>
+  </data>
+  <data name="Settings_ReportDesc" xml:space="preserve">
+    <value>Extracto para imprimir, como PDF o CSV</value>
+  </data>
+  <data name="History_Report" xml:space="preserve">
+    <value>Crear informe</value>
+  </data>
+  <data name="History_ReportNote" xml:space="preserve">
+    <value>Los últimos {0} días para imprimir o como PDF, por ejemplo para una cita médica.</value>
+  </data>
+  <data name="ReportCsv_Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="ReportCsv_CrashDay" xml:space="preserve">
+    <value>Día de crash</value>
+  </data>
+  <data name="ReportCsv_CrashStart" xml:space="preserve">
+    <value>Inicio de crash</value>
+  </data>
+  <data name="Report_UnitMilliliters" xml:space="preserve">
+    <value>ml</value>
+  </data>
+  <data name="Settings_LanguagesMore" xml:space="preserve">
+    <value>Más idiomas · traducción automática</value>
+  </data>
+  <data name="AnalysisMethod_Title" xml:space="preserve">
+    <value>Cómo funciona el análisis</value>
+  </data>
+  <data name="AnalysisMethod_Intro" xml:space="preserve">
+    <value>La app busca en tus entradas características que aparecen llamativamente a menudo antes de los crashes. Un ejemplo con números inventados: tareas de casa, anotadas solo en unos pocos días.</value>
+  </data>
+  <data name="AnalysisMethod_CompareTitle" xml:space="preserve">
+    <value>Qué se compara</value>
+  </data>
+  <data name="AnalysisMethod_CompareText" xml:space="preserve">
+    <value>Antes de un crash, la app mira los {0} días previos: ¿se anotaron tareas de casa en alguno de ellos? La misma pregunta se hace para todos los demás días en que podría haber empezado un crash. Lo decisivo es la diferencia, no el número por sí solo.</value>
+  </data>
+  <data name="AnalysisMethod_CompareCrashes" xml:space="preserve">
+    <value>Antes de {0} de {1} crashes</value>
+  </data>
+  <data name="AnalysisMethod_CompareOther" xml:space="preserve">
+    <value>Antes de {0} de 100 días sin crash; llevado a {2}: {1}</value>
+  </data>
+  <data name="AnalysisMethod_ChanceTitle" xml:space="preserve">
+    <value>¿Puede ser casualidad?</value>
+  </data>
+  <data name="AnalysisMethod_ChanceText" xml:space="preserve">
+    <value>Supongamos que en este ejemplo las tareas de casa no tuvieran nada que ver con los crashes. Entonces se esperarían {0} de {1}, a veces algunos más, a veces algunos menos. Solo por casualidad, {2} o más saldrían apenas unas {3} veces de cada 10.000.</value>
+  </data>
+  <data name="AnalysisMethod_ManyTitle" xml:space="preserve">
+    <value>Muchas preguntas, una prueba más estricta</value>
+  </data>
+  <data name="AnalysisMethod_ManyText" xml:space="preserve">
+    <value>La app suele comprobar unas {0} características y combinaciones. Quien pregunta tantas veces también encuentra algo por casualidad. Por eso, cuanto más se comprueba, más claramente tiene que destacar una característica.</value>
+  </data>
+  <data name="AnalysisMethod_StrengthTitle" xml:space="preserve">
+    <value>De dónde sale la intensidad</value>
+  </data>
+  <data name="AnalysisMethod_StrengthText" xml:space="preserve">
+    <value>Cuentan dos cosas: lo mal que encaja el resultado con la mera casualidad y cuánto más a menudo apareció la característica antes de los crashes. En el ejemplo, tres veces más a menudo ({0} % en lugar de {1} %). Juntas dan «{2}».</value>
+  </data>
+  <data name="AnalysisMethod_NoHintTitle" xml:space="preserve">
+    <value>Por qué algunas cosas no dan ninguna observación</value>
+  </data>
+  <data name="AnalysisMethod_NoHintText" xml:space="preserve">
+    <value>Supongamos que el ejemplo de arriba fuera menos claro: antes de {0} de {1} crashes había tareas de casa anotadas en los {2} días previos. En los días sin crash, esto ocurría solo en {3} de 100. Antes de los crashes, las tareas de casa estaban anotadas más del doble de veces ({4} % en lugar de {3} %). Eso parece una observación.</value>
+  </data>
+  <data name="AnalysisMethod_NoHintChance" xml:space="preserve">
+    <value>Pero la app suele comprobar unas {0} características y combinaciones. Aunque ninguna tenga nada que ver con los crashes, de media más o menos una alcanza un resultado así por pura casualidad.</value>
+  </data>
+  <data name="AnalysisMethod_NoHintDots" xml:space="preserve">
+    <value>{0} comprobaciones, de media un resultado casual (en color)</value>
+  </data>
+  <data name="AnalysisMethod_NoHintResult" xml:space="preserve">
+    <value>Con estos números, también las tareas de casa podrían ser un resultado casual de ese tipo. Por eso la app no muestra ninguna observación mientras no destaque nada más. En cambio, un resultado tan claro como el de arriba (tareas de casa antes de {0} de {1} crashes) rara vez se daría por casualidad, incluso con {2} comprobaciones.</value>
+  </data>
+  <data name="AnalysisMethod_FrequentTitle" xml:space="preserve">
+    <value>Lo que anotas muy a menudo</value>
+  </data>
+  <data name="AnalysisMethod_FrequentText" xml:space="preserve">
+    <value>Café en {0} de 10 días: entonces hubo café casi siempre en al menos uno de {1} días, también sin crash (unas {2} de cada 100 veces). Incluso antes de {3} de {3} crashes sería apenas más que de costumbre. Por eso lo que anotas muy a menudo apenas puede destacar, y que falte una observación sobre ello no dice nada.</value>
+  </data>
+  <data name="AnalysisMethod_ReviewTitle" xml:space="preserve">
+    <value>La revisión del crash</value>
+  </data>
+  <data name="AnalysisMethod_ReviewText" xml:space="preserve">
+    <value>Compara los {0} días previos a un solo crash con el tiempo anterior. No se comprueba nada, solo describe.</value>
+  </data>
+  <data name="AnalysisMethod_LimitsTitle" xml:space="preserve">
+    <value>Límites</value>
+  </data>
+  <data name="AnalysisMethod_LimitsFew" xml:space="preserve">
+    <value>Las observaciones necesitan al menos {0} días anotados y {1} crashes; se miran los últimos {2} días. Con pocos crashes apenas se puede descartar la casualidad; por eso a menudo las observaciones aparecen solo después de muchos meses.</value>
+  </data>
+  <data name="AnalysisMethod_LimitsTogether" xml:space="preserve">
+    <value>Una observación solo muestra que algo aparece junto, no por qué. Algunas cosas quizá ya sean una señal previa.</value>
+  </data>
+  <data name="AnalysisMethod_LimitsNone" xml:space="preserve">
+    <value>Que no haya ninguna observación no significa que no haya nada.</value>
+  </data>
+  <data name="AnalysisMethod_TermsTitle" xml:space="preserve">
+    <value>Términos técnicos</value>
+  </data>
+  <data name="AnalysisMethod_TermDays" xml:space="preserve">
+    <value>Los días sin entradas, los días de crash y los {0} días posteriores no cuentan como días previos.</value>
+  </data>
+  <data name="AnalysisMethod_TermNumbers" xml:space="preserve">
+    <value>Los números, como el sueño o los pasos, se dividen según tus propios valores: «poco» es más o menos tu cuarto inferior, «mucho» tu cuarto superior.</value>
+  </data>
+  <data name="AnalysisMethod_TermBinomial" xml:space="preserve">
+    <value>Prueba binomial</value>
+  </data>
+  <data name="AnalysisMethod_TermBinomialText" xml:space="preserve">
+    <value>calcula con qué frecuencia la casualidad por sí sola da tantos aciertos. El resultado se llama valor p (en el ejemplo, {0}).</value>
+  </data>
+  <data name="AnalysisMethod_TermBh" xml:space="preserve">
+    <value>Benjamini-Hochberg</value>
+  </data>
+  <data name="AnalysisMethod_TermBhText" xml:space="preserve">
+    <value>convierte el valor p en el valor q, más estricto, porque se comprueban muchas características (en el ejemplo, {0}).</value>
+  </data>
+  <data name="AnalysisMethod_TermLift" xml:space="preserve">
+    <value>Lift</value>
+  </data>
+  <data name="AnalysisMethod_TermLiftText" xml:space="preserve">
+    <value>cuántas veces más a menudo antes de los crashes que por lo demás (en el ejemplo, {0} % ÷ {1} % = {2}, es decir, tres veces más a menudo).</value>
+  </data>
+  <data name="AnalysisMethod_TermStrength" xml:space="preserve">
+    <value>Intensidad</value>
+  </data>
+  <data name="AnalysisMethod_TermStrengthText" xml:space="preserve">
+    <value>{0}: q como máximo {1} y lift como mínimo {2} · {3}: {4} y {5} · {6}: {7} y {8}. Además, al menos {9} crashes precedidos por la característica.</value>
+  </data>
+  <data name="AnalysisMethod_TermOther" xml:space="preserve">
+    <value>Ambas se calculan aparte y no deciden nada: tratan cada día como independiente, aunque los días vecinos suelen parecerse.</value>
+  </data>
+  <data name="AnalysisMethod_TermFisher" xml:space="preserve">
+    <value>Prueba de Fisher</value>
+  </data>
+  <data name="AnalysisMethod_TermFisherText" xml:space="preserve">
+    <value>compara dos grupos de días: ¿hubo un crash más a menudo en los {4} días siguientes a los días con la característica que en los siguientes a los días sin ella? Por ejemplo, después de {0} de {1} días frente a {2} de {3}. Calcula con qué frecuencia la característica estaría, por casualidad, al menos tan por delante si se mezclaran los mismos días.</value>
+  </data>
+  <data name="AnalysisMethod_TermMannWhitney" xml:space="preserve">
+    <value>Prueba de Mann-Whitney</value>
+  </data>
+  <data name="AnalysisMethod_TermMannWhitneyText" xml:space="preserve">
+    <value>compara valores, como la duración del sueño antes de los crashes y en los demás días. Todos los valores se ordenan por tamaño. Si los de antes de los crashes se juntan llamativamente en un extremo de la fila, eso encaja mal con la mera casualidad.</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Versión {0}</value>
+  </data>
+  <data name="About_Disclaimer" xml:space="preserve">
+    <value>neapnote es un diario personal para observarte. No es un producto sanitario y no da ninguna valoración médica ni recomendación de tratamiento. Habla de tus preguntas sobre salud con tu médica o tu médico.</value>
+  </data>
+  <data name="About_NoWarranty" xml:space="preserve">
+    <value>neapnote es un proyecto gratuito hecho por afición y se ofrece sin garantía. Su uso es voluntario y bajo tu propia responsabilidad. Tus entradas solo están en tu dispositivo: una copia de seguridad puede protegerlas de una pérdida.</value>
+  </data>
+  <data name="About_Security" xml:space="preserve">
+    <value>Cómo cifra neapnote tus entradas: {0}</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Contacto y datos</value>
+  </data>
+  <data name="About_Email" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="About_EmailNote" xml:space="preserve">
+    <value>Por favor, no envíes datos de salud.</value>
+  </data>
+  <data name="About_Disclosure" xml:space="preserve">
+    <value>Quién ofrece neapnote (aviso legal)</value>
+  </data>
+  <data name="About_Support" xml:space="preserve">
+    <value>Más sobre el proyecto y cómo puedes apoyarlo: {0}</value>
+  </data>
+  <data name="About_Legal" xml:space="preserve">
+    <value>Información legal</value>
+  </data>
+  <data name="Privacy_Title" xml:space="preserve">
+    <value>Declaración de privacidad</value>
+  </data>
+  <data name="Privacy_Web" xml:space="preserve">
+    <value>Esta declaración también está en el sitio web: {0}</value>
+  </data>
+  <data name="Privacy_EnglishOnly" xml:space="preserve">
+    <value>Esta declaración solo existe en inglés y alemán. A continuación, el texto en inglés.</value>
+  </data>
+  <data name="AnalysisMethod_Docs" xml:space="preserve">
+    <value>En detalle, con todas las fórmulas y mediciones: {0}</value>
+  </data>
+  <data name="About_Licenses" xml:space="preserve">
+    <value>Licencias de código abierto</value>
+  </data>
+  <data name="About_MadeWithLove" xml:space="preserve">
+    <value>Made with love</value>
+  </data>
+  <data name="Licenses_EnglishOnly" xml:space="preserve">
+    <value>Los textos de las licencias solo existen en inglés.</value>
+  </data>
+  <data name="Licenses_Intro" xml:space="preserve">
+    <value>neapnote es software libre y se basa en el trabajo de otras personas. Aquí están los componentes que vienen con la app y sus licencias.</value>
+  </data>
+  <data name="Licenses_App" xml:space="preserve">
+    <value>Esta app</value>
+  </data>
+  <data name="Licenses_AppLicenseName" xml:space="preserve">
+    <value>GNU General Public License v3.0</value>
+  </data>
+  <data name="Licenses_Components" xml:space="preserve">
+    <value>Componentes</value>
+  </data>
+  <data name="Licenses_Texts" xml:space="preserve">
+    <value>Textos de las licencias</value>
+  </data>
+  <data name="Licenses_Notices" xml:space="preserve">
+    <value>Avisos de los componentes</value>
+  </data>
+  <data name="Licenses_NoticesHint" xml:space="preserve">
+    <value>Algunos componentes contienen partes de otros proyectos. Sus avisos se reproducen aquí sin cambios.</value>
+  </data>
+  <data name="Licenses_UnknownNotice" xml:space="preserve">
+    <value>Este aviso no existe.</value>
+  </data>
+  <data name="Common_OpensOutside" xml:space="preserve">
+    <value>se abre fuera de la app</value>
+  </data>
+  <data name="Common_LinkNoApp" xml:space="preserve">
+    <value>No se encontró ninguna app para abrir esto.</value>
+  </data>
+  <data name="Common_LinkCopied" xml:space="preserve">
+    <value>La dirección se ha copiado.</value>
+  </data>
+</root>

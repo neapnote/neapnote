@@ -1,0 +1,196 @@
+@using Neapnote.Core.CheckIn
+@using Neapnote.Core.History
+@inject IJSRuntime Js
+@inject CultureService Culture
+@* Bottom sheet with a plain month calendar to pick a day: no colors or crash marks, those belong to the history. One
+   tap decides, there is nothing to confirm; the native date dialog of Android's WebView asks for a confirmation and
+   cannot be changed. Render it only while it should be open; it opens itself and reports OnClosed when it goes away.
+   It may sit inside another sheet, so its own taps stay here. *@
+<dialog class="sheet" data-haptic="off" @ref="_dialog" aria-labelledby="@_titleId" @onclick="CloseAsync" @onclick:stopPropagation @onclose="NotifyClosedAsync">
+    <div class="sheet__body day-picker" @onclick:stopPropagation>
+        <h2 id="@_titleId">@L["Today_PickDay"]</h2>
+        @{
+            var culture = Culture.Current;
+            var format = culture.DateTimeFormat;
+            var previous = CalendarMonth.Previous(_month);
+            var next = CalendarMonth.Next(_month, Max);
+        }
+        @if (_choosingMonth)
+        {
+            <div class="cal__nav">
+                <button type="button" class="icon-button" disabled="@(!CalendarMonth.IsSelectableYear(_year - 1, Max))" aria-label="@L["Today_PreviousYear"]"
+                        @onclick="() => _year--">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+                </button>
+                <span class="cal__title" aria-live="polite">@_year</span>
+                <button type="button" class="icon-button" disabled="@(!CalendarMonth.IsSelectableYear(_year + 1, Max))" aria-label="@L["Today_NextYear"]"
+                        @onclick="() => _year++">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                </button>
+            </div>
+            <div class="day-picker__months">
+                @for (var number = 1; number <= 12; number++)
+                {
+                    var month = new DateOnly(_year, number, 1);
+                    <button type="button" class="day-picker__day day-picker__month @(month == _month ? "day-picker__day--current" : null)"
+                            disabled="@(!CalendarMonth.IsSelectable(month, Max))" aria-label="@month.ToString("MMMM yyyy", culture)"
+                            aria-current="@(month == _month ? "date" : null)" @onclick="() => ChooseMonth(month)">@format.GetAbbreviatedMonthName(number)</button>
+                }
+            </div>
+        }
+        else
+        {
+        <div class="cal__nav">
+            <button type="button" class="icon-button" disabled="@(previous is null)" aria-label="@L["History_PreviousMonth"]"
+                    @onclick="() => _month = previous!.Value">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <button type="button" class="day-picker__title" aria-label="@L["Today_ChooseMonth", _month.ToString("MMMM yyyy", culture)]" aria-live="polite"
+                    @onclick="OpenMonths">
+                <span class="cal__title">@_month.ToString("MMMM yyyy", culture)</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <button type="button" class="icon-button" disabled="@(next is null)" aria-label="@L["History_NextMonth"]"
+                    @onclick="() => _month = next!.Value">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+        </div>
+        <table class="cal__grid">
+            <thead>
+                <tr>
+                    @foreach (var weekday in CalendarMonth.WeekDays(format.FirstDayOfWeek))
+                    {
+                        <th scope="col" abbr="@format.GetDayName(weekday)">@format.GetShortestDayName(weekday)</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var week in CalendarMonth.DateGrid(_month, format.FirstDayOfWeek))
+                {
+                    <tr>
+                        @foreach (var cell in week)
+                        {
+                            <td>
+                                @if (cell is { } day)
+                                {
+                                    <button type="button" class="day-picker__day @(day == Day ? "day-picker__day--current" : null)"
+                                            disabled="@(day > Max || day < CheckInDay.Earliest)" aria-label="@day.ToString("D", culture)"
+                                            aria-current="@(day == Day ? "date" : null)" @onclick="() => PickAsync(day)">@day.Day</button>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+        }
+
+        <button type="button" class="button button--text" @onclick="CloseAsync">@L["Common_Close"]</button>
+    </div>
+</dialog>
+
+@code {
+    private readonly string _titleId = "sheet-" + Guid.NewGuid().ToString("N");
+    private ElementReference _dialog;
+    private IJSObjectReference? _module;
+    private DateOnly _month;
+    private int _year;
+    private bool _choosingMonth;
+    private bool _closing;
+    private bool _disposed;
+
+    /// <summary>The current day; its month opens first.</summary>
+    [Parameter, EditorRequired]
+    public DateOnly Day { get; set; }
+
+    /// <summary>The latest day that can be picked.</summary>
+    [Parameter, EditorRequired]
+    public DateOnly Max { get; set; }
+
+    [Parameter]
+    public EventCallback<DateOnly> OnPicked { get; set; }
+
+    [Parameter]
+    public EventCallback OnClosed { get; set; }
+
+    protected override void OnInitialized() => _month = CalendarMonth.MonthOf(Day);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/dialog.js");
+            await _module.InvokeVoidAsync("open", _dialog);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; nothing left to show.
+        }
+    }
+
+    private void OpenMonths()
+    {
+        _year = _month.Year;
+        _choosingMonth = true;
+    }
+
+    private void ChooseMonth(DateOnly month)
+    {
+        _month = month;
+        _choosingMonth = false;
+    }
+
+    private async Task PickAsync(DateOnly day)
+    {
+        await OnPicked.InvokeAsync(day);
+        await CloseAsync();
+    }
+
+    private async Task CloseAsync()
+    {
+        if (_module is not null && !_disposed)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("close", _dialog);
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+
+        await NotifyClosedAsync();
+    }
+
+    /// <summary>Closing through <c>close()</c> also raises the browser's close event; the parent hears about it once.</summary>
+    private async Task NotifyClosedAsync()
+    {
+        if (_closing)
+        {
+            return;
+        }
+
+        _closing = true;
+        await OnClosed.InvokeAsync();
+    }
+
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        _disposed = true;
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+    }
+}

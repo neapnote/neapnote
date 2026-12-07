@@ -1,0 +1,252 @@
+@page "/onboarding"
+@layout BareLayout
+@using Microsoft.Extensions.Logging
+@inject IAppSettingsService Settings
+@inject NavigationManager Navigation
+@inject TourState Tour
+@inject HealthSyncCoordinator HealthSync
+@inject ILogger<Onboarding> Logger
+
+<PageTitle>@L["App_Name"]</PageTitle>
+
+@if (_loadFailed)
+{
+    <SettingsUnreadableNotice OnRetry="LoadAsync" />
+}
+else
+{
+    <main class="page onboarding">
+        <header class="onboarding__header">
+            <p class="muted" role="status">@L["Onboarding_Step", _step + 1, StepCount]</p>
+            @if (_isRepeat)
+            {
+                <a class="button button--quiet" href="settings">@L["Common_Close"]</a>
+            }
+        </header>
+
+        <div class="progress" aria-hidden="true"><span style="width: @((_step + 1) * 100 / StepCount)%"></span></div>
+
+        @if (_ready)
+        {
+            @switch (_step)
+            {
+                case 0:
+                    <h1>@L["Onboarding_LookTitle"]</h1>
+                    <AppearanceSettings />
+                    @if (!_isRepeat)
+                    {
+                        @* A restore on a fresh device brings back the finished onboarding; the disclaimer is still asked once. *@
+                        <a class="button button--quiet onboarding__restore" href="restore?from=onboarding">@L["Onboarding_Restore"]</a>
+                    }
+                    break;
+                case 1:
+                    <h1>@L["Onboarding_WelcomeTitle"]</h1>
+                    <p class="onboarding__lead">@L["Onboarding_WelcomeLead"]</p>
+                    <p>@L["Onboarding_WelcomeText"]</p>
+                    <ul class="feature-list">
+                        <li class="feature">
+                            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            <div><h2 class="feature__title">@L["Onboarding_PointLocalTitle"]</h2><p>@L["Onboarding_PointLocal"]</p></div>
+                        </li>
+                        <li class="feature">
+                            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>
+                            <div><h2 class="feature__title">@L["Onboarding_PointNoAccountTitle"]</h2><p>@L["Onboarding_PointNoAccount"]</p></div>
+                        </li>
+                        <li class="feature">
+                            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                            <div><h2 class="feature__title">@L["Onboarding_PointQuickTitle"]</h2><p>@L["Onboarding_PointQuick"]</p></div>
+                        </li>
+                        <li class="feature">
+                            <svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                            <div><h2 class="feature__title">@L["Onboarding_PointHelpTitle"]</h2><p>@L["Onboarding_PointHelp"]</p></div>
+                        </li>
+                    </ul>
+                    break;
+                case 2:
+                    <h1>@L["Onboarding_DisclaimerTitle"]</h1>
+                    <p>@L["Onboarding_DisclaimerText"]</p>
+                    <label class="card toggle-row">
+                        <input @key="_consentBoxVersion" type="checkbox" checked="@_accepted"
+                               @onchange="e => SetAcceptedAsync((bool)e.Value!)" />
+                        <span>@L["Onboarding_DisclaimerAccept"]</span>
+                    </label>
+                    @if (_saveFailed)
+                    {
+                        <p class="field-error" role="alert">@L["Consent_SaveFailed"]</p>
+                    }
+                    break;
+                case 3:
+                    <h1>@L["Onboarding_ModulesTitle"]</h1>
+                    <p class="muted">@L["Onboarding_ModulesHint"]</p>
+                    <h2 class="module-group__title">@L["Onboarding_GroupSuggested"]</h2>
+                    <ul class="list-group module-list">
+                        @foreach (var module in Suggested)
+                        {
+                            @ModuleRow(module, suggested: true)
+                        }
+                    </ul>
+                    <h2 class="module-group__title">@L["Onboarding_GroupOthers"]</h2>
+                    <ul class="list-group module-list">
+                        @foreach (var module in Others)
+                        {
+                            @ModuleRow(module, suggested: false)
+                        }
+                    </ul>
+                    <p class="muted module-note">@L["Onboarding_ModulesMore"]</p>
+                    @if (HealthSync.IsSupported)
+                    {
+                        @* Only a pointer: the permission is asked later, when the modules are settled. *@
+                        <p class="muted module-note">@L["Onboarding_HealthHint"]</p>
+                    }
+                    break;
+                default:
+                    <h1>@L["Tour_ChooseTitle"]</h1>
+                    <p>@L["Tour_ChooseText"]</p>
+                    <TourChoice OnChosen="FinishWithTourAsync" />
+                    <button type="button" class="button button--text" @onclick="FinishAsync">@L["Tour_Later"]</button>
+                    break;
+            }
+        }
+
+        @if (_finishFailed)
+        {
+            <p class="field-error" role="alert">@L["Consent_SaveFailed"]</p>
+        }
+
+        <footer class="onboarding__footer">
+            @if (_step > 0)
+            {
+                <button type="button" class="button" @onclick="Back">@L["Common_Back"]</button>
+            }
+            @if (_step < StepCount - 1)
+            {
+                <button type="button" class="button button--primary" disabled="@(!CanContinue)"
+                        @onclick="() => _step++">@L["Common_Next"]</button>
+            }
+            else if (_isRepeat)
+            {
+                <button type="button" class="button button--primary" @onclick="FinishAsync">@L["Onboarding_Finish"]</button>
+            }
+        </footer>
+    </main>
+}
+
+@code {
+    private RenderFragment ModuleRow(ModuleSettings module, bool suggested) => __builder =>
+    {
+        <li class="list-row">
+            <label class="toggle-row toggle-row--split module-row">
+                <span class="module-row__text">
+                    <span>@L[ModuleCatalog.Get(module.Module).LabelKey]</span>
+                    @if (suggested)
+                    {
+                        <span class="badge module-row__badge">@L["Onboarding_Suggested"]</span>
+                    }
+                </span>
+                <input type="checkbox" role="switch" checked="@module.Enabled"
+                       @onchange="e => SetEnabled(module.Module, (bool)e.Value!)" />
+            </label>
+        </li>
+    };
+
+    private IEnumerable<ModuleSettings> Suggested =>
+        ModuleCatalog.Suggested.Select(id => _draft.First(m => m.Module == id));
+
+    private IEnumerable<ModuleSettings> Others =>
+        _draft.Where(m => !ModuleCatalog.Suggested.Contains(m.Module));
+
+    // The first run ends with the choice of a tour; a repeat does not ask, the settings offer it on their own.
+    private int StepCount => _isRepeat ? 4 : 5;
+    private const int DisclaimerStep = 2;
+
+    private int _step;
+    private bool _ready;
+    private bool _loadFailed;
+    private bool _saveFailed;
+    private bool _finishFailed;
+    private int _consentBoxVersion;
+    private bool _isRepeat;
+    private bool _accepted;
+    private List<ModuleSettings> _draft = [];
+
+    private bool CanContinue => _step != DisclaimerStep || _accepted;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            await Settings.EnsureLoadedAsync();
+            _loadFailed = false;
+        }
+        catch (Exception ex)
+        {
+            ConsentLog.SettingsLoadFailed(Logger, ex.GetType().Name);
+            _loadFailed = true;
+            return;
+        }
+
+        // A repeat run starts from what is stored now and writes nothing until "Finish".
+        _isRepeat = Settings.Current.Preferences.OnboardingCompleted;
+        _accepted = Settings.Current.Preferences.DisclaimerAccepted;
+        _draft = [.. Settings.Current.Modules];
+        _ready = true;
+    }
+
+    private void SetEnabled(ModuleId module, bool enabled) =>
+        _draft = _draft.Select(m => m.Module == module ? m with { Enabled = enabled } : m).ToList();
+
+    // Consent is stored right away in both directions, so it never lingers as an unsaved draft.
+    private async Task SetAcceptedAsync(bool accepted)
+    {
+        _saveFailed = false;
+        try
+        {
+            if (accepted)
+            {
+                await Settings.AcceptDisclaimerAsync();
+            }
+            else
+            {
+                await Settings.WithdrawDisclaimerAsync();
+            }
+
+            _accepted = accepted;
+        }
+        catch (Exception ex)
+        {
+            ConsentLog.SaveFailed(Logger, ex.GetType().Name);
+            _saveFailed = true;
+
+            // The browser has already toggled the box and an unchanged value would not reset it, so it is rebuilt.
+            _consentBoxVersion++;
+        }
+    }
+
+    private void Back()
+    {
+        _step--;
+        _finishFailed = false;
+    }
+
+    private Task FinishAsync() => FinishAsync(null);
+
+    private Task FinishWithTourAsync(TourKind kind) => FinishAsync(kind);
+
+    /// <summary>Not saved: the person stays on this step with a message and may try again.</summary>
+    private async Task FinishAsync(TourKind? tour)
+    {
+        _finishFailed = !await TrySaveAsync(() => Settings.CompleteOnboardingAsync(_draft));
+        if (_finishFailed)
+        {
+            return;
+        }
+
+        Navigation.NavigateTo("");
+        if (tour is { } kind)
+        {
+            Tour.Start(kind);
+        }
+    }
+}

@@ -1,0 +1,40 @@
+@* Five steps, stored as 1–5. A second tap on the chosen step clears it ("not recorded"). *@
+@if (Help is not null)
+{
+    <span class="scale-slider__label" data-help="@Help">@Label</span>
+}
+<div class="emoji-scale" role="radiogroup" aria-label="@Label">
+    @for (var step = ValueRanges.EmojiScale.Min; step <= ValueRanges.EmojiScale.Max; step++)
+    {
+        var current = step;
+        var selected = Value == current;
+        <button type="button" class="emoji-option" role="radio" aria-checked="@selected.ToString().ToLowerInvariant()"
+                aria-label="@L[$"EmojiScale_Level{current}"]" @onclick="() => SelectAsync(current)">
+            <span aria-hidden="true">@Faces[current - 1]</span>
+        </button>
+    }
+</div>
+
+@code {
+    private static readonly string[] Faces = ["😣", "😕", "😐", "🙂", "😄"];
+
+    [Parameter]
+    public int? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<int?> ValueChanged { get; set; }
+
+    /// <summary>Accessible name of the group, e.g. the field label.</summary>
+    /// <summary>Help key of the field. When set, the label is shown above the faces and a long press explains it.</summary>
+    [Parameter]
+    public string? Help { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    private Task SelectAsync(int step)
+    {
+        Value = Value == step ? null : step;
+        return ValueChanged.InvokeAsync(Value);
+    }
+}

@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Neapnote.App/Neapnote.App.csproj">
+      <!-- Android only; built with its own command, so dotnet build/test need no workload. -->
+      <Build Project="false" />
+    </Project>
+    <Project Path="src/Neapnote.Core/Neapnote.Core.csproj" />
+    <Project Path="src/Neapnote.Data/Neapnote.Data.csproj" />
+    <Project Path="src/Neapnote.DevHost/Neapnote.DevHost.csproj" />
+    <Project Path="src/Neapnote.DevTools/Neapnote.DevTools.csproj" />
+    <Project Path="src/Neapnote.Ui/Neapnote.Ui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Neapnote.Core.Tests/Neapnote.Core.Tests.csproj" />
+    <Project Path="tests/Neapnote.Data.Tests/Neapnote.Data.Tests.csproj" />
+    <Project Path="tests/Neapnote.DevTools.Tests/Neapnote.DevTools.Tests.csproj" />
+    <Project Path="tests/Neapnote.E2E.Tests/Neapnote.E2E.Tests.csproj" />
+    <Project Path="tests/Neapnote.Ui.Tests/Neapnote.Ui.Tests.csproj" />
+  </Folder>
+</Solution>

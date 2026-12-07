@@ -1,0 +1,22 @@
+@inject IJSRuntime Js
+@* No markup: starts rangegesture.js, which lets sliders take a value only from a tap or a horizontal drag. *@
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            var module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/rangegesture.js");
+            await module.InvokeVoidAsync("start");
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; nothing left to touch.
+        }
+    }
+}

@@ -1,0 +1,101 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@using Neapnote.Core.Report
+@* The months of the period as in the app's calendar: shade = overall condition, bar at the foot =
+   crash, "no value" dashed. Without the well-being module (WithValues false) every day is a neutral tile and only the
+   crash bar tells something; the legend then names only the crash. Days outside the period are faint numbers without
+   shade or bar. Nothing to tap. Each day reads as date, value (if any) and crash, like the app's calendar. *@
+@{
+    var format = Culture.DateTimeFormat;
+    var weekDays = CalendarMonth.WeekDays(format.FirstDayOfWeek);
+}
+<div class="report-months">
+    @for (var month = CalendarMonth.MonthOf(Data.From); month <= Data.To; month = month.AddMonths(1))
+    {
+        var calendar = CalendarMonth.Build(Data.Window, month, format.FirstDayOfWeek, Data.To, Data.Now, Data.Zone);
+        <table class="report-month">
+            <caption>@month.ToString("MMMM yyyy", Culture)</caption>
+            <thead>
+                <tr>
+                    @foreach (var weekday in weekDays)
+                    {
+                        <th scope="col" abbr="@format.GetDayName(weekday)">@format.GetShortestDayName(weekday)</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var week in calendar.Weeks)
+                {
+                    <tr>
+                        @for (var column = 0; column < week.Count; column++)
+                        {
+                            var cell = week[column];
+                            if (cell is null)
+                            {
+                                <td></td>
+                                continue;
+                            }
+
+                            if (cell.Day < Data.From)
+                            {
+                                <td><span class="report-day report-day--out">@cell.Day.Day</span></td>
+                                continue;
+                            }
+
+                            <td>
+                                <span class="report-day @Shade(cell) @(cell.HasCrash ? "report-day--crash" : null)" role="img" aria-label="@Label(cell, format)">@cell.Day.Day</span>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+<p class="report-legend" aria-hidden="true">
+    @if (WithValues)
+    {
+        <span class="report-legend__none">@L["History_LegendNone"]</span>
+        <span class="report-legend__scale">
+            @L["EmojiScale_Level1"]
+            @for (var level = 1; level <= 5; level++)
+            {
+                <i class="cal__tile--v@(level)"></i>
+            }
+            @L["EmojiScale_Level5"]
+        </span>
+    }
+    <span class="report-legend__crash">@L["History_LegendCrash"]</span>
+</p>
+
+@code {
+    [Parameter, EditorRequired]
+    public ReportData Data { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+
+    /// <summary>Whether the well-being module is part of the report: only then the tiles carry "overall".</summary>
+    [Parameter]
+    public bool WithValues { get; set; } = true;
+
+    private string Shade(CalendarDay cell) =>
+        !WithValues ? "report-day--plain"
+        : cell.Overall is { } level ? $"cal__tile--v{level}"
+        : "report-day--none";
+
+    // As the app's calendar: "October 21, overall 4, crash"; without the module only the date and the crash.
+    private string Label(CalendarDay cell, DateTimeFormatInfo format)
+    {
+        var date = cell.Day.ToString(format.MonthDayPattern, format);
+        var text = !WithValues ? date
+            : cell.Overall is { } value ? L["History_DayOverall", date, value].Value
+            : L["History_DayNoValue", date].Value;
+        return cell.CrashCount switch
+        {
+            0 => text,
+            1 => $"{text}, {L[cell.CrashRunning ? "History_CrashRunning" : "History_CrashOne"].Value}",
+            _ => $"{text}, {L["History_CrashMany", cell.CrashCount].Value}",
+        };
+    }
+}

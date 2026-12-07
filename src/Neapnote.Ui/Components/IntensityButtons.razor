@@ -1,0 +1,31 @@
+@* Mild / moderate / severe (stored as 3 / 6 / 9). A second tap on the chosen button clears the intensity. *@
+<div class="segmented intensity-buttons" role="radiogroup" aria-label="@Label">
+    @foreach (var band in Bands)
+    {
+        var current = band;
+        var selected = Value is { } v && Intensity.ToBand(v) == current;
+        <button type="button" class="choice" role="radio" aria-checked="@selected.ToString().ToLowerInvariant()"
+                @onclick="() => SelectAsync(current)">
+            @L[$"Intensity_{current}"]
+        </button>
+    }
+</div>
+
+@code {
+    private static readonly IntensityBand[] Bands = [IntensityBand.Mild, IntensityBand.Moderate, IntensityBand.Severe];
+
+    [Parameter]
+    public int? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<int?> ValueChanged { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    private Task SelectAsync(IntensityBand band)
+    {
+        Value = Value is { } v && Intensity.ToBand(v) == band ? null : Intensity.ToValue(band);
+        return ValueChanged.InvokeAsync(Value);
+    }
+}

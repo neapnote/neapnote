@@ -1,0 +1,173 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:versionCode="1" android:versionName="1.0.0" package="app.neapnote" platformBuildVersionCode="36" platformBuildVersionName="16">
+    
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+    
+  
+  
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    
+  
+  <uses-permission android:name="android.permission.health.READ_SLEEP"/>
+    
+  <uses-permission android:name="android.permission.health.READ_STEPS"/>
+    
+  <uses-permission android:name="android.permission.health.READ_EXERCISE"/>
+    
+  <uses-permission android:name="android.permission.health.READ_DISTANCE"/>
+    
+  <uses-permission android:name="android.permission.health.READ_ELEVATION_GAINED"/>
+    
+  <uses-permission android:name="android.permission.health.READ_FLOORS_CLIMBED"/>
+    
+  <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED"/>
+    
+  <uses-permission android:name="android.permission.health.READ_WHEELCHAIR_PUSHES"/>
+    
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE"/>
+    
+  <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE"/>
+    
+  <uses-permission android:name="android.permission.health.READ_HEART_RATE_VARIABILITY"/>
+    
+  <uses-permission android:name="android.permission.health.READ_NUTRITION"/>
+    
+  <uses-permission android:name="android.permission.health.READ_HYDRATION"/>
+    
+  
+  <queries>
+        
+    <intent>
+            
+      <action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/>
+            
+      <category android:name="android.intent.category.HEALTH_PERMISSIONS"/>
+          
+    </intent>
+        
+    <intent>
+            
+      <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/>
+          
+    </intent>
+      
+  </queries>
+    
+  <permission android:name="app.neapnote.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="0x00000002"/>
+    
+  <uses-permission android:name="app.neapnote.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    
+  <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/data_extraction_rules" android:extractNativeLibs="true" android:fullBackupContent="@xml/full_backup_content" android:icon="@mipmap/neapnote" android:label="neapnote" android:name="crc647b2b561a0f935c4e.MainApplication" android:roundIcon="@mipmap/neapnote_round" android:supportsRtl="true" android:usesCleartextTraffic="false">
+        
+    <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false"/>
+        
+    <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true"/>
+        
+    
+    <provider android:authorities="app.neapnote.share" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
+            
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/share_paths"/>
+          
+    </provider>
+        
+    
+    <activity android:configChanges="0x00000480" android:exported="false" android:name="crc6468b6408a11370c2f.WebAuthenticatorIntermediateActivity"/>
+        
+    <receiver android:enabled="true" android:exported="false" android:label="Essentials Connectivity Broadcast Receiver" android:name="crc64e53d2f592022988e.ConnectivityBroadcastReceiver"/>
+        
+    <activity android:configChanges="0x00000480" android:exported="false" android:name="crc64ba438d8f48cf7e75.IntermediateActivity"/>
+        
+    <receiver android:enabled="true" android:exported="false" android:label="Essentials Battery Broadcast Receiver" android:name="crc640a8d9a12ddbf2cf2.BatteryBroadcastReceiver"/>
+        
+    <receiver android:enabled="true" android:exported="false" android:label="Essentials Energy Saver Broadcast Receiver" android:name="crc640a8d9a12ddbf2cf2.EnergySaverBroadcastReceiver"/>
+        
+    <activity android:configChanges="0x00003fb4" android:exported="true" android:launchMode="2" android:name="app.neapnote.MainActivity" android:theme="@style/Maui.SplashTheme">
+            
+      <intent-filter>
+                
+        <action android:name="android.intent.action.MAIN"/>
+                
+        <category android:name="android.intent.category.LAUNCHER"/>
+              
+      </intent-filter>
+          
+    </activity>
+        
+    <activity-alias android:exported="true" android:name="app.neapnote.ViewPermissionUsageActivity" android:permission="android.permission.START_VIEW_PERMISSION_USAGE" android:targetActivity="app.neapnote.MainActivity">
+            
+      <intent-filter>
+                
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/>
+                
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS"/>
+              
+      </intent-filter>
+          
+    </activity-alias>
+        
+    <receiver android:exported="false" android:name="app.neapnote.ReminderAlarmReceiver"/>
+        
+    <receiver android:enabled="false" android:exported="false" android:name="app.neapnote.ReminderRescheduleReceiver">
+            
+      <intent-filter>
+                
+        <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                
+        <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+                
+        <action android:name="android.intent.action.TIME_SET"/>
+              
+      </intent-filter>
+          
+    </receiver>
+        
+    <provider android:authorities="app.neapnote.mono.MonoRuntimeProvider.__mono_init__" android:exported="false" android:initOrder="1999999999" android:name="mono.MonoRuntimeProvider"/>
+        
+    <provider android:authorities="app.neapnote.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider" tools:node="merge">
+            
+      <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+            
+      <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+            
+      <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
+          
+    </provider>
+        
+    <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP">
+            
+      <intent-filter>
+                
+        <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+              
+      </intent-filter>
+            
+      <intent-filter>
+                
+        <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+              
+      </intent-filter>
+            
+      <intent-filter>
+                
+        <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+              
+      </intent-filter>
+            
+      <intent-filter>
+                
+        <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+              
+      </intent-filter>
+          
+    </receiver>
+        
+    <uses-library android:name="androidx.window.extensions" android:required="false"/>
+        
+    <uses-library android:name="androidx.window.sidecar" android:required="false"/>
+      
+  </application>
+  
+</manifest>

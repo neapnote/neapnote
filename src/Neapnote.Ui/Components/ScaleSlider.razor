@@ -1,0 +1,93 @@
+@* A slider that starts "not recorded" (shows –) until it is used; Clear removes the value again.
+   Touch goes to the surface (rangegesture.js): only a tap or a horizontal drag sets a value, scrolling never does.
+   Minus and plus are for the fine adjustment and lie over the ends of the surface; they and Clear show once there is a
+   value. The scale inside the surface never changes its size, so a drag on an empty slider does not jump. *@
+<div class="scale-slider @(Value is null ? "scale-slider--unset" : null)">
+    <div class="scale-slider__head">
+        <label class="scale-slider__label" for="@_id" data-help="@Help">@Label</label>
+        @if (Clearable)
+        {
+            <button type="button" class="icon-button scale-slider__reset" disabled="@(Value is null)" aria-label="@L["Common_Reset"]"
+                    @onclick="ResetAsync">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        }
+    </div>
+    <div class="scale-slider__row">
+        <button type="button" class="icon-button scale-slider__step scale-slider__step--down" data-haptic="tick"
+                disabled="@(Value is null || Value <= Min)" aria-label="@L["Number_Decrease", Label]" @onclick="DecreaseAsync">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+        </button>
+        <div class="pill-slider @(Value is null ? "pill-slider--unset" : null)" data-range-gesture
+             style="--pct: @Percent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)%">
+            <div class="pill-slider__scale" data-range-scale>
+                <div class="pill-slider__track">
+                    <span class="pill-slider__fill" aria-hidden="true"><span class="pill-slider__fill-value">@Display</span><span class="pill-slider__grip"></span></span>
+                    <output for="@_id" class="pill-slider__value">@Display</output>
+                </div>
+            </div>
+            <input id="@_id" type="range" min="@Min" max="@Max" step="@Step" value="@(Value ?? Min)"
+                   aria-valuetext="@(Value is null ? L["Common_NotSet"].Value : Display)"
+                   @oninput="OnInputAsync" />
+        </div>
+        <button type="button" class="icon-button scale-slider__step scale-slider__step--up" data-haptic="tick"
+                disabled="@(Value is null || Value >= Max)" aria-label="@L["Number_Increase", Label]" @onclick="IncreaseAsync">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+    </div>
+</div>
+
+@code {
+    private readonly string _id = "slider-" + Guid.NewGuid().ToString("N");
+
+    [Parameter]
+    public int? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<int?> ValueChanged { get; set; }
+
+    /// <summary>Help key of the field; a long press on the label explains it.</summary>
+    [Parameter]
+    public string? Help { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    [Parameter]
+    public int Min { get; set; } = ValueRanges.Scale.Min;
+
+    [Parameter]
+    public int Max { get; set; } = ValueRanges.Scale.Max;
+
+    [Parameter]
+    public int Step { get; set; } = 1;
+
+    /// <summary>Whether the value alone can be removed. Off where the entry itself is removed beside it (SelectedItem).</summary>
+    [Parameter]
+    public bool Clearable { get; set; } = true;
+
+    /// <summary>Text for a value, e.g. "7 h 30 min". Defaults to the number.</summary>
+    [Parameter]
+    public Func<int, string>? Format { get; set; }
+
+    private double Percent => Value is { } v && Max > Min ? Math.Clamp((v - Min) * 100.0 / (Max - Min), 0, 100) : 0;
+
+    private string Display => Value is { } v ? Format?.Invoke(v) ?? v.ToString(UiCulture) : "–";
+
+    private Task OnInputAsync(ChangeEventArgs e) =>
+        int.TryParse(e.Value?.ToString(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var v)
+            ? SetAsync(Math.Clamp(v, Min, Max))
+            : Task.CompletedTask;
+
+    private Task DecreaseAsync() => Value is { } v ? SetAsync(ScaleStep.Down(v, Min, Max, Step)) : Task.CompletedTask;
+
+    private Task IncreaseAsync() => Value is { } v && v < Max ? SetAsync(ScaleStep.Up(v, Min, Max, Step)) : Task.CompletedTask;
+
+    private Task ResetAsync() => SetAsync(null);
+
+    private Task SetAsync(int? value)
+    {
+        Value = value;
+        return ValueChanged.InvokeAsync(value);
+    }
+}

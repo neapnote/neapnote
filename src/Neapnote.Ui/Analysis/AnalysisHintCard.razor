@@ -1,0 +1,131 @@
+@using Neapnote.Core.Analysis
+@* One hint: title in name form, strength as a text chip, a dot per crash (filled: with the
+   condition before), the observation with its threshold, the basis and the invitation to check for oneself. The
+   details stay folded: the descriptive day view, the usual lag and, for a quarter, the means per lag, and one button per feature to hide it.
+   In the report (Report) the card is printed: no self-check (the section says it once), no details, and the basis
+   names the months analysed instead of the strength. *@
+<article class="card hint" tabindex="-1" @ref="_card">
+    <div class="hint__head">
+        <h2 class="hint__title">@Text.Title(Hint)</h2>
+        <StrengthChip Strength="Hint.Strength" Text="Text" />
+    </div>
+    <ol class="hint__dots" aria-hidden="true">
+        @for (var i = 0; i < Hint.CrashesKnown; i++)
+        {
+            <li class="@(i < Hint.CrashesWith ? "with" : null)"></li>
+        }
+    </ol>
+    <p class="hint__observation">@Text.Observation(Hint)</p>
+    @if (Report)
+    {
+        <p class="hint__basis">@Text.ReportBasis(Hint, UsableDays, AnalysedFrom, AnalysedTo)</p>
+    }
+    else
+    {
+        <p class="hint__basis">@Text.Basis(Hint, UsableDays)</p>
+        <p class="hint__self">@L["Analysis_SelfCheck"]</p>
+        <button type="button" class="button button--quiet hint__toggle" aria-expanded="@(_open ? "true" : "false")"
+                aria-controls="@_detailsId" @onclick="() => _open = !_open">
+            @L["Analysis_Details"]
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+        if (_open)
+        {
+            <div class="hint__details" id="@_detailsId">
+                <p>@string.Join(" ", Text.DayView(Hint))</p>
+                <p>@Text.TypicalLag(Hint)</p>
+                @if (Hint.Lags.Count > 0)
+                {
+                    <h3>@L["Analysis_DescriptiveOnly"]</h3>
+                    <table class="lag-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">@L["Analysis_LagHeadBefore"]</th>
+                                <th scope="col">@L["Analysis_LagHeadMean"]</th>
+                                <th scope="col">@L["Analysis_LagHeadOther"]</th>
+                                <th scope="col">@L["Analysis_LagHeadD"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var lag in Hint.Lags)
+                            {
+                                <tr>
+                                    <th scope="row">@Text.LagDay(lag.Lag)</th>
+                                    <td>@Text.Mean(Hint.First.Feature, lag.MeanBefore)</td>
+                                    <td>@Text.Mean(Hint.First.Feature, lag.MeanOther)</td>
+                                    <td>@Text.EffectSize(lag.CohensD)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                @if (OnHide.HasDelegate)
+                {
+                    <div class="hint__hide">
+                        <p>@L["Analysis_NotRelevant"]</p>
+                        @foreach (var feature in Features)
+                        {
+                            <button type="button" class="button button--quiet hide-button" @onclick="() => OnHide.InvokeAsync(feature.Key)">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18" /><path d="M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.7 7.8C4 9.5 2 12 2 12s3.5 6 10 6a9.8 9.8 0 0 0 4-.9" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>
+                                <span>@Text.HideLabel(Text.InlineNameOrUnnamed(feature))</span>
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    }
+</article>
+
+@code {
+    private readonly string _detailsId = "hint-details-" + Guid.NewGuid().ToString("N");
+    private bool _open;
+    private ElementReference _card;
+
+    [Parameter, EditorRequired]
+    public AnalysisHint Hint { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+
+    [Parameter]
+    public int UsableDays { get; set; }
+
+    /// <summary>Prints the card for the report: basis with the months analysed, no self-check, no details.</summary>
+    [Parameter]
+    public bool Report { get; set; }
+
+    /// <summary>The first analysed day (report only).</summary>
+    [Parameter]
+    public DateOnly AnalysedFrom { get; set; }
+
+    /// <summary>The last analysed day, today (report only).</summary>
+    [Parameter]
+    public DateOnly AnalysedTo { get; set; }
+
+    /// <summary>Hides a feature of this hint (its key); without it the card offers no hiding (the report).</summary>
+    [Parameter]
+    public EventCallback<string> OnHide { get; set; }
+
+    /// <summary>
+    /// A new number asks the card to take the focus after it rendered (after "Undo", tabindex -1). The
+    /// card focuses its own element, so the reference is always the one in the page.
+    /// </summary>
+    [Parameter]
+    public int FocusRequest { get; set; }
+
+    private int _focused;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (FocusRequest != 0 && FocusRequest != _focused)
+        {
+            _focused = FocusRequest;
+            await FocusSafely.FocusAsync(_card);
+        }
+    }
+
+    /// <summary>The features of the hint: one, or both halves of a pair.</summary>
+    private IEnumerable<AnalysisFeature> Features =>
+        Hint.Second is { } second ? [Hint.First.Feature, second.Feature] : [Hint.First.Feature];
+}

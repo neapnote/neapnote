@@ -1,0 +1,54 @@
+@using System.Globalization
+@using Neapnote.Core.Platform
+@inject ITimePickerService Picker
+@inject IClock Clock
+@* One clock time: a button that opens the platform's clock dialog, or a plain time input where there is none. An
+   input that is emptied or incomplete reports null; the dialog reports only a chosen time, Cancel changes nothing. *@
+@if (Picker.IsAvailable)
+{
+    <button type="button" id="@Id" data-haptic="off" class="@Class @(Value is null ? "time-input--unset" : null)" aria-label="@AriaLabel" aria-haspopup="dialog"
+            aria-invalid="@(Invalid ? "true" : null)" @onclick="PickAsync">@(Value is { } value ? value.ToString("HH:mm", CultureInfo.InvariantCulture) : "–")</button>
+}
+else
+{
+    <input id="@Id" type="time" data-haptic="off" class="@Class" aria-label="@AriaLabel" value="@(Value?.ToString("HH:mm", CultureInfo.InvariantCulture))"
+           aria-invalid="@(Invalid ? "true" : null)" @onchange="OnChangedAsync" @onblur="OnBlur" />
+}
+
+@code {
+    [Parameter]
+    public TimeOnly? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<TimeOnly?> ValueChanged { get; set; }
+
+    [Parameter]
+    public string? Id { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter]
+    public string? AriaLabel { get; set; }
+
+    [Parameter]
+    public bool Invalid { get; set; }
+
+    [Parameter]
+    public EventCallback OnBlur { get; set; }
+
+    private async Task PickAsync()
+    {
+        var initial = Value ?? TimeOnly.FromDateTime(TimeZoneInfo.ConvertTime(Clock.UtcNow, Clock.LocalTimeZone).DateTime);
+        if (await Picker.PickAsync(initial) is { } time)
+        {
+            await ValueChanged.InvokeAsync(time);
+        }
+    }
+
+    private Task OnChangedAsync(ChangeEventArgs e) =>
+        ValueChanged.InvokeAsync(
+            TimeOnly.TryParseExact(e.Value?.ToString(), ["HH:mm", "HH:mm:ss"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var time)
+                ? new TimeOnly(time.Hour, time.Minute)
+                : null);
+}

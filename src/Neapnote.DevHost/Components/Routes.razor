@@ -1,0 +1,8 @@
+﻿<Neapnote.Ui.Layout.StartupGate>
+<Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(Neapnote.Ui.Pages.Home).Assembly, typeof(Neapnote.DevTools.Seed.SeedWriter).Assembly }">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(Neapnote.Ui.Layout.ShellLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+</Router>
+</Neapnote.Ui.Layout.StartupGate>

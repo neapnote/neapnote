@@ -1,0 +1,476 @@
+@using Neapnote.Core.Entries
+@using Neapnote.Core.Platform
+@inject IJSRuntime Js
+@inject CrashState State
+@inject PendingSaves Pending
+@inject CrashText Text
+@inject IClock Clock
+@* Bottom sheet to add or correct a crash. An existing crash saves every valid change: choices at once, typed text
+   after a pause or when the field loses focus. Refused times show the reason under the field and are not saved, but
+   severity and text are saved with the stored times; the close button then says that it drops the refused times. A
+   new crash is checked at every change and stored with "Add", which stays disabled while a reason stands against it;
+   opening and closing the sheet never creates one. The times are kept as instants: a time that occurs
+   twice on the day the clocks go back stays what it was until the person changes that field. *@
+<dialog class="sheet" @ref="_dialog" aria-labelledby="@_titleId" @onclick="CloseAsync" @onclose="OnClosedByBrowser">
+    <div class="sheet__body crash-editor" @onclick:stopPropagation>
+        <h2 id="@_titleId">@(Request.Id is null ? L["Crash_NewTitle"] : L["Crash_EditTitle"])</h2>
+
+        @if (_loaded)
+        {
+            <div class="crash-editor__times">
+                <DateTimeField Label="@L["Crash_StartUtc"]" Value="ToLocal(_startUtc)" ValueChanged="OnStartChangedAsync"
+                               OnNow="OnStartNowAsync" Max="Clock.Today" Error="@_startError" />
+                <DateTimeField Label="@L["Crash_EndUtc"]" Value="ToLocal(_endUtc)" ValueChanged="OnEndChangedAsync"
+                               OnNow="OnEndNowAsync" AllowClear="true" Max="Clock.Today" Error="@_endError" />
+            </div>
+
+            <div class="crash-editor__field">
+                <span class="field__label">@L["Crash_Severity"]</span>
+                <IntensityButtons Label="@L["Crash_Severity"]" Value="_severity" ValueChanged="OnSeverityChangedAsync" />
+            </div>
+
+            <TextField Label="@L["Crash_SuspectedTrigger"]" MaxLength="TextLimits.Short" Multiline="true"
+                       Value="@_text" ValueChanged="OnTextChanged" OnBlur="FlushAsync" />
+        }
+
+        @if (_error is not null)
+        {
+            <p class="field-error" role="alert">@_error</p>
+        }
+
+        @if (!_loaded)
+        {
+            <div class="crash-editor__actions">
+                <button type="button" class="button button--primary" @onclick="CloseAsync">@L["Common_Close"]</button>
+            </div>
+        }
+        else if (_confirmDelete)
+        {
+            <div class="crash-editor__confirm" role="alertdialog" aria-label="@L["Crash_DeleteAsk"]">
+                <p>@L["Crash_DeleteAsk"]</p>
+                <button type="button" class="button button--text" @onclick="() => _confirmDelete = false">@L["Crash_Cancel"]</button>
+                <button type="button" class="button button--primary" @onclick="DeleteAsync">@L["Crash_DeleteYes"]</button>
+            </div>
+        }
+        else
+        {
+            <div class="crash-editor__actions">
+                @if (Request.Id is not null)
+                {
+                    <button type="button" class="button button--text" @onclick="() => _confirmDelete = true">@L["Crash_Delete"]</button>
+                    <button type="button" class="button button--primary" @onclick="CloseAsync">@(TimesRefused ? L["Crash_DiscardTimes"] : L["Common_Done"])</button>
+                }
+                else
+                {
+                    <button type="button" class="button button--text" @onclick="CloseAsync">@L["Crash_Cancel"]</button>
+                    <button type="button" class="button button--primary" disabled="@(_adding || _addBlocked)" @onclick="AddAsync">@L["Crash_Add"]</button>
+                }
+            </div>
+        }
+    </div>
+</dialog>
+
+@code {
+    private static readonly TimeSpan TextDelay = TimeSpan.FromMilliseconds(1500);
+
+    private readonly string _titleId = "dlg-" + Guid.NewGuid().ToString("N");
+    private ElementReference _dialog;
+    private IJSObjectReference? _module;
+    private AutosaveSession? _session;
+    private IDisposable? _tracking;
+    private CrashPayload? _stored;
+    private bool _loaded;
+    private bool _closing;
+    private bool _closeRefused;
+    private bool _confirmDelete;
+    private bool _deleted;
+    private bool _adding;
+    private bool _addBlocked;
+    private int _validation;
+    private bool _disposed;
+    private DateTimeOffset? _startUtc;
+    private DateTimeOffset? _endUtc;
+    private int? _severity;
+    private string? _text;
+    private string? _startError;
+    private string? _endError;
+    private string? _error;
+
+    [Parameter, EditorRequired]
+    public CrashEditorRequest Request { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Request.Id is not { } id)
+        {
+            // A crash added for an earlier day begins at noon of that day; the person changes it as needed.
+            _startUtc = LocalTime.ToUtc(Request.Day, new TimeOnly(12, 0), Clock.LocalTimeZone);
+            _loaded = true;
+            await ValidateNewAsync();
+            return;
+        }
+
+        var loaded = await State.LoadAsync(id);
+        switch (loaded.Result)
+        {
+            case CrashResult.Saved:
+                _stored = CrashService.PayloadOf(loaded.Entry!);
+                _startUtc = _stored.StartUtc;
+                _endUtc = _stored.EndUtc;
+                _severity = _stored.Severity;
+                _text = _stored.SuspectedTrigger;
+                _session = new AutosaveSession((payload, _) => SaveDraftAsync(id, (CrashPayload)payload), TextDelay);
+                _tracking = Pending.Track(_session);
+                _loaded = true;
+                break;
+            case CrashResult.StorageFailed:
+                _error = L["CrashError_LoadFailed"];
+                break;
+            default:
+                _closing = true;
+                State.CloseEditor();
+                break;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || _closing)
+        {
+            return;
+        }
+
+        try
+        {
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/dialog.js");
+            await _module.InvokeVoidAsync("open", _dialog);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; nothing left to show.
+        }
+    }
+
+    private bool TimesRefused => _startError is not null || _endError is not null;
+
+    private DateTime? ToLocal(DateTimeOffset? instant) => instant is { } i
+        ? Clock.ToLocalDay(i).ToDateTime(LocalTime.ToLocal(i, Clock.LocalTimeZone))
+        : null;
+
+    private DateTimeOffset ToUtc(DateTime local) =>
+        LocalTime.ToUtc(DateOnly.FromDateTime(local), TimeOnly.FromDateTime(local), Clock.LocalTimeZone);
+
+    private CrashPayload Draft() => new()
+    {
+        StartUtc = _startUtc,
+        EndUtc = _endUtc,
+        Severity = _severity,
+        SuspectedTrigger = _text,
+    };
+
+    private Task OnStartChangedAsync(DateTime? value)
+    {
+        _startUtc = value is { } local ? ToUtc(local) : _startUtc;
+        return SaveNowAsync();
+    }
+
+    private Task OnEndChangedAsync(DateTime? value)
+    {
+        _endUtc = value is { } local ? ToUtc(local) : null;
+        return SaveNowAsync();
+    }
+
+    private Task OnStartNowAsync()
+    {
+        _startUtc = CrashService.ToMinute(Clock.UtcNow);
+        return SaveNowAsync();
+    }
+
+    private Task OnEndNowAsync()
+    {
+        _endUtc = CrashService.ToMinute(Clock.UtcNow);
+        return SaveNowAsync();
+    }
+
+    private Task OnSeverityChangedAsync(int? value)
+    {
+        _severity = value;
+        return SaveNowAsync();
+    }
+
+    private void OnTextChanged(string? value)
+    {
+        _text = value;
+        _session?.Queue(Draft());
+    }
+
+    private Task FlushAsync() => _session?.FlushAsync() ?? Task.CompletedTask;
+
+    private Task SaveNowAsync()
+    {
+        if (_session is null)
+        {
+            return ValidateNewAsync();
+        }
+
+        _session.Queue(Draft());
+        return _session.FlushAsync();
+    }
+
+    /// <summary>Shows at once what stands against a new crash. If reading failed, "Add" stays possible and tries again.</summary>
+    private async Task ValidateNewAsync()
+    {
+        var version = ++_validation;
+        var draft = Draft();
+        var result = await State.ValidateAsync(null, draft);
+        if (version != _validation)
+        {
+            return;
+        }
+
+        ClearErrors();
+        _addBlocked = result.Result is not (CrashResult.Valid or CrashResult.StorageFailed);
+        if (result.Result != CrashResult.Valid)
+        {
+            ShowRefusal(result, draft, null);
+        }
+    }
+
+    /// <summary>Runs in the session, one at a time and with the latest draft, so a late result cannot outdate a newer one.</summary>
+    private async Task SaveDraftAsync(Guid id, CrashPayload draft)
+    {
+        if (_deleted)
+        {
+            return;
+        }
+
+        var result = await State.SaveAsync(id, draft);
+        var refusal = result;
+        if (result.Result == CrashResult.Saved)
+        {
+            _stored = draft;
+        }
+        else if (result.Result is not (CrashResult.StorageFailed or CrashResult.NotFound) && _stored is { } stored)
+        {
+            // Only the times are refused: severity and text are not lost with them.
+            var kept = stored with { Severity = draft.Severity, SuspectedTrigger = draft.SuspectedTrigger };
+            if (kept != stored)
+            {
+                var keptResult = await State.SaveAsync(id, kept);
+                if (keptResult.Result == CrashResult.Saved)
+                {
+                    _stored = kept;
+                }
+                else if (keptResult.Result == CrashResult.StorageFailed)
+                {
+                    refusal = keptResult;
+                }
+            }
+        }
+
+        await ShowAsync(refusal, draft, id);
+        if (refusal.Result == CrashResult.StorageFailed)
+        {
+            throw new IOException("Saving the crash failed.");
+        }
+    }
+
+    private async Task ShowAsync(CrashSaveResult result, CrashPayload draft, Guid? id)
+    {
+        await InvokeAsync(() =>
+        {
+            ClearErrors();
+            if (result.Result != CrashResult.Saved)
+            {
+                ShowRefusal(result, draft, id);
+            }
+
+            if (!_disposed)
+            {
+                StateHasChanged();
+            }
+        });
+    }
+
+    private void ShowRefusal(CrashSaveResult result, CrashPayload draft, Guid? id)
+    {
+        // The reason names the crash it collides with; it sits under the field that lies inside the other crash. A
+        // stored crash also says that its earlier version stays; a new one has none, and "Add" is disabled.
+        var reason = Text.Error(result.Result, result.Conflict);
+        var message = id is null ? reason : $"{reason} {L["CrashError_NotSavedExisting"]}";
+        switch (result.Result)
+        {
+            case CrashResult.StartInFuture:
+                _startError = message;
+                break;
+            case CrashResult.Overlap when StartInside(draft, result.Conflict):
+                _startError = message;
+                break;
+            case CrashResult.Overlap or CrashResult.EndBeforeStart or CrashResult.EndInFuture
+                or CrashResult.LaterCrashExists or CrashResult.AnotherRunning:
+                _endError = message;
+                break;
+            case CrashResult.StorageFailed:
+                _error = Text.Error(result.Result);
+                break;
+            default:
+                _error = message;
+                break;
+        }
+    }
+
+    /// <summary>Whether the beginning of the draft lies within the other crash (otherwise its end does).</summary>
+    private static bool StartInside(CrashPayload draft, Entry? other)
+    {
+        if (other is null || draft.StartUtc is not { } start)
+        {
+            return false;
+        }
+
+        var o = CrashService.PayloadOf(other);
+        return start >= o.StartUtc && start < (o.EndUtc ?? DateTimeOffset.MaxValue);
+    }
+
+    private void ClearErrors()
+    {
+        _startError = null;
+        _endError = null;
+        _error = null;
+    }
+
+    private async Task AddAsync()
+    {
+        if (_adding || _addBlocked)
+        {
+            return;
+        }
+
+        _adding = true;
+        ClearErrors();
+        var draft = Draft();
+        var result = await State.SaveAsync(null, draft);
+        if (result.Result == CrashResult.Saved)
+        {
+            await CloseAsync();
+        }
+        else
+        {
+            _addBlocked = result.Result != CrashResult.StorageFailed;
+            ShowRefusal(result, draft, null);
+        }
+
+        _adding = false;
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (Request.Id is not { } id)
+        {
+            return;
+        }
+
+        _deleted = true;
+        if (await State.DeleteAsync(id))
+        {
+            await CloseAsync();
+            return;
+        }
+
+        _deleted = false;
+        _confirmDelete = false;
+        _error = L["CrashError_DeleteFailed"];
+    }
+
+    /// <summary>
+    /// Saves what still waits. Refused times are dropped by design; if storing failed, the sheet stays open once with
+    /// the reason, and closing again discards the change.
+    /// </summary>
+    private async Task<bool> SaveBeforeClosingAsync()
+    {
+        if (_session is null || _deleted)
+        {
+            return true;
+        }
+
+        await _session.FlushAsync();
+        if (_session.State == AutosaveState.Failed)
+        {
+            await _session.RetryAsync();
+        }
+
+        if (_session.State != AutosaveState.Failed || _closeRefused)
+        {
+            return true;
+        }
+
+        _closeRefused = true;
+        _error = L["CrashError_StorageFailedClose"];
+        return false;
+    }
+
+    private async Task CloseAsync()
+    {
+        if (_closing || !await SaveBeforeClosingAsync())
+        {
+            return;
+        }
+
+        _closing = true;
+        await CallDialogAsync("close");
+        State.CloseEditor();
+    }
+
+    private async Task OnClosedByBrowser()
+    {
+        if (_closing)
+        {
+            return;
+        }
+
+        if (!await SaveBeforeClosingAsync())
+        {
+            await CallDialogAsync("open");
+            return;
+        }
+
+        _closing = true;
+        State.CloseEditor();
+    }
+
+    private async Task CallDialogAsync(string function)
+    {
+        if (_module is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _module.InvokeVoidAsync(function, _dialog);
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        _disposed = true;
+        _tracking?.Dispose();
+        if (_session is not null)
+        {
+            await _session.DisposeAsync();
+        }
+
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+    }
+}

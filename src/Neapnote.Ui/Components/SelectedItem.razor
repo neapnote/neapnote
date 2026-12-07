@@ -1,0 +1,23 @@
+@* A chosen entry of a tag field together with the value that belongs to it (intensity, duration, dose note), so
+   it is clear which value goes with which entry. The × takes the entry out of the selection. *@
+<div class="selected-item" role="group" aria-label="@Name">
+    <div class="selected-item__header">
+        <p class="selected-item__name">@Name</p>
+        <button type="button" class="icon-button icon-button--plain" aria-label="@L["SelectedItem_Remove", Name]"
+                @onclick="OnRemove">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+    </div>
+    @ChildContent
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Name { get; set; } = "";
+
+    [Parameter]
+    public EventCallback OnRemove { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

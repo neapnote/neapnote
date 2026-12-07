@@ -1,0 +1,144 @@
+@using Neapnote.Core.CheckIn
+@inject TagPickerSession Session
+@* Multi-select chips: favorites first, then the rest, then "+ own tag". The parent owns the selection.
+   With a CollapseKey and favorites the rest is folded behind "More (n)"; chips the person selected stay in view.
+   Hidden tags (HiddenOptions) show up only while selected, so they can still be taken out. *@
+<div class="tag-picker">
+    @foreach (var group in Groups())
+    {
+        @if (group.Heading is not null)
+        {
+            <p class="tag-picker__heading muted">@group.Heading</p>
+        }
+        <div class="tag-list" role="group" aria-label="@(group.Heading ?? Label)">
+            @foreach (var tag in group.Tags)
+            {
+                var selected = Selected.Contains(tag.Id);
+                <button type="button" class="tag-chip" data-help="@tag.Help" aria-pressed="@selected.ToString().ToLowerInvariant()"
+                        @onclick="() => OnToggle.InvokeAsync(tag.Id)">@tag.Label</button>
+            }
+        </div>
+    }
+
+    @if (MoreCount > 0)
+    {
+        <button type="button" class="button button--text tag-picker__more" aria-expanded="@Expanded.ToString().ToLowerInvariant()"
+                @onclick="ToggleExpanded">
+            @(Expanded ? L["TagPicker_Less"] : L["TagPicker_More", MoreCount])
+        </button>
+    }
+
+    @if (CreateTag is not null)
+    {
+        <button type="button" class="button button--text tag-picker__add" @onclick="() => _dialogOpen = true">@(AddLabel ?? L["TagPicker_AddOwn"].Value)</button>
+        @if (_dialogOpen)
+        {
+            <TagDialog Title="@L["TagDialog_NewTitle"]" Context="@Label" SaveLabel="@L["TagPicker_Add"]"
+                       Submit="CreateAsync" OnRestore="OnRestore" OnClosed="() => _dialogOpen = false" />
+        }
+    }
+</div>
+
+@code {
+    private readonly HashSet<string> _pinned = [];
+    private bool _dialogOpen;
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    [Parameter]
+    public IReadOnlyList<TagOption> Favorites { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyList<TagOption> Others { get; set; } = [];
+
+    /// <summary>Hidden tags that may be offered; only those that are or were selected while the picker is open are shown.</summary>
+    [Parameter]
+    public IReadOnlyList<TagOption> HiddenOptions { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyCollection<string> Selected { get; set; } = [];
+
+    /// <summary>Identifies the picker in <see cref="TagPickerSession"/>; when omitted, the picker never folds.</summary>
+    [Parameter]
+    public string? CollapseKey { get; set; }
+
+    /// <summary>Raised with the tag id when a chip is tapped, or when a new tag was created.</summary>
+    [Parameter]
+    public EventCallback<string> OnToggle { get; set; }
+
+    /// <summary>Raised with the id of a hidden tag the person asked to show and select again (after typing its name).</summary>
+    [Parameter]
+    public EventCallback<string> OnRestore { get; set; }
+
+    /// <summary>Text of the "add own" button, e.g. "+ Own symptom"; defaults to a general one.</summary>
+    [Parameter]
+    public string? AddLabel { get; set; }
+
+    /// <summary>Creates a custom tag from its label and optional description; when omitted, the "own tag" button is not shown.</summary>
+    [Parameter]
+    public Func<string, string?, Task<AddCustomTagResult>>? CreateTag { get; set; }
+
+    /// <summary>Above this many tags a picker with a <see cref="CollapseKey"/> folds the rest behind "More".</summary>
+    [Parameter]
+    public int FoldAbove { get; set; } = 6;
+
+    private bool Collapsible => CollapseKey is not null && Favorites.Count + Others.Count > FoldAbove;
+
+    private bool Expanded => !Collapsible || Session.IsExpanded(CollapseKey!);
+
+    /// <summary>Tags the person selected since the picker opened keep their place, even when taken out again.</summary>
+    private bool IsPinned(TagOption option) => _pinned.Contains(option.Id);
+
+    /// <summary>Without favorites the first <see cref="FoldAbove"/> tags stay in view; with favorites they are the head.</summary>
+    private bool IsFolded(TagOption option, int index) =>
+        !IsPinned(option) && (Favorites.Count > 0 || index >= FoldAbove);
+
+    private int MoreCount => Collapsible ? Others.Where((o, i) => IsFolded(o, i)).Count() : 0;
+
+    protected override void OnParametersSet()
+    {
+        foreach (var id in Selected)
+        {
+            _pinned.Add(id);
+        }
+    }
+
+    private IEnumerable<(string? Heading, IReadOnlyList<TagOption> Tags)> Groups()
+    {
+        var pinnedHidden = HiddenOptions.Where(IsPinned).ToList();
+        if (Favorites.Count == 0)
+        {
+            var all = Others.Where((o, i) => !Collapsible || Expanded || !IsFolded(o, i)).Concat(pinnedHidden).ToList();
+            if (all.Count > 0)
+            {
+                yield return (null, all);
+            }
+
+            yield break;
+        }
+
+        var head = Favorites.Concat(Collapsible ? Others.Where(IsPinned) : []).Concat(pinnedHidden).ToList();
+        yield return (L["TagPicker_Favorites"].Value, head);
+
+        var rest = !Expanded ? [] : Collapsible ? Others.Where(o => !IsPinned(o)).ToList() : Others;
+        if (rest.Count > 0)
+        {
+            yield return (L["TagPicker_Others"].Value, rest);
+        }
+    }
+
+    private void ToggleExpanded() => Session.SetExpanded(CollapseKey!, !Expanded);
+
+    /// <summary>Creates the tag and selects it; a name that belongs to a hidden tag is reported with that tag's id.</summary>
+    private async Task<CustomTagVerdict> CreateAsync(string label, string? description)
+    {
+        var result = await CreateTag!(label, description);
+        if (result.Tag is { } tag)
+        {
+            await OnToggle.InvokeAsync(tag.Id);
+        }
+
+        return new CustomTagVerdict(result.Check, result.ExistingId);
+    }
+}

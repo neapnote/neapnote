@@ -1,0 +1,265 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@using Neapnote.Core.Modules
+@using Neapnote.Ui.Charts
+@using Microsoft.Extensions.Localization
+@inject IAppSettingsService Settings
+@inject IJSRuntime Js
+@* The charts of one module: every series is a small chart of its own, marker rows below,
+   the values as a table on request. Only values; nothing is rated or explained away. Symptoms offer chips that add the
+   strength of one symptom as a further line (the choice lasts for the visit). Series from Health Connect follow below a
+   divider with the quiet line "From Health Connect", so measured and entered values stay apart. The card root carries what the day ruler
+   (chartruler.js) needs: touching a day in any chart shows that day's values of the whole card in a popup at the finger. *@
+@{
+    _options.Clear();
+    var definition = ModuleCatalog.Get(Data.Module);
+    var headingId = $"history-module-{Data.Module}";
+    var days = Window.To.DayNumber - Window.From.DayNumber + 1;
+    var rows = MarkerViews().ToList();
+    var all = Data.Series.Concat(Data.Module == ModuleId.Symptoms && Chosen is { Stats: not null } ? [Chosen] : []).ToList();
+}
+<section class="card history-module" aria-labelledby="@headingId" @ref="_root" data-ruler data-ruler-from="@Window.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+         data-ruler-days="@days" data-ruler-dates="@Neapnote.Ui.Charts.ChartDates.Days(Window.From, days, Culture)" data-ruler-decimal="@Culture.NumberFormat.NumberDecimalSeparator" data-ruler-group="@Culture.NumberFormat.NumberGroupSeparator" data-ruler-crash="@CrashIndexes(days)" data-ruler-crash-text="@L["History_TableCrash"]"
+         data-ruler-empty-text="@L["History_RulerEmpty"]" data-ruler-yes="@L["History_Yes"]" data-ruler-no="@L["History_No"]">
+    <h3 id="@headingId" data-help="@definition.HelpKey">@L[definition.LabelKey]</h3>
+
+    @if (Data.Module == ModuleId.Symptoms && SymptomTags.Count > 0)
+    {
+        <div class="chips" role="group" aria-label="@L["History_SymptomChoose"]">
+            @foreach (var tag in SymptomTags)
+            {
+                var id = tag;
+                var selected = id == SelectedSymptom;
+                <button type="button" class="chip @(selected ? "chip--selected" : null)" aria-pressed="@(selected ? "true" : "false")"
+                        data-help="@Tag(ModuleId.Symptoms, "items", ModuleCatalog.SymptomTags, id)?.Help"
+                        @onclick="() => SymptomSelected.InvokeAsync(selected ? null : id)">@TagLabel(ModuleId.Symptoms, "items", ModuleCatalog.SymptomTags, id)</button>
+            }
+        </div>
+    }
+
+    @foreach (var series in all)
+    {
+        var title = HistoryText.Title(SeriesLabel(series), series, L);
+        var summary = HistoryText.Summary(series, Culture, L);
+        var facts = HistoryText.Facts(series, Culture, L);
+        var ruler = new ChartRulerInfo(SeriesLabel(series), UnitOf(series), NoteTexts(series));
+        var help = IsChosen(series) ? Tag(ModuleId.Symptoms, "items", ModuleCatalog.SymptomTags, SelectedSymptom!)?.Help : series.HelpKey;
+        if (series.Kind == SeriesKind.Line)
+        {
+            <LineChart Series="series" Title="@title" Summary="@summary" Facts="facts" Help="@help" Ruler="ruler" Bands="Bands" Culture="Culture" />
+        }
+        else
+        {
+            <BarChart Series="series" Title="@title" Summary="@summary" Facts="facts" Help="@help" Ruler="ruler" Bands="Bands" Culture="Culture" />
+        }
+    }
+
+    @if (Data.Module == ModuleId.Symptoms && SelectedSymptom is not null && Chosen is { Stats: null })
+    {
+        <p class="muted">@L["History_SymptomNoValues"]</p>
+    }
+
+    @if (rows.Count > 0)
+    {
+        <MarkerRows Rows="rows" Days="days" Bands="Bands" MoreText="@L["History_More"].Value" LessText="@L["History_Fewer"].Value"
+                    HollowHint="@L[days > 30 ? "History_SmallDotHint" : "History_HollowHint"].Value" DotHint="@L["History_DotHint"].Value" />
+    }
+
+    @if (Data.Health.Count > 0)
+    {
+        <div class="history-health" role="group" aria-labelledby="@headingId-health">
+            <p class="history-health__title" id="@headingId-health">@L["History_HealthSection"]</p>
+            <HealthSeriesCharts Series="Data.Health" Bands="Bands" Culture="Culture" />
+        </div>
+    }
+
+    <button type="button" class="button button--quiet history-module__table-toggle" aria-expanded="@(_tableOpen ? "true" : "false")"
+            @onclick="() => _tableOpen = !_tableOpen">@L[_tableOpen ? "History_TableHide" : "History_TableShow"]</button>
+    @if (_tableOpen)
+    {
+        <ValueTable Caption="@L["History_TableCaption", L[definition.LabelKey].Value].Value" DayHeader="@L["History_TableDay"].Value"
+                    CrashText="@L["History_TableCrash"].Value" From="Window.From" Days="days" Culture="Culture"
+                    Columns="Columns(all, rows, Data.Health)" CrashDays="CrashDays" />
+    }
+    <div class="ruler-pop" hidden aria-hidden="true"></div>
+</section>
+
+@code {
+    private bool _tableOpen;
+    private ElementReference _root;
+    private IJSObjectReference? _module;
+    private readonly Dictionary<string, Dictionary<string, TagOption>> _options = [];
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Neapnote.Ui/js/chartruler.js");
+            await _module.InvokeVoidAsync("attach", _root);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone; nothing left to show.
+        }
+    }
+
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("detach", _root);
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+    }
+
+    [Parameter, EditorRequired]
+    public ModuleSeries Data { get; set; } = default!;
+
+    /// <summary>The period shown, up to today.</summary>
+    [Parameter, EditorRequired]
+    public HistoryWindow Window { get; set; } = default!;
+
+    [Parameter]
+    public IReadOnlyList<ChartBand> Bands { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlySet<DateOnly> CrashDays { get; set; } = new HashSet<DateOnly>();
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+
+    /// <summary>The symptoms recorded in the period (chips); only used by the Symptoms card.</summary>
+    [Parameter]
+    public IReadOnlyList<string> SymptomTags { get; set; } = [];
+
+    [Parameter]
+    public string? SelectedSymptom { get; set; }
+
+    /// <summary>The line of the chosen symptom, or null while none is chosen.</summary>
+    [Parameter]
+    public ChartSeries? Chosen { get; set; }
+
+    [Parameter]
+    public EventCallback<string?> SymptomSelected { get; set; }
+
+    // Names come from the full list of tags, so hidden tags keep their name; an id without a tag (for example after a
+    // restore) gets a neutral text. The list is built once per field and render.
+    private TagOption? Tag(ModuleId module, string fieldKey, IReadOnlyList<CatalogItem> catalog, string id)
+    {
+        var key = $"{module}.{fieldKey}";
+        if (!_options.TryGetValue(key, out var options))
+        {
+            _options[key] = options = TagOptions.Build(Settings.Current, L, module, fieldKey, catalog);
+        }
+
+        return options.GetValueOrDefault(id);
+    }
+
+    private string TagLabel(ModuleId module, string fieldKey, IReadOnlyList<CatalogItem> catalog, string id) =>
+        Tag(module, fieldKey, catalog, id)?.Label ?? L["History_UnknownTag"].Value;
+
+    private static bool IsChosen(ChartSeries series) => series.Key.StartsWith("Symptoms.chosen.", StringComparison.Ordinal);
+
+    private string? UnitOf(ChartSeries series) => series.Unit switch
+    {
+        SeriesUnit.Hours => L["History_UnitShortHours"].Value,
+        SeriesUnit.Minutes => L["History_UnitShortMinutes"].Value,
+        SeriesUnit.Liters => L["History_UnitShortLiters"].Value,
+        _ => null,
+    };
+
+    /// <summary>The indexes of the crash days in the period, for the ruler.</summary>
+    private string CrashIndexes(int days) =>
+        string.Join(',', Enumerable.Range(0, days).Where(i => CrashDays.Contains(Window.From.AddDays(i))));
+
+    /// <summary>The note of each day as text ("Brain fog, Fatigue"), or null for a series without notes.</summary>
+    private IReadOnlyList<string>? NoteTexts(ChartSeries series) =>
+        series.Notes is null
+            ? null
+            : [.. series.Notes.Select(day => string.Join(", ", day.Select(id => NoteLabel(series.NoteKind, id))))];
+
+    private string NoteLabel(SeriesNoteKind kind, string id) => kind switch
+    {
+        SeriesNoteKind.SymptomTag => TagLabel(ModuleId.Symptoms, "items", ModuleCatalog.SymptomTags, id),
+        SeriesNoteKind.BodyRegion => BodyRegions.All.FirstOrDefault(r => r.Id == id) is { } region
+            ? L[region.LabelKey].Value
+            : L["History_UnknownTag"].Value,
+        _ => id,
+    };
+
+    private IEnumerable<MarkerRowView> MarkerViews()
+    {
+        foreach (var row in Data.Markers)
+        {
+            var option = row.TagId is null ? null : Tag(row.Module, row.FieldKey, CatalogOf(row), row.TagId);
+            var label = row.TagId is null ? FieldLabel(row) : option?.Label ?? L["History_UnknownTag"].Value;
+            var help = row.TagId is null ? FieldHelp(row) : option?.Help;
+            var yes = row.Marks.Count(m => m == Mark.Yes);
+            var no = row.Marks.Count(m => m == Mark.No);
+            var summary = no > 0
+                ? L["History_MarkerSummaryYesNo", label, yes, no, row.Days].Value
+                : L["History_MarkerSummary", label, yes, row.Days].Value;
+            yield return new MarkerRowView(label, row.Marks, summary, help, YesNo: row.TagId is null && row.Module != ModuleId.Note, Notes: row.Notes);
+        }
+    }
+
+    private string FieldLabel(MarkerRow row) => row.Module == ModuleId.Note
+        ? L["History_NotePresent"].Value
+        : L[$"{row.Module}_{char.ToUpperInvariant(row.FieldKey[0])}{row.FieldKey[1..]}"].Value;
+
+    private static string? FieldHelp(MarkerRow row) =>
+        ModuleCatalog.Get(row.Module).Fields.SelectMany(f => f.SubFields.Prepend(f)).FirstOrDefault(f => f.Key == row.FieldKey && f.HasHelp)?.HelpKey;
+
+    private static IReadOnlyList<CatalogItem> CatalogOf(MarkerRow row) =>
+        ModuleCatalog.Get(row.Module).Fields.SelectMany(f => f.SubFields.Prepend(f)).FirstOrDefault(f => f.Key == row.FieldKey)?.Options ?? [];
+
+    private IReadOnlyList<TableColumn> Columns(IReadOnlyList<ChartSeries> series, IReadOnlyList<MarkerRowView> rows,
+        IReadOnlyList<ChartSeries> health) =>
+    [
+        .. series.SelectMany(s => ColumnsOf(s)),
+        .. rows.Select(r => new TableColumn(
+            r.Label,
+            [.. r.Marks.Select(m => m switch { Mark.Yes => L["History_Yes"].Value, Mark.No => L["History_No"].Value, _ => "–" })])),
+        .. HealthColumns(health, Culture, L),
+    ];
+
+    /// <summary>The Health Connect series as table columns, named "… (Health Connect)"; sleep adds its stages.</summary>
+    internal static IEnumerable<TableColumn> HealthColumns(IReadOnlyList<ChartSeries> health, CultureInfo culture,
+        IStringLocalizer<Neapnote.Ui.Resources.Strings> l)
+    {
+        foreach (var s in health)
+        {
+            yield return new TableColumn(HistoryText.HealthLabel(s, l), [.. s.Values.Select(v => HistoryText.Cell(v, s.Unit, culture, l))]);
+            if (HistoryText.StageNotes(s, l) is { } stages && stages.Any(n => n.Length > 0))
+            {
+                yield return new TableColumn(l["History_TableStages"].Value, [.. stages.Select(n => n.Length > 0 ? n : "–")]);
+            }
+        }
+    }
+
+    // A series with notes gets a second column that names what the value belongs to ("Which").
+    private IEnumerable<TableColumn> ColumnsOf(ChartSeries s)
+    {
+        yield return new TableColumn(HistoryText.Title(SeriesLabel(s), s, L), [.. s.Values.Select(v => HistoryText.Cell(v, s.Unit, Culture, L))]);
+        if (NoteTexts(s) is { } notes)
+        {
+            yield return new TableColumn(L["History_TableWhich"].Value, [.. notes.Select(n => n.Length > 0 ? n : "–")]);
+        }
+    }
+
+    private string SeriesLabel(ChartSeries series) =>
+        IsChosen(series)
+            ? L[series.LabelKey, TagLabel(ModuleId.Symptoms, "items", ModuleCatalog.SymptomTags, SelectedSymptom!)].Value
+            : L[series.LabelKey].Value;
+}

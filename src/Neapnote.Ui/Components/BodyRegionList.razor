@@ -1,0 +1,54 @@
+@* The regions as a list, the accessible way to the same choices as the body map. One row per
+   body part; left and right are two buttons, so 27 regions fit in 17 rows. The parent owns the selection. *@
+<div class="region-list">
+    @foreach (var group in BodyRegions.All.GroupBy(r => r.Group))
+    {
+        var headingId = $"{_id}-{group.Key}";
+        <p class="region-list__heading muted" id="@headingId">@L[$"BodyRegionGroup_{group.Key}"]</p>
+        <ul class="region-list__rows" aria-labelledby="@headingId">
+            @foreach (var part in group.GroupBy(r => r.Part))
+            {
+                var regions = part.ToList();
+                <li class="region-list__row">
+                    @if (regions is [var single])
+                    {
+                        @Button(single, L[single.LabelKey], "region-list__button--wide")
+                    }
+                    else
+                    {
+                        <span class="region-list__part" aria-hidden="true">@L[$"BodyPart_{Pascal(part.Key)}"]</span>
+                        <span class="region-list__sides">
+                            @foreach (var region in regions)
+                            {
+                                @Button(region, L[$"BodySide_{region.Side}"], null)
+                            }
+                        </span>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+@code {
+    private readonly string _id = "regions-" + Guid.NewGuid().ToString("N");
+
+    [Parameter]
+    public IReadOnlyCollection<string> Selected { get; set; } = [];
+
+    /// <summary>The regions being edited together.</summary>
+    [Parameter]
+    public IReadOnlyCollection<string> SelectedRegionIds { get; set; } = [];
+
+    [Parameter]
+    public EventCallback<string> OnRegionTap { get; set; }
+
+    private static string Pascal(string camel) => char.ToUpperInvariant(camel[0]) + camel[1..];
+
+    // The visible text of a side button is just "left"/"right"; its accessible name is the full region label.
+    private RenderFragment Button(BodyRegion region, string text, string? modifier) =>
+        @<button type="button" class="tag-chip region-list__button @modifier" data-region="@region.Id"
+                 aria-label="@L[region.LabelKey]" aria-pressed="@Selected.Contains(region.Id).ToString().ToLowerInvariant()"
+                 aria-current="@(SelectedRegionIds.Contains(region.Id) ? "true" : null)"
+                 @onclick="() => OnRegionTap.InvokeAsync(region.Id)">@text</button>;
+}

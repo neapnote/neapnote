@@ -1,0 +1,76 @@
+@using System.Globalization
+@using Neapnote.Core.Analysis
+@using Neapnote.Core.Entries
+@using Neapnote.Core.Report
+@using Neapnote.Ui.Analysis
+@inject CrashText CrashTexts
+@* The crash reviews of the crashes that began in the period: what they compare and the self-check
+   once at the top, with the legend of dots and strips; then each review as one block, the crash in the left column
+   (the date breaks only before "–", the severity on its own line). No forced page break before the section. *@
+@{
+    var byDay = Data.Window.Spans(Data.Now, Data.Zone).ToLookup(c => c.Span.FirstDay);
+}
+<div class="report-block report-block--head">
+    <h2 class="report-section">@L["Report_Reviews"]</h2>
+    <p class="report-intro">@L["Report_ReviewsIntro", $"{ReportDates.Short(Data.From, Culture)} – {ReportDates.ShortWithYear(Data.To, Culture)}", AnalysisRules.WindowDays, AnalysisRules.ReviewBaselineDays]</p>
+    <p class="report-intro">@L["Report_ReviewsSelfCheck"]</p>
+    <p class="report-intro report-review-legend">
+        @L["Report_LegendDots"]
+        <span class="daydots" aria-hidden="true"><i class="with"></i></span>@L["Report_LegendYes"]
+        <span class="daydots" aria-hidden="true"><i></i></span>@L["Report_LegendNo"]
+        <span class="daydots" aria-hidden="true"><i class="none"></i></span>@L["Report_LegendNone"].
+        @L["Report_LegendStrip"]
+        <span class="report-review-legend__band" aria-hidden="true"></span>@L["Report_LegendBand"],
+        <span class="report-review-legend__mean" aria-hidden="true"></span>@L["Report_LegendMean"],
+        <span class="report-review-legend__dot" aria-hidden="true"></span>@L["Report_LegendWindow"].
+    </p>
+</div>
+@foreach (var review in Data.Reviews)
+{
+    <div class="report-block report-review" @key="review.StartDay">
+        <div class="report-review__date">
+            @foreach (var crash in byDay[review.StartDay])
+            {
+                <p>@Dates(crash.Crash)@if (Severity(crash.Crash) is { } severity)
+                    {
+                        <br />@severity
+                    }</p>
+            }
+        </div>
+        <CrashReviewView Review="review" Text="Text" Report="true" />
+    </div>
+}
+
+@code {
+    private const char NonBreakingSpace = ' ';
+
+    [Parameter, EditorRequired]
+    public ReportData Data { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+
+    /// <summary>
+    /// "26. Okt. 23:30" ⏎ "– 27. Okt. 02:15": a date never breaks inside, only before the dash; around a running crash's
+    /// date ("seit …, läuft", "desde …, en curso") the words may wrap.
+    /// </summary>
+    private RenderFragment Dates(Entry crash) => __builder =>
+    {
+        var parts = CrashTexts.Describe(crash, noBreakInDates: true).Split(" – ");
+        for (var i = 0; i < parts.Length; i++)
+        {
+            if (i > 0)
+            {
+                <br />
+                @($"–{NonBreakingSpace}")
+            }
+            @parts[i]
+        }
+    };
+
+    private string? Severity(Entry crash) =>
+        CrashService.PayloadOf(crash).Severity is { } severity ? L[$"Intensity_{Intensity.ToBand(severity)}"].Value : null;
+}

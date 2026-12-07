@@ -1,0 +1,84 @@
+@using Neapnote.Core.Platform
+@implements IDisposable
+@inject CrashState State
+@inject CrashText Text
+@inject IAppSettingsService Settings
+@inject IClock Clock
+@* The running crash on every main screen, in one centered line: it ends with one tap. After ending, an optional
+   question for the severity (and a correction of the end) stays until the person navigates. Hidden while the module
+   is off; the crash stays stored. *@
+@if (Settings.Current.EnabledModules.Any(m => m.Module == ModuleId.Crash))
+{
+    if (State.Running is { } running)
+    {
+        <aside class="crash-banner" role="status" data-tour-cover>
+            <div class="crash-banner__row">
+                <span class="crash-banner__text">@Text.Since(running)</span>
+                <button type="button" class="button button--primary" disabled="@_busy" @onclick="() => EndAsync(running.Id)">@L["Crash_EndShort"]</button>
+            </div>
+            @if (CrashText.IsLong(running, Clock.UtcNow))
+            {
+                <p class="crash-banner__hint">@L["Crash_StillRunning"]</p>
+            }
+            @if (_error is { } error)
+            {
+                <p class="field-error" role="alert">@Text.Error(error)</p>
+            }
+        </aside>
+    }
+    else if (State.JustEnded is { } ended)
+    {
+        <aside class="crash-banner crash-banner--ended" data-tour-cover>
+            <p class="crash-banner__text">@L["Crash_HowSevere"]</p>
+            <IntensityButtons Label="@L["Crash_Severity"]" Value="CrashService.PayloadOf(ended).Severity"
+                              ValueChanged="SetSeverityAsync" />
+            @if (_error is { } error)
+            {
+                <p class="field-error" role="alert">@Text.Error(error)</p>
+            }
+            <div class="crash-banner__row">
+                <button type="button" class="button button--text" @onclick="() => State.OpenEditor(ended.Id, Clock.Today())">@L["Crash_ChangeEnd"]</button>
+                <button type="button" class="button button--text" @onclick="State.DismissPrompt">@L["Common_Done"]</button>
+            </div>
+        </aside>
+    }
+}
+
+@code {
+    private bool _busy;
+    // The result, not the text: the message follows a language change while it is shown.
+    private CrashResult? _error;
+
+    protected override void OnInitialized() => State.Changed += OnChanged;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            State.Changed -= OnChanged;
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private async Task SetSeverityAsync(int? severity)
+    {
+        var result = await State.SetSeverityAsync(severity);
+        _error = result.Result == CrashResult.Saved ? null : result.Result;
+    }
+
+    private async Task EndAsync(Guid id)
+    {
+        if (_busy)
+        {
+            return;
+        }
+
+        _busy = true;
+        var result = await State.EndAsync(id);
+        _error = result.Result == CrashResult.Saved ? null : result.Result;
+        _busy = false;
+    }
+}

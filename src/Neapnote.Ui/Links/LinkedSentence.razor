@@ -1,0 +1,31 @@
+@inject LinkOpener Opener
+@* A text with the address as its placeholder ({0}): the sentence as it stands in the resources, the address below it
+   as a link. The sentence is not reworded; only the address is taken out of the line. Without a host that can open
+   other apps the whole text stays one line of plain text. *@
+@{
+    var text = L[Key, Address].Value;
+    var at = text.IndexOf(Address, StringComparison.Ordinal);
+}
+@if (at < 0 || !Opener.IsAvailable)
+{
+    <p class="@Class">@text</p>
+}
+else
+{
+    <p class="link-line @Class">
+        @text[..at].TrimEnd()
+        <br />
+        <ExternalLink Address="@Address" />@text[(at + Address.Length)..]
+    </p>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Key { get; set; } = "";
+
+    [Parameter, EditorRequired]
+    public string Address { get; set; } = "";
+
+    [Parameter]
+    public string? Class { get; set; }
+}

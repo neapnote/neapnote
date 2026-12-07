@@ -1,0 +1,38 @@
+@using System.Globalization
+@using Neapnote.Core.History
+@using Neapnote.Ui.Charts
+@* The charts of Health Connect series inside a history card: the same charts as the
+   person's own, one per series. The ruler names them "… (Health Connect)" and, for sleep, adds the stages of the day.
+   A line with values outside its fixed axis gets a hint below, so the ring on the edge explains itself. *@
+@foreach (var series in Series)
+{
+    var label = L[series.LabelKey].Value;
+    var title = HistoryText.Title(label, series, L);
+    var summary = HistoryText.Summary(series, Culture, L);
+    var facts = HistoryText.Facts(series, Culture, L);
+    var ruler = new ChartRulerInfo(HistoryText.HealthLabel(series, L), HistoryText.UnitShort(series.Unit, L), HistoryText.StageNotes(series, L));
+    var help = HistoryText.HealthHelp(series);
+    if (series is { Kind: SeriesKind.Line, Axis: { } axis })
+    {
+        <LineChart Series="series" Title="@title" Summary="@summary" Facts="facts" Help="@help" Ruler="ruler" Bands="Bands" Culture="Culture" />
+        if (ChartGeometry.HasOutside(series.Values, axis.Min, axis.Max))
+        {
+            <p class="muted markers__hint chart__outside-hint">@L["History_OutsideHint"]</p>
+        }
+    }
+    else
+    {
+        <BarChart Series="series" Title="@title" Summary="@summary" Facts="facts" Help="@help" Ruler="ruler" Bands="Bands" Culture="Culture" />
+    }
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ChartSeries> Series { get; set; } = [];
+
+    [Parameter]
+    public IReadOnlyList<ChartBand> Bands { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public CultureInfo Culture { get; set; } = CultureInfo.InvariantCulture;
+}

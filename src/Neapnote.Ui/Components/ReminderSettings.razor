@@ -1,0 +1,127 @@
+@using Neapnote.Core.Platform
+@inject IAppSettingsService Settings
+@inject INotificationService Notifications
+@* The daily reminder. It asks for the permission only after the switch was turned on and an
+   explanation was shown, and never again by itself. The planning follows the settings through ReminderCoordinator. *@
+@if (Notifications.IsAvailable)
+{
+    var preferences = Settings.Current.Preferences;
+    <section aria-label="@L["Settings_Reminder"]">
+        <div class="list-group">
+            <label class="list-row toggle-row toggle-row--split">
+                <span>
+                    <span class="choice-title">@L["Settings_Reminder"]</span>
+                    <span class="choice-note">@L["Settings_ReminderDesc"]</span>
+                </span>
+                @* The key resets the box when turning it on did not go through: the browser has already ticked it. *@
+                <input @key="(_boxVersion, SaveFailures)" type="checkbox" role="switch" checked="@preferences.ReminderEnabled"
+                       @onchange="e => SetEnabledAsync((bool)e.Value!)" />
+            </label>
+            @if (preferences.ReminderEnabled)
+            {
+                <div class="list-row toggle-row--split">
+                    <span>@L["Settings_ReminderTime"]</span>
+                    <TimeInput @key="SaveFailures" Class="reminder-time" AriaLabel="@L["Settings_ReminderTime"]"
+                               Value="preferences.EffectiveReminderTime" ValueChanged="SetTimeAsync" />
+                </div>
+            }
+        </div>
+        @if (ShowBlocked(preferences))
+        {
+            <div class="reminder-blocked">
+                <p class="choice-note" role="status">@L["Settings_ReminderBlocked"]</p>
+                <button type="button" class="button" @onclick="() => Notifications.OpenSystemSettingsAsync()">@L["Settings_ReminderOpenSystem"]</button>
+            </div>
+        }
+    </section>
+
+    @if (_explaining)
+    {
+        <ReminderPermissionSheet OnContinue="RequestAsync" OnClosed="CloseExplanation" />
+    }
+}
+
+@code {
+    private int _boxVersion;
+    private bool _granted;
+    private bool _denied;
+    private bool _explaining;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Notifications.IsAvailable)
+        {
+            Notifications.PermissionMayHaveChanged += OnPermissionMayHaveChanged;
+            _granted = await Notifications.IsPermissionGrantedAsync();
+        }
+    }
+
+    private bool ShowBlocked(AppPreferences preferences) => !_granted && (preferences.ReminderEnabled || _denied);
+
+    private async Task SetEnabledAsync(bool enabled)
+    {
+        if (!enabled)
+        {
+            await TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { ReminderEnabled = false }));
+            return;
+        }
+
+        _granted = await Notifications.IsPermissionGrantedAsync();
+        if (_granted)
+        {
+            await EnableAsync();
+        }
+        else
+        {
+            _explaining = true;
+        }
+    }
+
+    private async Task RequestAsync()
+    {
+        _explaining = false;
+        _granted = await Notifications.RequestPermissionAsync();
+        if (_granted)
+        {
+            await EnableAsync();
+        }
+        else
+        {
+            _denied = true;
+            _boxVersion++;
+        }
+    }
+
+    private void CloseExplanation()
+    {
+        if (_explaining)
+        {
+            _explaining = false;
+            _boxVersion++;
+        }
+    }
+
+    private Task EnableAsync()
+    {
+        _denied = false;
+        return TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { ReminderEnabled = true, ReminderTime = p.EffectiveReminderTime }));
+    }
+
+    // An emptied browser input reports null; the reminder then keeps its time.
+    private Task SetTimeAsync(TimeOnly? time) =>
+        time is { } value ? TrySaveAsync(() => Settings.UpdatePreferencesAsync(p => p with { ReminderTime = value })) : Task.CompletedTask;
+
+    private void OnPermissionMayHaveChanged() => _ = InvokeAsync(async () =>
+    {
+        _granted = await Notifications.IsPermissionGrantedAsync();
+        StateHasChanged();
+    });
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            Notifications.PermissionMayHaveChanged -= OnPermissionMayHaveChanged;
+        }
+    }
+}

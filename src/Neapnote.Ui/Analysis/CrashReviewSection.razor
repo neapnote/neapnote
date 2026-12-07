@@ -1,0 +1,64 @@
+@using Neapnote.Core.Analysis
+@* The crash review on the analysis page: the crash days, latest first, three of them before
+   "More crashes (n)"; each opens its review in place. *@
+<section class="review-section" aria-labelledby="review-title">
+    <h2 id="review-title">@L["CrashReview_Title"]</h2>
+    <p class="review-section__intro">@L["CrashReview_Intro", AnalysisRules.WindowDays, AnalysisRules.ReviewBaselineDays]</p>
+    <ul class="review-list">
+        @foreach (var item in Items.Take(_all ? Items.Count : OpenCrashes))
+        {
+            var id = "review-" + item.Review.StartDay.DayNumber;
+            var open = _open.Contains(item.Review.StartDay);
+            <li @key="item.Review.StartDay">
+                <button type="button" class="review-crash @(item.Running ? "review-crash--running" : null)"
+                        aria-expanded="@(open ? "true" : "false")" aria-controls="@id" @onclick="() => Toggle(item.Review.StartDay)">
+                    <span class="review-crash__labels">
+                        @foreach (var label in item.Labels)
+                        {
+                            <span>@label</span>
+                        }
+                    </span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+                @if (open)
+                {
+                    <CrashReviewView Review="item.Review" Text="Text" Id="@id" Hidden="Hidden" Adjustable="true" OnToggle="OnToggle" />
+                }
+            </li>
+        }
+    </ul>
+    @if (Items.Count > OpenCrashes && !_all)
+    {
+        <button type="button" class="button button--secondary review-more-crashes" aria-expanded="false"
+                @onclick="() => _all = true">@L["CrashReview_MoreCrashes", Items.Count - OpenCrashes]</button>
+    }
+</section>
+
+@code {
+    /// <summary>Crash days listed before "More crashes (n)".</summary>
+    public const int OpenCrashes = 3;
+
+    private readonly HashSet<DateOnly> _open = [];
+    private bool _all;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<CrashReviewItem> Items { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public AnalysisText Text { get; set; } = default!;
+
+    /// <summary>Keys of hidden features.</summary>
+    [Parameter]
+    public IReadOnlySet<string> Hidden { get; set; } = new HashSet<string>();
+
+    [Parameter]
+    public EventCallback<(string Key, bool Hide)> OnToggle { get; set; }
+
+    private void Toggle(DateOnly day)
+    {
+        if (!_open.Remove(day))
+        {
+            _open.Add(day);
+        }
+    }
+}

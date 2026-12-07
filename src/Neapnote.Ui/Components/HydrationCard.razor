@@ -1,0 +1,41 @@
+@inherits CheckInCardBase<HydrationPayload>
+@using Neapnote.Core.Entries
+
+<ModuleCard Module="Module" Day="Day" State="SaveState" CanCopy="CanCopy" OnCopy="CopyFromYesterdayAsync" OnRetry="RetryAsync">
+    <YesNoField Label="@L["Hydration_FluidSufficient"]" Help="@Field("fluidSufficient").HelpKey" Value="Payload.FluidSufficient"
+                ValueChanged="v => Update(Payload with { FluidSufficient = v })" />
+    <YesNoField Label="@L["Hydration_SaltSufficient"]" Help="@Field("saltSufficient").HelpKey" Value="Payload.SaltSufficient"
+                ValueChanged="v => Update(Payload with { SaltSufficient = v })" />
+    @if (Level >= DetailLevel.Standard)
+    {
+        <ScaleSlider Label="@L["Hydration_FluidMilliliters"]" Value="Payload.FluidMilliliters" Min="0" Max="@MaxMilliliters"
+                     Step="250" Format="FormatLiters"
+                     ValueChanged="v => Update(Payload with { FluidMilliliters = v })" />
+        <HealthReadout Day="Day" Origin="d => d.Hydration?.Origin">
+            <Value>@FormatLiters(Milliliters(context.Hydration!.Value))</Value>
+            <Details>
+                @{
+                    var milliliters = Milliliters(context.Hydration!.Value);
+                }
+                @if (Payload.FluidMilliliters is null && milliliters is > 0 and <= MaxMilliliters)
+                {
+                    <button type="button" class="button button--ghost health-readout__take"
+                            @onclick="() => Update(Payload with { FluidMilliliters = milliliters })">@L["Hydration_TakeOverFluid"]</button>
+                }
+            </Details>
+        </HealthReadout>
+    }
+</ModuleCard>
+
+@code {
+    private const int MaxMilliliters = 4000;
+
+    protected override ModuleId Module => ModuleId.Hydration;
+
+    private static FieldDefinition Field(string key) => ModuleCatalog.Get(ModuleId.Hydration).FindField(key)!;
+
+    private static int Milliliters(double liters) => (int)Math.Round(liters * 1000);
+
+    private string FormatLiters(int milliliters) =>
+        L["Volume_Liters", (milliliters / 1000.0).ToString("0.##", UiCulture)].Value;
+}

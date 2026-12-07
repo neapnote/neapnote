@@ -1,0 +1,50 @@
+@* A clock time of the day. Shows – until it is set; "Now" is offered only when the day is today. The caller turns
+   the time into an instant and may reject it (Error), e.g. a time that is still ahead. *@
+<div class="time-field" data-haptic="off">
+    <label class="time-field__label" for="@_id">@Label</label>
+    <div class="time-field__controls">
+        <TimeInput Id="@_id" Class="time-field__input" Value="Value" Invalid="Error is not null" ValueChanged="SetAsync" />
+        @if (ShowNow)
+        {
+            <button type="button" class="button" @onclick="() => SetAsync(Now)">@L["Common_Now"]</button>
+        }
+        <button type="button" class="icon-button" disabled="@(Value is null)" aria-label="@L["Common_Reset"]"
+                @onclick="() => SetAsync(null)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+    </div>
+    @if (Error is not null)
+    {
+        <p class="field-error" role="alert">@Error</p>
+    }
+</div>
+
+@code {
+    private readonly string _id = "time-" + Guid.NewGuid().ToString("N");
+
+    [Parameter]
+    public TimeOnly? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<TimeOnly?> ValueChanged { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = "";
+
+    /// <summary>Offers a button that sets the current time.</summary>
+    [Parameter]
+    public bool ShowNow { get; set; }
+
+    /// <summary>The current local time, used by the "Now" button.</summary>
+    [Parameter]
+    public TimeOnly Now { get; set; }
+
+    [Parameter]
+    public string? Error { get; set; }
+
+    private Task SetAsync(TimeOnly? value)
+    {
+        Value = value;
+        return ValueChanged.InvokeAsync(value);
+    }
+}
