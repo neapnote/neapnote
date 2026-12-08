@@ -91,6 +91,17 @@ public class ReleasePackageRulesTests
         Assert.Contains(Check(files).Errors, e => e.Contains("-t:Rebuild"));
     }
 
+    [Theory]
+    [InlineData("BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map")]
+    [InlineData("BUNDLE-METADATA/com.android.tools/r8.json")]
+    public void A_bundle_without_r8_metadata_fails(string name)
+    {
+        var files = Fitting();
+        files.Remove(name);
+
+        Assert.Contains(Check(files).Errors, e => e.Contains(name) && e.Contains("R8"));
+    }
+
     [Fact]
     public void A_commit_id_in_plain_text_fails()
     {
@@ -278,6 +289,8 @@ public class ReleasePackageRulesTests
     private static Dictionary<string, byte[]> Fitting() => new()
     {
         ["BundleConfig.pb"] = [8, 1],
+        ["BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map"] = Ascii("a.B -> a.B:\n"),
+        ["BUNDLE-METADATA/com.android.tools/r8.json"] = Ascii("{}"),
         ["base/manifest/AndroidManifest.xml"] = Ascii("manifest"),
         ["base/dex/classes.dex"] = Ascii("dex\n035"),
         ["base/root/META-INF/androidx.core_core.version"] = Ascii("1.16.0"),

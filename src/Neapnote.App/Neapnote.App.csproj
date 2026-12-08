@@ -14,8 +14,8 @@
     <ApplicationTitle>neapnote</ApplicationTitle>
     <!-- Immutable from the first Play upload. -->
     <ApplicationId>app.neapnote</ApplicationId>
-    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
-    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.1</ApplicationDisplayVersion>
+    <ApplicationVersion>2</ApplicationVersion>
 
     <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
@@ -50,6 +50,17 @@
     them the app cannot start, so a plain `adb install` of the APK would crash at once. Embed them, so the file is
     self-contained.
   -->
+  <!--
+    R8 shrinks and optimizes the Java code of the Release build (AndroidX, Material, Health Connect, the generated
+    wrappers), which Google Play measures and asks for. Only private members get short names: the managed side finds
+    Java classes and their public members by name through JNI, so those names must stay as they are. The mapping of the
+    renamed members goes into the bundle, so Play can show readable stack traces. Debug stays with D8 for faster builds.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidLinkTool>r8</AndroidLinkTool>
+    <AndroidR8ObfuscationMode>private-members</AndroidR8ObfuscationMode>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
     <AndroidUseSharedRuntime>false</AndroidUseSharedRuntime>
@@ -78,7 +89,7 @@
 
   <!--
     PDF for sharing the report: a helper in the package android.print, called by name through JNI.
-    Not bound (Bind=false, the C# side needs no wrapper); the keep rule holds its name should R8 ever shrink the dex.
+    Not bound (Bind=false, the C# side needs no wrapper); the keep rule holds its name and those of its callbacks, which R8 would otherwise remove or rename.
     After removing a Java class or callback, build with -t:Rebuild (stale classes stay in the dex otherwise).
   -->
   <ItemGroup>

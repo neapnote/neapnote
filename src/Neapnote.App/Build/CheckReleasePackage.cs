@@ -164,6 +164,17 @@ public static class ReleasePackageRules
     /// <summary>The native library that holds the assemblies, each compressed as one "XALZ" block.</summary>
     public const string AssemblyStore = "libassembly-store.so";
 
+    /// <summary>
+    /// What R8 leaves in the bundle: the mapping of renamed members, which Play needs for readable stack traces, and
+    /// its report, from which Play reads how far the Java code is shrunk, optimized and obfuscated. Without them the
+    /// build fell back to D8 and the Java code went out unshrunk.
+    /// </summary>
+    public static readonly string[] R8Metadata =
+    {
+        "BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map",
+        "BUNDLE-METADATA/com.android.tools/r8.json",
+    };
+
     private static readonly byte[] CompressedAssemblyMagic = Encoding.ASCII.GetBytes("XALZ");
     private static readonly string[] NestedArchiveExtensions = { ".zip", ".jar", ".apk", ".aab", ".apks", ".br" };
     private static readonly string[] SignatureExtensions = { ".SF", ".RSA", ".DSA", ".EC" };
@@ -183,6 +194,7 @@ public static class ReleasePackageRules
         var abis = new HashSet<string>(StringComparer.Ordinal);
         var storeAbis = new HashSet<string>(StringComparer.Ordinal);
         var javaResources = 0;
+        var r8Metadata = new HashSet<string>(StringComparer.Ordinal);
 
         using var zip = new ZipArchive(package, ZipArchiveMode.Read, leaveOpen: true);
         foreach (var entry in zip.Entries)
@@ -192,6 +204,11 @@ public static class ReleasePackageRules
             if (name.StartsWith("base/root/", StringComparison.Ordinal))
             {
                 javaResources++;
+            }
+
+            if (R8Metadata.Contains(name))
+            {
+                r8Metadata.Add(name);
             }
 
             if (name.IndexOf("sourcelink", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -256,6 +273,11 @@ public static class ReleasePackageRules
         if (javaResources == 0)
         {
             scan.Errors.Add("no Java resources under base/root/; build the bundle with -t:Rebuild.");
+        }
+
+        foreach (var missing in R8Metadata.Where(m => !r8Metadata.Contains(m)))
+        {
+            scan.Errors.Add($"no {missing}: R8 did not run, so the Java code is neither shrunk nor obfuscated.");
         }
 
         foreach (var missing in expectedAbis.Where(a => !abis.Contains(a)))
