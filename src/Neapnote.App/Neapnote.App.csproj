@@ -14,8 +14,8 @@
     <ApplicationTitle>neapnote</ApplicationTitle>
     <!-- Immutable from the first Play upload. -->
     <ApplicationId>app.neapnote</ApplicationId>
-    <ApplicationDisplayVersion>1.0.1</ApplicationDisplayVersion>
-    <ApplicationVersion>2</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.2</ApplicationDisplayVersion>
+    <ApplicationVersion>3</ApplicationVersion>
 
     <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
@@ -55,6 +55,7 @@
     wrappers), which Google Play measures and asks for. Only private members get short names: the managed side finds
     Java classes and their public members by name through JNI, so those names must stay as they are. The mapping of the
     renamed members goes into the bundle, so Play can show readable stack traces. Debug stays with D8 for faster builds.
+    Fields read only through JNI are held by jni-fields.pro; the generated keep rules cover methods alone.
   -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <AndroidLinkTool>r8</AndroidLinkTool>
@@ -96,6 +97,11 @@
     <AndroidJavaSource Remove="Platforms\Android\Java\**" />
     <AndroidJavaSource Include="Platforms\Android\Java\NeapnotePdfWriter.java" Bind="false" />
     <ProguardConfiguration Include="Platforms\Android\report-pdf.pro" />
+  </ItemGroup>
+
+  <!-- Java fields that bindings read through JNI, which R8 would otherwise remove as unused. -->
+  <ItemGroup>
+    <ProguardConfiguration Include="Platforms\Android\jni-fields.pro" />
   </ItemGroup>
 
   <!--

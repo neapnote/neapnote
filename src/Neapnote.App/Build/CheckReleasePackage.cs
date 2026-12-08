@@ -2,13 +2,16 @@
 // Checks a Release manifest and the finished store bundle (AAB). Compiled by RoslynCodeTaskFactory for the build and,
 // without the task class, into the tests, so the rules can be tried with wrong examples. The task is compiled against
 // the reference assemblies of MSBuild, so this file keeps to APIs that netstandard has: arrays, BitConverter, ZipArchive,
-// GZipStream, no spans.
+// GZipStream, Regex, no spans. System.Text.Json is not there, so the few numbers of the R8 report are read with a
+// regular expression, and parsed and printed with the invariant culture, so a German build machine reads "72.55" too.
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
 /// <summary>What a Release manifest must say.</summary>
@@ -143,6 +146,15 @@ public sealed class ReleasePackageScan
     public int Assemblies { get; set; }
 
     public int NativeLibraries { get; set; }
+
+    /// <summary>The share of the Java code R8 obfuscated, in percent, as Play shows it before rounding.</summary>
+    public double? Obfuscated { get; set; }
+
+    /// <summary>The share of the Java code R8 optimized, in percent.</summary>
+    public double? Optimized { get; set; }
+
+    /// <summary>The share of the Java code R8 removed, in percent.</summary>
+    public double? Shrunk { get; set; }
 }
 
 /// <summary>
@@ -174,6 +186,14 @@ public static class ReleasePackageRules
         "BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map",
         "BUNDLE-METADATA/com.android.tools/r8.json",
     };
+
+    /// <summary>
+    /// The least share, in percent, that R8 must reach in each of obfuscation, optimization and shrinking. Below it,
+    /// in any one of them, Google Play reports the app as too little optimized.
+    /// </summary>
+    public const double MinimumR8Percentage = 25;
+
+    private static readonly Regex R8Stats = new Regex("\"stats\"\\s*:\\s*\\{([^{}]*)\\}", RegexOptions.CultureInvariant);
 
     private static readonly byte[] CompressedAssemblyMagic = Encoding.ASCII.GetBytes("XALZ");
     private static readonly string[] NestedArchiveExtensions = { ".zip", ".jar", ".apk", ".aab", ".apks", ".br" };
@@ -211,6 +231,8 @@ public static class ReleasePackageRules
                 r8Metadata.Add(name);
             }
 
+            var isR8Report = name == R8Metadata[1];
+
             if (name.IndexOf("sourcelink", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 scan.Errors.Add($"{name}: Source Link data in the bundle.");
@@ -242,6 +264,11 @@ public static class ReleasePackageRules
             {
                 scan.Errors.Add($"{name}: a nested zip archive, whose content the check cannot read.");
                 continue;
+            }
+
+            if (isR8Report)
+            {
+                ReadR8Report(name, content, scan);
             }
 
             if (name.EndsWith(".gz", StringComparison.OrdinalIgnoreCase))
@@ -382,6 +409,46 @@ public static class ReleasePackageRules
 
         return length;
     }
+
+    /// <summary>
+    /// Reads from the R8 report how much of the Java code is not obfuscated, optimized or shrunk, and fails the bundle
+    /// if the share reached in any of them is below <see cref="MinimumR8Percentage"/>.
+    /// </summary>
+    private static void ReadR8Report(string name, byte[] content, ReleasePackageScan scan)
+    {
+        var stats = R8Stats.Match(Encoding.UTF8.GetString(content));
+        scan.Obfuscated = R8Share(name, stats, "noObfuscationPercentage", "obfuscated", scan.Errors);
+        scan.Optimized = R8Share(name, stats, "noOptimizationPercentage", "optimized", scan.Errors);
+        scan.Shrunk = R8Share(name, stats, "noShrinkingPercentage", "shrunk", scan.Errors);
+    }
+
+    private static double? R8Share(string name, Match stats, string key, string what, List<string> errors)
+    {
+        var value = stats.Success
+            ? Regex.Match(stats.Groups[1].Value, "\"" + key + "\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)",
+                RegexOptions.CultureInvariant)
+            : Match.Empty;
+        if (!value.Success
+            || !double.TryParse(value.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var notReached)
+            || notReached < 0 || notReached > 100)
+        {
+            errors.Add($"{name}: no readable stats.{key}, so how far R8 {what} the Java code is unknown.");
+            return null;
+        }
+
+        var reached = 100 - notReached;
+        if (reached < MinimumR8Percentage)
+        {
+            errors.Add($"{name}: R8 {what} {FormatPercentage(reached)} of the Java code, "
+                + $"less than the {FormatPercentage(MinimumR8Percentage)} Google Play expects.");
+        }
+
+        return reached;
+    }
+
+    /// <summary>A share as Google Play shows it: rounded down to a whole percent.</summary>
+    public static string FormatPercentage(double value) =>
+        Math.Floor(value).ToString("0", CultureInfo.InvariantCulture) + " %";
 
     /// <summary>
     /// Compressed assemblies of .NET for Android: "XALZ", index, uncompressed size, then one LZ4 block. Only the store
@@ -699,8 +766,11 @@ public sealed class CheckReleasePackage : Microsoft.Build.Utilities.Task
 
         Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,
             $"Release check passed ({what}): {string.Join(", ", ReleaseManifestRules.Permissions(manifest))}"
-            + (scan is null ? "" : $"; {scan.Entries} entries, {scan.Assemblies} compressed assemblies, {scan.NativeLibraries} native libraries"));
+            + (scan is null ? "" : $"; {scan.Entries} entries, {scan.Assemblies} compressed assemblies, {scan.NativeLibraries} native libraries"
+                + $"; R8: obfuscated {Share(scan.Obfuscated)}, optimized {Share(scan.Optimized)}, shrunk {Share(scan.Shrunk)}"));
         return true;
     }
+
+    private static string Share(double? value) => value is null ? "?" : ReleasePackageRules.FormatPercentage(value.Value);
 }
 #endif

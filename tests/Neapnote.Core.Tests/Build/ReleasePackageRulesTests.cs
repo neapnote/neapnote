@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 
@@ -17,6 +18,14 @@ public class ReleasePackageRulesTests
     private static readonly string[] Forbidden = [BuildRoot];
     private static readonly string[] Commits = [Commit, "1111111111111111111111111111111111111111"];
 
+    private const string R8Report = "BUNDLE-METADATA/com.android.tools/r8.json";
+
+    /// <summary>Shaped like the report R8 9.4 wrote for version 1.0.1, with its numbers.</summary>
+    private const string FittingR8Report =
+        "{\"options\":{\"isObfuscationEnabled\":true},\"dexFiles\":[{\"sizeInBytes\":7520752}],"
+        + "\"stats\":{\"noObfuscationPercentage\":72.55,\"noOptimizationPercentage\":50.37,\"noShrinkingPercentage\":48.41},"
+        + "\"version\":\"9.4.17\"}";
+
     [Fact]
     public void A_fitting_bundle_passes()
     {
@@ -25,6 +34,107 @@ public class ReleasePackageRulesTests
         Assert.Empty(scan.Errors);
         Assert.Equal(2, scan.Assemblies);
         Assert.Equal(3, scan.NativeLibraries);
+        Assert.Equal(27.45, scan.Obfuscated!.Value, 6);
+        Assert.Equal(49.63, scan.Optimized!.Value, 6);
+        Assert.Equal(51.59, scan.Shrunk!.Value, 6);
+    }
+
+    [Fact]
+    public void Exactly_the_minimum_passes()
+    {
+        var scan = Check(Fitting().With(R8Report, Stats("75", "75.0", "7.5e1")));
+
+        Assert.Empty(scan.Errors);
+        Assert.Equal(25, scan.Obfuscated);
+        Assert.Equal(25, scan.Optimized);
+        Assert.Equal(25, scan.Shrunk);
+    }
+
+    [Theory]
+    [InlineData("75.01", "50", "50", "obfuscated 24 %")]
+    [InlineData("50", "75.01", "50", "optimized 24 %")]
+    [InlineData("50", "50", "75.01", "shrunk 24 %")]
+    public void Less_than_the_minimum_fails(string noObfuscation, string noOptimization, string noShrinking, string shown)
+    {
+        var scan = Check(Fitting().With(R8Report, Stats(noObfuscation, noOptimization, noShrinking)));
+
+        var error = Assert.Single(scan.Errors);
+        Assert.StartsWith(R8Report, error, StringComparison.Ordinal);
+        Assert.Contains("R8 " + shown, error, StringComparison.Ordinal);
+        Assert.Contains("25 %", error, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_report_written_in_another_order_and_over_several_lines_passes()
+    {
+        var report = "{\n  \"stats\" : {\n    \"noShrinkingPercentage\" : 40,\n    \"noObfuscationPercentage\" : 70.5,\n"
+            + "    \"noOptimizationPercentage\" : 60\n  },\n  \"version\" : \"9.4.17\"\n}";
+
+        var scan = Check(Fitting().With(R8Report, Ascii(report)));
+
+        Assert.Empty(scan.Errors);
+        Assert.Equal(29.5, scan.Obfuscated);
+        Assert.Equal(40, scan.Optimized);
+        Assert.Equal(60, scan.Shrunk);
+    }
+
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("{\"stats\":{}}")]
+    [InlineData("{\"stats\":{\"noObfuscationPercentage\":\"72.55\"}}")]
+    [InlineData("{\"noObfuscationPercentage\":1,\"noOptimizationPercentage\":1,\"noShrinkingPercentage\":1}")]
+    public void A_report_without_readable_stats_fails_for_each_value(string report)
+    {
+        var scan = Check(Fitting().With(R8Report, Ascii(report)));
+
+        Assert.Equal(3, scan.Errors.Count);
+        Assert.All(scan.Errors, e => Assert.Contains("no readable stats.no", e, StringComparison.Ordinal));
+        Assert.Null(scan.Obfuscated);
+    }
+
+    [Theory]
+    [InlineData("100.5")]
+    [InlineData("-1")]
+    public void A_value_outside_0_to_100_fails(string noObfuscation)
+    {
+        var scan = Check(Fitting().With(R8Report, Stats(noObfuscation, "50", "50")));
+
+        var error = Assert.Single(scan.Errors);
+        Assert.Contains("stats.noObfuscationPercentage", error, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_bundle_without_the_r8_report_fails_only_once()
+    {
+        var files = Fitting();
+        files.Remove(R8Report);
+
+        var scan = Check(files);
+
+        var error = Assert.Single(scan.Errors);
+        Assert.Contains(R8Report, error, StringComparison.Ordinal);
+        Assert.Null(scan.Obfuscated);
+    }
+
+    [Fact]
+    public void Shares_are_read_and_shown_alike_on_a_german_machine()
+    {
+        var culture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+
+            var scan = Check(Fitting());
+
+            Assert.Empty(scan.Errors);
+            Assert.Equal(27.45, scan.Obfuscated!.Value, 6);
+            Assert.Equal("27 %", ReleasePackageRules.FormatPercentage(scan.Obfuscated.Value));
+            Assert.Equal("49 %", ReleasePackageRules.FormatPercentage(49.99));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = culture;
+        }
     }
 
     [Theory]
@@ -290,7 +400,7 @@ public class ReleasePackageRulesTests
     {
         ["BundleConfig.pb"] = [8, 1],
         ["BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map"] = Ascii("a.B -> a.B:\n"),
-        ["BUNDLE-METADATA/com.android.tools/r8.json"] = Ascii("{}"),
+        [R8Report] = Ascii(FittingR8Report),
         ["base/manifest/AndroidManifest.xml"] = Ascii("manifest"),
         ["base/dex/classes.dex"] = Ascii("dex\n035"),
         ["base/root/META-INF/androidx.core_core.version"] = Ascii("1.16.0"),
@@ -344,6 +454,10 @@ public class ReleasePackageRulesTests
     }
 
     private static byte[] ElfWith(byte[] payload) => Concat(Elf(0x4000), payload);
+
+    private static byte[] Stats(string noObfuscation, string noOptimization, string noShrinking) =>
+        Ascii("{\"stats\":{\"noObfuscationPercentage\":" + noObfuscation + ",\"noOptimizationPercentage\":" + noOptimization
+            + ",\"noShrinkingPercentage\":" + noShrinking + "}}");
 
     private static byte[] Ascii(string text) => Encoding.ASCII.GetBytes(text);
 
