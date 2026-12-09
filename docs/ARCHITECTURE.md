@@ -35,7 +35,7 @@ This page describes how neapnote works, section by section. It states what the a
 - Edge-to-edge: the host measures system bars, display cutout and keyboard and passes them to the UI as CSS variables.
 - Back button: closes an open sheet first, then goes back; the app leaves only from the start page.
 - Haptics: short feedback when a value is set; follows the system setting and can be switched off in the app.
-- Daily reminder: off by default. An inexact alarm, rescheduled after each reminder, reboot or time zone change. The notification text never contains data. The background receivers never open the database.
+- Daily reminder: off by default. An inexact alarm with a 10-minute window from the set time, plus an alarm allowed while idle 15 minutes later as a fallback for Doze; both rescheduled after each reminder, reboot or time zone change. Neither needs the exact-alarm permission. The notification text never contains data. The background receivers never open the database.
 
 ## 3. Modules
 
